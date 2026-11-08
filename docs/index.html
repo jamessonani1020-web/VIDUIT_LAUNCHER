@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIDUIT Launcher - Ultimate High-FPS Minecraft PC Launcher</title>
-  <meta name="description" content="High-performance Minecraft PC launcher with zero skin/cape restrictions, authentic 3D Elytra wings, GPU hardware lock, and universal cracked multiplayer synchronization.">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <meta name="description" content="High-performance Minecraft PC launcher by Viduit Labs with zero skin/cape restrictions, authentic 3D Elytra wings, GPU hardware lock, and universal cracked multiplayer synchronization.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,21 +15,23 @@
 </head>
 <body>
 
-  <!-- Navigation Bar (Pill Shape inspired by modern Dribbble UX) -->
+  <!-- Complete Standard Navigation Bar (Zero Missing Options) -->
   <header class="site-header">
     <div class="container">
       <div class="nav-wrapper">
         <a href="index.html" class="brand-link">
-          <img src="assets/logo.svg" alt="VIDUIT Launcher Logo" class="brand-logo">
+          <img src="assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo">
           <span>VIDUIT<span style="color: var(--blue-vibrant);">_</span>LAUNCHER</span>
           <span class="brand-badge">PC v1.0.0</span>
         </a>
 
         <ul class="nav-menu">
+          <div class="nav-indicator"></div>
           <li><a href="index.html" class="nav-link active">Home</a></li>
           <li><a href="download.html" class="nav-link">Download</a></li>
           <li><a href="features.html" class="nav-link">Features</a></li>
           <li><a href="guide.html" class="nav-link">Guide &amp; Docs</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -44,8 +46,7 @@
           </a>
 
           <a href="download.html" class="btn btn-navy">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
-            <span>Get VIDUIT</span>
+            <span>Download PC</span>
           </a>
 
           <button class="mobile-toggle" aria-label="Toggle Navigation">
@@ -59,7 +60,6 @@
   <!-- Hero Section with Motion Graphics & 3D Character -->
   <main>
     <section class="hero-section container">
-      <!-- Left Column: Copy & Direct Downloads -->
       <div>
         <div class="hero-pill-badge">
           <span class="pulse-dot"></span>
@@ -72,12 +72,11 @@
         </h1>
 
         <p class="hero-subtitle">
-          Built strictly for PC players. Experience zero skin or cape restrictions, 
+          Engineered by Viduit Labs strictly for PC players. Experience zero skin or cape restrictions, 
           dedicated GPU hardware acceleration lock, authentic paper-thin 3D Elytra wings, 
           and universal multiplayer synchronization for cracked &amp; premium accounts.
         </p>
 
-        <!-- Direct Release Links (Never directly stores huge installer binaries in website directory) -->
         <div class="hero-cta-group">
           <a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.0.0/VIDUIT_LAUNCHER_v1.0.0_Setup.exe" class="btn btn-primary btn-lg" download>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
@@ -125,7 +124,7 @@
         <div class="canvas-container">
           <canvas id="skin-canvas"></canvas>
 
-          <!-- Floating Metric Chips (Dribbble UI Style) -->
+          <!-- Floating Metric Chips -->
           <div class="floating-chip chip-top-left">
             <span>FPS Boost</span>
             <span class="percent-bubble">82% ↻</span>
@@ -152,7 +151,7 @@
           </div>
         </div>
 
-        <!-- Segmented Capsule Progress Meters (From Image 2 Reference) -->
+        <!-- Segmented Capsule Progress Meters -->
         <div class="stage-metrics-row">
           <div class="metric-card-box">
             <div class="metric-box-header">
@@ -160,7 +159,6 @@
               <span class="percent-bubble">82% ↻</span>
             </div>
             <div class="metric-box-val"><span data-target="780">780</span> <span>/ 1000 MB</span></div>
-            <!-- 10-Segment Capsule Meter -->
             <div class="capsule-meter">
               <div class="capsule-pill filled-dark"></div>
               <div class="capsule-pill filled-dark"></div>
@@ -181,7 +179,6 @@
               <span class="percent-bubble" style="background:#fff; color:#4d7c0f;">68% ↻</span>
             </div>
             <div class="metric-box-val"><span data-target="163">163</span> <span>/ 512.0 MB</span></div>
-            <!-- 10-Segment Capsule Meter -->
             <div class="capsule-meter">
               <div class="capsule-pill filled-lime"></div>
               <div class="capsule-pill filled-lime"></div>
@@ -235,7 +232,7 @@
           </div>
         </div>
 
-        <!-- Vertical Slider Style Capsule Chart (From Image 2 Reference) -->
+        <!-- Vertical Slider Style Capsule Chart -->
         <div class="chart-vertical-container">
           <div class="chart-bar-group">
             <div class="chart-capsule-bar" style="height: 110px;"></div>
@@ -267,7 +264,7 @@
       </div>
     </section>
 
-    <!-- Key Features Grid (Inspired by Clean Linear & Dribbble Cards) -->
+    <!-- Key Features Grid -->
     <section class="section container">
       <div class="section-head">
         <span class="section-pill-tag">Core Features</span>
@@ -278,7 +275,6 @@
       </div>
 
       <div class="cards-grid-3">
-        <!-- Feature 1 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
@@ -291,7 +287,6 @@
           <span class="card-footer-pill">Zero Restrictions</span>
         </div>
 
-        <!-- Feature 2 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
@@ -304,7 +299,6 @@
           <span class="card-footer-pill">True Vanilla Scale</span>
         </div>
 
-        <!-- Feature 3 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7v7l9-11h-7V3z"/></svg>
@@ -317,7 +311,6 @@
           <span class="card-footer-pill">600+ FPS Guaranteed</span>
         </div>
 
-        <!-- Feature 4 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
@@ -330,7 +323,6 @@
           <span class="card-footer-pill">Global Visibility</span>
         </div>
 
-        <!-- Feature 5 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
@@ -343,7 +335,6 @@
           <span class="card-footer-pill">Automated Installer</span>
         </div>
 
-        <!-- Feature 6 -->
         <div class="modern-card">
           <div class="card-icon-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
@@ -367,7 +358,7 @@
           </span>
           <h2 style="font-size: 2.2rem; font-weight: 900; margin: 14px 0; color: #ffffff;">Download VIDUIT Launcher Today</h2>
           <p style="color: #94a3b8; font-size: 1.05rem;">
-            Direct links from our official GitHub release. Free forever on Windows 10/11 x64.
+            Direct links from our official release. Free forever on Windows 10/11 x64 by Viduit Labs.
           </p>
         </div>
 
@@ -391,8 +382,9 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
+          <img src="assets/viduit_labs_logo.png" alt="Viduit Labs" class="company-logo">
           <a href="index.html" class="brand-link" style="margin-bottom: 12px; display: inline-flex;">
-            <img src="assets/logo.svg" alt="VIDUIT Launcher Logo" class="brand-logo">
+            <img src="assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo">
             <span>VIDUIT<span style="color: var(--blue-vibrant);">_</span>LAUNCHER</span>
           </a>
           <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
@@ -409,6 +401,7 @@
               <li><a href="download.html">Download</a></li>
               <li><a href="features.html">Features</a></li>
               <li><a href="guide.html">Documentation</a></li>
+              <li><a href="about.html">About Us</a></li>
             </ul>
           </div>
 
@@ -422,18 +415,18 @@
           </div>
 
           <div>
-            <h4 class="footer-col-title">Community</h4>
+            <h4 class="footer-col-title">Viduit Labs</h4>
             <ul class="footer-list">
               <li><a href="https://discord.gg/D32M9KZ6xx" target="_blank" rel="noopener noreferrer">Discord Server</a></li>
               <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/issues" target="_blank" rel="noopener noreferrer">Report Issue</a></li>
+              <li><a href="about.html">Company Info</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 VIDUIT Launcher by FutureLabs. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
+        <div>&copy; 2026 VIDUIT Launcher by Viduit Labs. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
         <div>Engineered with ❤️ for the PC Minecraft Community</div>
       </div>
     </div>

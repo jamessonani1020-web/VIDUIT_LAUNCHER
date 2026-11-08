@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download VIDUIT Launcher - Minecraft PC Launcher</title>
-  <meta name="description" content="Download VIDUIT Launcher for Windows 10 & 11 (64-bit). Direct GitHub release downloads for Windows Setup installer and Portable ZIP standalone.">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <meta name="description" content="Download VIDUIT Launcher for Windows 10 & 11 (64-bit). Direct GitHub release downloads for Windows Setup installer and Portable ZIP standalone by Viduit Labs.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,21 +13,23 @@
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- Complete Standard Navigation Bar (Zero Missing Options) -->
   <header class="site-header">
     <div class="container">
       <div class="nav-wrapper">
         <a href="index.html" class="brand-link">
-          <img src="assets/logo.svg" alt="VIDUIT Launcher Logo" class="brand-logo">
+          <img src="assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo">
           <span>VIDUIT<span style="color: var(--blue-vibrant);">_</span>LAUNCHER</span>
           <span class="brand-badge">PC v1.0.0</span>
         </a>
 
         <ul class="nav-menu">
+          <div class="nav-indicator"></div>
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="download.html" class="nav-link active">Download</a></li>
           <li><a href="features.html" class="nav-link">Features</a></li>
           <li><a href="guide.html" class="nav-link">Guide &amp; Docs</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -42,8 +44,12 @@
           </a>
 
           <a href="download.html" class="btn btn-navy">
-            <span>Download</span>
+            <span>Download PC</span>
           </a>
+
+          <button class="mobile-toggle" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -52,15 +58,15 @@
   <!-- Download Hub Section -->
   <main class="container" style="padding: 48px 24px 80px;">
     <div class="section-head">
-      <span class="section-pill-tag">Direct GitHub Releases</span>
+      <span class="section-pill-tag">Direct Downloads</span>
       <h1 class="section-title">Download VIDUIT Launcher for PC</h1>
       <p class="section-desc">
-        Pick the official Windows distribution that best fits your setup. Both builds include all 200+ capes, 
+        Pick the official Windows distribution from Viduit Labs. Both builds include all 200+ capes, 
         paper-thin Elytra wings, GPU hardware acceleration, and the fast 600+ FPS engine.
       </p>
     </div>
 
-    <!-- Download Cards Grid (Direct Git Links) -->
+    <!-- Download Cards Grid -->
     <div class="download-hero-grid">
       <!-- Option 1: Setup Installer -->
       <div class="download-option-card recommended">
@@ -84,7 +90,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-              <span>Seamless background auto-updates via GitHub</span>
+              <span>Seamless background auto-updates by Viduit Labs</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -167,12 +173,57 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Modern Light Footer -->
   <footer class="site-footer">
     <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/viduit_labs_logo.png" alt="Viduit Labs" class="company-logo">
+          <a href="index.html" class="brand-link" style="margin-bottom: 12px; display: inline-flex;">
+            <img src="assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo">
+            <span>VIDUIT<span style="color: var(--blue-vibrant);">_</span>LAUNCHER</span>
+          </a>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            The next-generation Minecraft PC launcher crafted for high frame rates, 
+            limitless cosmetic customization, and universal multiplayer freedom.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div>
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="download.html">Download</a></li>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="guide.html">Documentation</a></li>
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Releases</h4>
+            <ul class="footer-list">
+              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.0.0/VIDUIT_LAUNCHER_v1.0.0_Setup.exe">Setup.exe (Direct)</a></li>
+              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.0.0/VIDUIT_LAUUUUNCHER-v1.0.0-Windows-x64.zip">Portable.zip (Direct)</a></li>
+              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/tag/v1.0.0">Release Notes v1.0.0</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Viduit Labs</h4>
+            <ul class="footer-list">
+              <li><a href="https://discord.gg/D32M9KZ6xx" target="_blank" rel="noopener noreferrer">Discord Server</a></li>
+              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+              <li><a href="about.html">Company Info</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>&copy; 2026 VIDUIT Launcher by FutureLabs. Direct GitHub Releases.</div>
-        <div><a href="index.html" style="color: var(--blue-primary); text-decoration: none; font-weight: 600;">Return to Home</a></div>
+        <div>&copy; 2026 VIDUIT Launcher by Viduit Labs. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
+        <div>Engineered with ❤️ for the PC Minecraft Community</div>
       </div>
     </div>
   </footer>

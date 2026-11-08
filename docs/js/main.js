@@ -1,23 +1,205 @@
 /**
  * VIDUIT Launcher - Official Web Showcase Controller
- * Handles 3D WebGL skinview3d character rendering, animations, cape switching,
- * interactive metric pills, and navigation.
+ * Handles:
+ *  - Sliding navbar capsule indicator with smooth physics
+ *  - Fast SPA-like smooth page transitions (zero flash, sliding content)
+ *  - 3D WebGL skinview3d character rendering & animation
+ *  - Interactive metric pills and mobile menu
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initSlidingNavbar();
+  initPageTransitions();
   init3DViewer();
   initMetricAnimations();
   initMobileMenu();
 });
 
+/* ==========================================================================
+   1. Sliding Navbar Capsule Engine
+   ========================================================================== */
+let activeNavIndicator = null;
+
+function initSlidingNavbar() {
+  const menu = document.querySelector('.nav-menu');
+  if (!menu) return;
+
+  // Ensure indicator element exists
+  let indicator = menu.querySelector('.nav-indicator');
+  if (!indicator) {
+    indicator = document.createElement('div');
+    indicator.className = 'nav-indicator';
+    menu.prepend(indicator);
+  }
+  activeNavIndicator = indicator;
+
+  const links = Array.from(menu.querySelectorAll('.nav-link'));
+  let activeLink = menu.querySelector('.nav-link.active') || links[0];
+
+  function moveIndicatorTo(targetEl) {
+    if (!targetEl || !indicator) return;
+    const menuRect = menu.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+
+    const left = targetRect.left - menuRect.left;
+    const width = targetRect.width;
+
+    indicator.style.transform = `translateX(${left}px)`;
+    indicator.style.width = `${width}px`;
+    indicator.style.opacity = '1';
+  }
+
+  // Initial positioning after DOM layout settles
+  requestAnimationFrame(() => {
+    moveIndicatorTo(activeLink);
+  });
+
+  // Hover sliding interaction
+  links.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      moveIndicatorTo(link);
+    });
+  });
+
+  menu.addEventListener('mouseleave', () => {
+    const currentActive = menu.querySelector('.nav-link.active') || activeLink;
+    moveIndicatorTo(currentActive);
+  });
+
+  // Window resize observer
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => {
+      const currentActive = menu.querySelector('.nav-link.active') || activeLink;
+      moveIndicatorTo(currentActive);
+    });
+    ro.observe(menu);
+  }
+}
+
+/* ==========================================================================
+   2. Page Transition Engine (Smooth Transitions, No Harsh Reloads)
+   ========================================================================== */
+function initPageTransitions() {
+  document.addEventListener('click', async (e) => {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('http') || href.startsWith('//') || href.startsWith('#') || anchor.hasAttribute('download') || anchor.target === '_blank') {
+      return; // External or download link, let browser handle natively
+    }
+
+    // Only handle internal HTML pages
+    const isHtmlPage = href.endsWith('.html') || href === 'index.html' || href === 'download.html' || href === 'features.html' || href === 'guide.html' || href === 'about.html';
+    if (!isHtmlPage) return;
+
+    e.preventDefault();
+
+    // Prevent re-navigating to the current page
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const targetPath = href.split('/').pop() || 'index.html';
+    if (currentPath === targetPath) return;
+
+    navigateToPage(href);
+  });
+
+  window.addEventListener('popstate', () => {
+    const targetHref = window.location.pathname.split('/').pop() || 'index.html';
+    navigateToPage(targetHref, false);
+  });
+}
+
+async function navigateToPage(url, pushState = true) {
+  const main = document.querySelector('main');
+  const navMenu = document.querySelector('.nav-menu');
+
+  try {
+    // 1. Immediately slide nav indicator to clicked link
+    const targetFilename = url.split('/').pop() || 'index.html';
+    if (navMenu) {
+      const navLinks = navMenu.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        const linkHref = link.getAttribute('href').split('/').pop() || 'index.html';
+        if (linkHref === targetFilename) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          if (activeNavIndicator) {
+            const menuRect = navMenu.getBoundingClientRect();
+            const targetRect = link.getBoundingClientRect();
+            activeNavIndicator.style.transform = `translateX(${targetRect.left - menuRect.left}px)`;
+            activeNavIndicator.style.width = `${targetRect.width}px`;
+          }
+        }
+      });
+    }
+
+    // 2. Play page-leaving animation
+    if (main) {
+      main.classList.remove('page-entering');
+      main.classList.add('page-leaving');
+    }
+
+    // 3. Fetch the target document
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    const htmlText = await response.text();
+
+    const parser = new DOMParser();
+    const newDoc = parser.parseFromString(htmlText, 'text/html');
+    const newMain = newDoc.querySelector('main');
+    const newTitle = newDoc.querySelector('title');
+
+    if (!newMain) {
+      window.location.href = url;
+      return;
+    }
+
+    // Wait for leaving animation to finish smoothly (140ms)
+    await new Promise(r => setTimeout(r, 140));
+
+    // 4. Swap Content & update title
+    if (main) {
+      main.innerHTML = newMain.innerHTML;
+      main.className = newMain.className;
+      main.classList.remove('page-leaving');
+      main.classList.add('page-entering');
+    }
+
+    if (newTitle) {
+      document.title = newTitle.textContent;
+    }
+
+    // 5. Update browser history
+    if (pushState) {
+      window.history.pushState(null, '', url);
+    }
+
+    // Scroll to top smoothly
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // 6. Re-initialize 3D viewer & animations for new page content
+    init3DViewer();
+    initMetricAnimations();
+
+  } catch (err) {
+    console.warn('Page transition fallback to native navigation:', err);
+    window.location.href = url;
+  }
+}
+
+/* ==========================================================================
+   3. 3D Skinview3d Character Canvas Controller
+   ========================================================================== */
 let viewer = null;
 let currentCape = 'assets/capes/migrator.png';
 let currentEquipment = 'cape';
 
 function init3DViewer() {
   const canvas = document.getElementById('skin-canvas');
-  if (!canvas || typeof skinview3d === 'undefined') {
-    console.warn('Skin canvas or skinview3d bundle not found.');
+  if (!canvas) return; // Not on home page
+
+  if (typeof skinview3d === 'undefined') {
+    console.warn('skinview3d bundle not yet loaded.');
     return;
   }
 
@@ -26,7 +208,11 @@ function init3DViewer() {
     const width = container.clientWidth || 300;
     const height = container.clientHeight || 320;
 
-    // Initialize high-performance 3D Skin Viewer
+    // Destroy existing viewer instance if navigating back
+    if (viewer && typeof viewer.dispose === 'function') {
+      try { viewer.dispose(); } catch (e) {}
+    }
+
     viewer = new skinview3d.SkinViewer({
       canvas: canvas,
       width: width,
@@ -35,7 +221,6 @@ function init3DViewer() {
       cape: currentCape
     });
 
-    // Camera setup
     viewer.camera.position.set(0, 5, 55);
     if (viewer.controls) {
       viewer.controls.enableRotate = true;
@@ -43,36 +228,24 @@ function init3DViewer() {
       viewer.controls.enablePan = false;
     }
 
-    // Set gentle idle breathing animation
     viewer.animation = new skinview3d.IdleAnimation();
     viewer.animation.speed = 0.85;
 
-    // Adjust canvas on resize
-    window.addEventListener('resize', () => {
-      if (viewer && container) {
-        viewer.setSize(container.clientWidth, container.clientHeight);
-      }
-    });
-
-    // Auto slow rotate
     viewer.autoRotate = true;
     viewer.autoRotateSpeed = 0.6;
 
-    // Pause auto rotate on user drag
     canvas.addEventListener('pointerdown', () => {
       viewer.autoRotate = false;
     });
 
-    // Re-enable auto rotate after 4s idle
     let rotateTimeout;
     canvas.addEventListener('pointerup', () => {
       clearTimeout(rotateTimeout);
       rotateTimeout = setTimeout(() => {
-        viewer.autoRotate = true;
+        if (viewer) viewer.autoRotate = true;
       }, 4000);
     });
 
-    // Setup interactive mode tabs (Skin / Cape / Elytra)
     setupStageTabs();
     setupCapePills();
 
@@ -127,7 +300,6 @@ function setupCapePills() {
 }
 
 function initMetricAnimations() {
-  // Animated counters and dynamic progress pill capsules
   const counters = document.querySelectorAll('[data-target]');
   counters.forEach(counter => {
     const target = +counter.getAttribute('data-target');
@@ -163,6 +335,7 @@ function initMobileMenu() {
       navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
       navMenu.style.borderRadius = '16px';
       navMenu.style.padding = '12px';
+      navMenu.style.zIndex = '999';
     });
   }
 }
