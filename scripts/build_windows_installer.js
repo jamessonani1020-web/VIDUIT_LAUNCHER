@@ -257,7 +257,9 @@ fs.writeFileSync(installerCsPath, installerCode, 'utf8');
 
 console.log('--- 3. Compiling Standalone Setup.exe via csc.exe ---');
 const cscPath = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
-const compileCmd = `"${cscPath}" /target:winexe /optimize+ /resource:"${payloadZip}",app_payload.zip /reference:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll /out:"${setupExe}" "${installerCsPath}"`;
+const icoPath = path.join(rootDir, 'src', 'renderer', 'assets', 'icon.ico');
+const win32IconFlag = fs.existsSync(icoPath) ? `/win32icon:"${icoPath}"` : '';
+const compileCmd = `"${cscPath}" /target:winexe /optimize+ ${win32IconFlag} /resource:"${payloadZip}",app_payload.zip /reference:System.IO.Compression.dll,System.IO.Compression.FileSystem.dll /out:"${setupExe}" "${installerCsPath}"`;
 
 execSync(compileCmd, { stdio: 'inherit' });
 
