@@ -285,9 +285,13 @@ class UniversalSkinSync {
       const packDir = path.join(rpDir, packName);
       const entityDir = path.join(packDir, 'assets', 'minecraft', 'textures', 'entity');
       const playerDir = path.join(entityDir, 'player');
+      const wideDir = path.join(playerDir, 'wide');
+      const slimDir = path.join(playerDir, 'slim');
+      const capeDir = path.join(entityDir, 'cape');
 
-      if (!fs.existsSync(entityDir)) fs.mkdirSync(entityDir, { recursive: true });
-      if (!fs.existsSync(playerDir)) fs.mkdirSync(playerDir, { recursive: true });
+      [entityDir, playerDir, wideDir, slimDir, capeDir].forEach(d => {
+        if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
+      });
 
       const mcmeta = {
         pack: {
@@ -298,12 +302,27 @@ class UniversalSkinSync {
       fs.writeFileSync(path.join(packDir, 'pack.mcmeta'), JSON.stringify(mcmeta, null, 2), 'utf8');
 
       if (skinSource && fs.existsSync(skinSource)) {
+        // Legacy root entity textures
+        fs.copyFileSync(skinSource, path.join(entityDir, 'steve.png'));
+        fs.copyFileSync(skinSource, path.join(entityDir, 'alex.png'));
+
+        // Flat player textures
         fs.copyFileSync(skinSource, path.join(playerDir, 'wide.png'));
         fs.copyFileSync(skinSource, path.join(playerDir, 'slim.png'));
         fs.copyFileSync(skinSource, path.join(playerDir, 'steve.png'));
         fs.copyFileSync(skinSource, path.join(playerDir, 'alex.png'));
-        fs.copyFileSync(skinSource, path.join(entityDir, 'steve.png'));
-        fs.copyFileSync(skinSource, path.join(entityDir, 'alex.png'));
+
+        // Modern 1.20+ wide variants
+        const wideNames = ['steve', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri'];
+        for (const name of wideNames) {
+          fs.copyFileSync(skinSource, path.join(wideDir, `${name}.png`));
+        }
+
+        // Modern 1.20+ slim variants
+        const slimNames = ['alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri'];
+        for (const name of slimNames) {
+          fs.copyFileSync(skinSource, path.join(slimDir, `${name}.png`));
+        }
       }
 
       const outCape = path.join(entityDir, 'cape.png');
@@ -312,6 +331,7 @@ class UniversalSkinSync {
       if (capeSource && fs.existsSync(capeSource)) {
         fs.copyFileSync(capeSource, outCape);
         fs.copyFileSync(capeSource, outElytra);
+        fs.copyFileSync(capeSource, path.join(capeDir, 'cape.png'));
       } else {
         try { if (fs.existsSync(outCape)) fs.unlinkSync(outCape); } catch (_) {}
         try { if (fs.existsSync(outElytra)) fs.unlinkSync(outElytra); } catch (_) {}

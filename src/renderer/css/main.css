@@ -3651,8 +3651,6 @@ select.form-input option {
 .settings-card,
 .modal-content,
 .about-card,
-.skin-avatar-card,
-.skin-options-card,
 .accounts-left-pane,
 .engine-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(20, 28, 42, 0.65) 100%) !important;
@@ -3856,9 +3854,9 @@ select.form-input option {
 }
 
 .skin-avatar-card {
-  width: 250px !important;
-  min-width: 240px !important;
-  max-width: 260px !important;
+  width: 240px !important;
+  min-width: 220px !important;
+  max-width: 250px !important;
   flex-shrink: 0 !important;
   height: 100% !important;
   display: flex !important;
@@ -3867,16 +3865,32 @@ select.form-input option {
   padding: 14px 12px !important;
   box-sizing: border-box !important;
   border-radius: 22px !important;
-  border: 1.2px solid rgba(255, 255, 255, 0.22) !important;
-  border-top: 1.2px solid rgba(255, 255, 255, 0.45) !important;
-  border-left: 1.2px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: inset 0 1px 2px 0 rgba(255, 255, 255, 0.35),
-              0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  background: rgba(18, 24, 38, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+.skin-canvas-container {
+  width: 100% !important;
+  max-width: 230px !important;
+  height: 310px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: grab !important;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 .skin-options-card {
-  flex: 1 1 320px !important;
-  min-width: 280px !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
@@ -3884,11 +3898,11 @@ select.form-input option {
   padding: 16px 16px !important;
   box-sizing: border-box !important;
   border-radius: 22px !important;
-  border: 1.2px solid rgba(255, 255, 255, 0.22) !important;
-  border-top: 1.2px solid rgba(255, 255, 255, 0.45) !important;
-  border-left: 1.2px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: inset 0 1px 2px 0 rgba(255, 255, 255, 0.35),
-              0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  background: rgba(18, 24, 38, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4) !important;
 }
 
 .skin-tab-content {
@@ -3960,13 +3974,29 @@ select.form-input option {
   box-sizing: border-box !important;
 }
 
-/* View 1: Home screen side-by-side button rows */
-.skin-controls-panel div[style*="display: flex"] > .btn-skin-action {
-  flex: 1 1 0 !important;
-  width: auto !important;
-  min-width: 0 !important;
-  padding: 8px 6px !important;
+/* View 1: Home screen responsive button grid (Fixed squished circles in Image 2) */
+.skin-actions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.skin-actions-grid .btn-skin-action {
+  width: 100% !important;
+  min-width: 95px !important;
+  min-height: 38px !important;
+  padding: 8px 10px !important;
   font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
 }
 
 /* Full-width vertical action buttons */

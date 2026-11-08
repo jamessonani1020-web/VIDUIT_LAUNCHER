@@ -311,13 +311,19 @@ class MinecraftLauncherEngine {
     // Auto-inject CustomSkinLoader into mods folder if instance has mods or is modded
     try {
       const modsDir = path.join(instanceGameDir, 'mods');
-      if (fs.existsSync(modsDir) || (versionConfig.custom && (versionConfig.custom.includes('fabric') || versionConfig.custom.includes('quilt') || versionConfig.custom.includes('forge')))) {
+      const isModded = fs.existsSync(modsDir) ||
+        (versionConfig.custom && (versionConfig.custom.includes('fabric') || versionConfig.custom.includes('quilt') || versionConfig.custom.includes('forge') || versionConfig.custom.includes('neoforge'))) ||
+        targetVersion.includes('fabric') || targetVersion.includes('quilt') || targetVersion.includes('forge') || targetVersion.includes('neoforge');
+
+      if (isModded) {
         if (!fs.existsSync(modsDir)) fs.mkdirSync(modsDir, { recursive: true });
         const cslTarget = path.join(modsDir, 'CustomSkinLoader_Universal-15.1.jar');
         const cslSource = path.join(__dirname, 'assets', 'CustomSkinLoader_Universal-15.1.jar');
-        if (!fs.existsSync(cslTarget) && fs.existsSync(cslSource)) {
-          fs.copyFileSync(cslSource, cslTarget);
-          logEntry('CustomSkinLoader Universal 15.1 verified in mods directory for custom cape & skin sync.', 'info');
+        if (fs.existsSync(cslSource)) {
+          if (!fs.existsSync(cslTarget) || fs.statSync(cslTarget).size !== fs.statSync(cslSource).size) {
+            fs.copyFileSync(cslSource, cslTarget);
+            logEntry('CustomSkinLoader Universal 15.1 verified in mods directory for custom cape & skin sync.', 'info');
+          }
         }
       }
     } catch (cslErr) {

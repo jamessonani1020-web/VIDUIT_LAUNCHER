@@ -180,15 +180,15 @@ class SkinViewer {
       roughness: 0.8
     });
 
-    // Left Wing (9px wide x 18px high x 0.015px authentic slim paper-thin Minecraft wing thickness)
-    const leftWingGeo = new THREE.BoxGeometry(9 * scale, 18 * scale, 0.015 * scale);
+    // Left Wing (9px wide x 18px high x 0.005px authentic slim paper-thin Minecraft wing thickness)
+    const leftWingGeo = new THREE.BoxGeometry(9 * scale, 18 * scale, 0.005 * scale);
     leftWingGeo.translate(-4.5 * scale, -9 * scale, 0);
     this.leftWing = new THREE.Mesh(leftWingGeo, this.elytraMat);
     this.leftWing.position.set(-0.5 * scale, 0, 0);
     this.leftWing.rotation.set(0.28, 0.32, -0.18);
 
-    // Right Wing (9px wide x 18px high x 0.015px authentic slim paper-thin Minecraft wing thickness)
-    const rightWingGeo = new THREE.BoxGeometry(9 * scale, 18 * scale, 0.015 * scale);
+    // Right Wing (9px wide x 18px high x 0.005px authentic slim paper-thin Minecraft wing thickness)
+    const rightWingGeo = new THREE.BoxGeometry(9 * scale, 18 * scale, 0.005 * scale);
     rightWingGeo.translate(4.5 * scale, -9 * scale, 0);
     this.rightWing = new THREE.Mesh(rightWingGeo, this.elytraMat);
     this.rightWing.position.set(0.5 * scale, 0, 0);

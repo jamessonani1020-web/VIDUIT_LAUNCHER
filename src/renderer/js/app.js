@@ -70,7 +70,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (v) v.classList.remove('active');
     });
     if (viewElement) viewElement.classList.add('active');
-    setTimeout(() => updateAllSlidingIndicators(false), 30);
+    requestAnimationFrame(() => updateAllSlidingIndicators(false));
+    setTimeout(() => updateAllSlidingIndicators(false), 40);
+    setTimeout(() => updateAllSlidingIndicators(false), 120);
+    setTimeout(() => updateAllSlidingIndicators(false), 300);
   }
 
   // =========================================================
@@ -94,7 +97,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function setupTrackSlider(track) {
     if (!track) return;
     if (track.dataset.hasSlider === 'true') {
-      track._updateSlider?.(false);
+      track._updateSlider?.(null, false);
       return;
     }
     track.dataset.hasSlider = 'true';
@@ -131,7 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!animate) {
         indicator.style.transition = 'none';
       } else {
-        indicator.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
+        indicator.style.transition = 'transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), width 0.26s cubic-bezier(0.16, 1, 0.3, 1), height 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease';
       }
 
       indicator.style.width = `${width}px`;
@@ -143,20 +146,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!animate) {
         requestAnimationFrame(() => {
-          indicator.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
+          indicator.style.transition = 'transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), width 0.26s cubic-bezier(0.16, 1, 0.3, 1), height 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease';
         });
       }
     }
 
     track._updateSlider = updateIndicator;
 
-    // Delegate click
+    // Fast capture-phase click listener for instant response
     track.addEventListener('click', (e) => {
       const clickedBtn = e.target.closest('button, .skin-tab-btn, .btn-equip-toggle, .loader-pill, .settings-tab-btn, .inst-tab-link');
       if (clickedBtn && track.contains(clickedBtn)) {
-        requestAnimationFrame(() => updateIndicator(clickedBtn, true));
+        updateIndicator(clickedBtn, true);
       }
-    });
+    }, true);
 
     // Observer for active class toggle
     const observer = new MutationObserver(() => {
@@ -165,9 +168,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     observer.observe(track, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
+    // ResizeObserver ensures slider accurately positions when view/modal becomes visible
+    try {
+      const ro = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+            updateIndicator(null, false);
+          }
+        }
+      });
+      ro.observe(track);
+    } catch (_) {}
+
     // Initial positioning
     setTimeout(() => updateIndicator(null, false), 50);
-    setTimeout(() => updateIndicator(null, false), 200);
+    setTimeout(() => updateIndicator(null, false), 150);
+    setTimeout(() => updateIndicator(null, false), 350);
   }
 
   function updateAllSlidingIndicators(animate = false) {
@@ -947,8 +963,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           studioSkinViewer.playerObject.cape.cape.scale.z = 1.0;
         }
         if (studioSkinViewer?.playerObject?.elytra) {
-          studioSkinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.015));
-          studioSkinViewer.playerObject.elytra.rightWing?.children?.forEach((c) => (c.scale.z = 0.015));
+          studioSkinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.005));
+          studioSkinViewer.playerObject.elytra.rightWing?.children?.forEach((c) => (c.scale.z = 0.005));
         }
       };
 
@@ -1374,8 +1390,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         skinViewer.playerObject.cape.cape.scale.z = 1.0;
       }
       if (skinViewer?.playerObject?.elytra) {
-        skinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.015));
-        skinViewer.playerObject.elytra.rightWing?.children?.forEach((c) => (c.scale.z = 0.015));
+        skinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.005));
+        skinViewer.playerObject.elytra.rightWing?.children?.forEach((c) => (c.scale.z = 0.005));
       }
     };
 
