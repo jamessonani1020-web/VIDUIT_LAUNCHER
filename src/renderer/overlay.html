@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIDUIT Launcher In-Game Client Overlay</title>
+  <link rel="stylesheet" href="css/overlay.css" />
+</head>
+<body>
+
+  <!-- In-Game HUD Elements Container (Always Pass-Through) -->
+  <div id="hud-container">
+
+    <!-- Top-Left: Apex FPS & RAM Gauge -->
+    <div class="hud-anchor-top-left">
+      <div class="hud-badge hud-fps" id="hud-module-fps">
+        <span class="fps-val" id="hud-fps-value">642 FPS</span>
+        <span class="fps-engine-tag" id="hud-fps-engine-label">Apex</span>
+      </div>
+      <div class="hud-badge hud-ram" id="hud-module-ram">
+        <span id="hud-ram-text">RAM: 1.4GB / 3.8GB</span>
+        <div class="ram-bar-container">
+          <div class="ram-bar-fill" id="hud-ram-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right: CPS & Ping -->
+    <div class="hud-anchor-top-right">
+      <div class="hud-badge hud-cps" id="hud-module-cps">
+        <span id="hud-cps-text">CPS: 0 | 0</span>
+      </div>
+      <div class="hud-badge hud-ping" id="hud-module-ping">
+        <span class="ping-dot"></span>
+        <span id="hud-ping-text">16ms</span>
+      </div>
+    </div>
+
+    <!-- Top-Center: Coordinates -->
+    <div class="hud-anchor-top-center">
+      <div class="hud-badge hud-coords" id="hud-module-coords">
+        <span id="hud-coords-text">XYZ: 142.5 / 68.0 / -210.3 (Plains)</span>
+      </div>
+    </div>
+
+    <!-- Bottom-Left: Armor Durability with Vector Icons -->
+    <div class="hud-anchor-bottom-left" id="hud-module-armor">
+      <div class="hud-badge">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <div class="armor-row">
+            <span class="armor-item-icon">
+              <svg class="hud-icon" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v3c0 1.66 1.34 3 3 3h1v4h10v-4h1c1.66 0 3-1.34 3-3v-3a9 9 0 0 0-9-9zm-5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm10 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+            </span>
+            <span>Helmet: 85%</span>
+            <div class="armor-meter"><div class="armor-meter-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="armor-row">
+            <span class="armor-item-icon">
+              <svg class="hud-icon" viewBox="0 0 24 24"><path d="M4 4l4 2v2H6v12h12V8h-2V6l4-2-2-2-4 2h-4L8 2 6 4z"/></svg>
+            </span>
+            <span>Chest: 92%</span>
+            <div class="armor-meter"><div class="armor-meter-fill" style="width: 92%;"></div></div>
+          </div>
+          <div class="armor-row">
+            <span class="armor-item-icon">
+              <svg class="hud-icon" viewBox="0 0 24 24"><path d="M5 2h14v7l-2 13h-4l-1-10-1 10H7L5 9V2z"/></svg>
+            </span>
+            <span>Legs: 88%</span>
+            <div class="armor-meter"><div class="armor-meter-fill" style="width: 88%;"></div></div>
+          </div>
+          <div class="armor-row">
+            <span class="armor-item-icon">
+              <svg class="hud-icon" viewBox="0 0 24 24"><path d="M6 3h5v11h2l4 3v4H6V3z"/></svg>
+            </span>
+            <span>Boots: 95%</span>
+            <div class="armor-meter"><div class="armor-meter-fill" style="width: 95%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right: Keystrokes Display -->
+    <div class="hud-anchor-bottom-right" id="hud-module-keystrokes">
+      <div class="keystrokes-grid">
+        <div></div>
+        <div class="key-box" id="key-w">W</div>
+        <div></div>
+        <div class="key-box" id="key-a">A</div>
+        <div class="key-box" id="key-s">S</div>
+        <div class="key-box" id="key-d">D</div>
+      </div>
+      <div class="key-box key-space" id="key-space">SPACE</div>
+    </div>
+
+  </div>
+
+  <!-- On-Screen Toast Notifications Stack (RAM Flush, Engine Switch) -->
+  <div id="toast-container"></div>
+
+  <!-- Centered Interactive In-Game Client Menu (Toggled with F7 / Right Shift) -->
+  <div id="in-game-menu-overlay">
+    <div class="menu-window">
+      
+      <!-- Menu Header -->
+      <div class="menu-header">
+        <div class="menu-brand">
+          <span class="menu-logo-title">VIDUIT LAUNCHER</span>
+          <span class="menu-version-pill">v1.0.0 Apex Client</span>
+        </div>
+        <div class="menu-header-actions">
+          <span class="key-hint">[F7] or [ESC] to Resume</span>
+          <button class="btn-menu-close" id="btn-close-menu" title="Close Menu (ESC)">
+            <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Body -->
+      <div class="menu-body">
+        
+        <!-- Section: Real In-Game FPS Performance Engines -->
+        <div>
+          <div class="menu-section-title">
+            <svg class="hud-icon" style="color: #38bdf8;" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Real-Time FPS Performance Engines</span>
+          </div>
+          <div class="menu-engines-grid">
+            
+            <div class="menu-engine-card engine-selected" data-engine="apex_hyperspeed" id="menu-card-apex">
+              <div class="engine-card-header">
+                <span class="engine-name" style="display: flex; align-items: center; gap: 6px;">
+                  <svg class="hud-icon" style="color: #38bdf8;" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  Apex HyperSpeed
+                </span>
+                <span class="engine-active-tag">Active</span>
+              </div>
+              <span class="engine-summary">Double framerates (600-800+ FPS). Eliminates draw call bottlenecks with direct vertex rendering.</span>
+            </div>
+
+            <div class="menu-engine-card" data-engine="potato_2gb" id="menu-card-potato">
+              <div class="engine-card-header">
+                <span class="engine-name" style="display: flex; align-items: center; gap: 6px;">
+                  <svg class="hud-icon" style="color: #34d399;" viewBox="0 0 24 24"><path d="M6 4h12v16H6zm2 3v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm6-8v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM4 2h16v20H4z"/></svg>
+                  Potato 2-3GB Mode
+                </span>
+                <span class="engine-active-tag">Active</span>
+              </div>
+              <span class="engine-summary">Locked solid 60 FPS on lowest-spec PCs and budget laptops with deep heap compaction.</span>
+            </div>
+
+            <div class="menu-engine-card" data-engine="pvp_competitive" id="menu-card-pvp">
+              <div class="engine-card-header">
+                <span class="engine-name" style="display: flex; align-items: center; gap: 6px;">
+                  <svg class="hud-icon" style="color: #f87171;" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 17.93V18h-2v1.93A8 8 0 0 1 4.07 13H6v-2H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 11H18v2h1.93A8 8 0 0 1 13 19.93zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
+                  Competitive PvP
+                </span>
+                <span class="engine-active-tag">Active</span>
+              </div>
+              <span class="engine-summary">Zero input delay, sub-50ms GC ceiling for Hypixel Bedwars and competitive combat.</span>
+            </div>
+
+            <div class="menu-engine-card" data-engine="cinematic_shaders" id="menu-card-shaders">
+              <div class="engine-card-header">
+                <span class="engine-name" style="display: flex; align-items: center; gap: 6px;">
+                  <svg class="hud-icon" style="color: #c084fc;" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                  Cinematic Shaders
+                </span>
+                <span class="engine-active-tag">Active</span>
+              </div>
+              <span class="engine-summary">Optimized for Iris & Oculus shaders with dynamic entity culling and ray-tracing smoothness.</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section: HUD Modules Toggles -->
+        <div>
+          <div class="menu-section-title">
+            <svg class="hud-icon" style="color: #cbd5e1;" viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zm-9 9h7v7H4zm9 0h7v7h-7z"/></svg>
+            <span>In-Game HUD Modules &amp; Toggles</span>
+          </div>
+          <div class="menu-modules-grid">
+            
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-fps" class="menu-checkbox" checked />
+              <span class="menu-module-label">FPS Counter</span>
+            </label>
+
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-ram" class="menu-checkbox" checked />
+              <span class="menu-module-label">RAM Gauge &amp; Alerts</span>
+            </label>
+
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-cps" class="menu-checkbox" checked />
+              <span class="menu-module-label">CPS &amp; Ping Counter</span>
+            </label>
+
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-coords" class="menu-checkbox" checked />
+              <span class="menu-module-label">Coordinates Display</span>
+            </label>
+
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-armor" class="menu-checkbox" checked />
+              <span class="menu-module-label">Armor Durability</span>
+            </label>
+
+            <label class="menu-module-item">
+              <input type="checkbox" id="chk-mod-keystrokes" class="menu-checkbox" checked />
+              <span class="menu-module-label">Keystrokes (WASD)</span>
+            </label>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Menu Footer -->
+      <div class="menu-footer">
+        <button class="btn-action-flush" id="btn-menu-flush-ram" title="Frees working set memory instantly with 0 freeze">
+          <svg style="width: 15px; height: 15px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19.36 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+          <span>Instant RAM Cleaner (F8)</span>
+        </button>
+
+        <button class="btn-action-resume" id="btn-menu-resume">
+          <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Resume Game (F7 / ESC)</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/overlay.js"></script>
+</body>
+</html>

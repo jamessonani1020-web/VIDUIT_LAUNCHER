@@ -1,0 +1,3610 @@
+[
+  {
+    "id": "realms_mapmaker",
+    "name": "Realms Mapmaker Cape",
+    "category": "official",
+    "tags": [
+      "realms",
+      "official",
+      "mapmaker",
+      "crown"
+    ],
+    "file": "assets/capes/realms_mapmaker.png",
+    "url": "assets/capes/realms_mapmaker.png"
+  },
+  {
+    "id": "realms_pioneer",
+    "name": "Realms Pioneer Cape",
+    "category": "official",
+    "tags": [
+      "realms",
+      "official",
+      "pioneer",
+      "blue"
+    ],
+    "file": "assets/capes/realms_pioneer.png",
+    "url": "assets/capes/realms_pioneer.png"
+  },
+  {
+    "id": "15th_anniversary",
+    "name": "15th Anniversary Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "anniversary",
+      "creeper",
+      "15th"
+    ],
+    "file": "assets/capes/15th_anniversary.png",
+    "url": "assets/capes/15th_anniversary.png"
+  },
+  {
+    "id": "purple_heart",
+    "name": "Twitch Purple Heart Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "twitch",
+      "purple",
+      "heart"
+    ],
+    "file": "assets/capes/purple_heart.png",
+    "url": "assets/capes/purple_heart.png"
+  },
+  {
+    "id": "followers_tiktok",
+    "name": "TikTok Follower Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "tiktok",
+      "follower",
+      "music"
+    ],
+    "file": "assets/capes/followers_tiktok.png",
+    "url": "assets/capes/followers_tiktok.png"
+  },
+  {
+    "id": "vanilla_cape",
+    "name": "Vanilla Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "vanilla",
+      "bedrock",
+      "java"
+    ],
+    "file": "assets/capes/vanilla_cape.png",
+    "url": "assets/capes/vanilla_cape.png"
+  },
+  {
+    "id": "cherry_blossom",
+    "name": "Cherry Blossom Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "cherry",
+      "blossom",
+      "pink"
+    ],
+    "file": "assets/capes/cherry_blossom.png",
+    "url": "assets/capes/cherry_blossom.png"
+  },
+  {
+    "id": "migrator",
+    "name": "Migrator Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "migrator",
+      "gold",
+      "compass"
+    ],
+    "file": "assets/capes/migrator.png",
+    "url": "assets/capes/migrator.png"
+  },
+  {
+    "id": "minecon_2011",
+    "name": "Minecon 2011 Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "minecon",
+      "2011",
+      "creeper",
+      "red"
+    ],
+    "file": "assets/capes/minecon_2011.png",
+    "url": "assets/capes/minecon_2011.png"
+  },
+  {
+    "id": "minecon_2012",
+    "name": "Minecon 2012 Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "minecon",
+      "2012",
+      "pickaxe",
+      "gold"
+    ],
+    "file": "assets/capes/minecon_2012.png",
+    "url": "assets/capes/minecon_2012.png"
+  },
+  {
+    "id": "minecon_2013",
+    "name": "Minecon 2013 Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "minecon",
+      "2013",
+      "piston"
+    ],
+    "file": "assets/capes/minecon_2013.png",
+    "url": "assets/capes/minecon_2013.png"
+  },
+  {
+    "id": "minecon_2015",
+    "name": "Minecon 2015 Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "minecon",
+      "2015",
+      "golem",
+      "iron"
+    ],
+    "file": "assets/capes/minecon_2015.png",
+    "url": "assets/capes/minecon_2015.png"
+  },
+  {
+    "id": "minecon_2016",
+    "name": "Minecon 2016 Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "minecon",
+      "2016",
+      "enderman",
+      "purple"
+    ],
+    "file": "assets/capes/minecon_2016.png",
+    "url": "assets/capes/minecon_2016.png"
+  },
+  {
+    "id": "mojang_classic",
+    "name": "Mojang Classic Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "mojang",
+      "classic",
+      "red"
+    ],
+    "file": "assets/capes/mojang_classic.png",
+    "url": "assets/capes/mojang_classic.png"
+  },
+  {
+    "id": "mojang_studios",
+    "name": "Mojang Studios Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "mojang",
+      "studios",
+      "modern"
+    ],
+    "file": "assets/capes/mojang_studios.png",
+    "url": "assets/capes/mojang_studios.png"
+  },
+  {
+    "id": "mojang_vintage",
+    "name": "Mojang Vintage Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "mojang",
+      "vintage",
+      "red"
+    ],
+    "file": "assets/capes/mojang_vintage.png",
+    "url": "assets/capes/mojang_vintage.png"
+  },
+  {
+    "id": "cobalt",
+    "name": "Cobalt Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "cobalt",
+      "blue",
+      "special"
+    ],
+    "file": "assets/capes/cobalt.png",
+    "url": "assets/capes/cobalt.png"
+  },
+  {
+    "id": "prismarine",
+    "name": "Prismarine Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "prismarine",
+      "ocean",
+      "guardian"
+    ],
+    "file": "assets/capes/prismarine.png",
+    "url": "assets/capes/prismarine.png"
+  },
+  {
+    "id": "turtle",
+    "name": "Turtle Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "turtle",
+      "green",
+      "rare"
+    ],
+    "file": "assets/capes/turtle.png",
+    "url": "assets/capes/turtle.png"
+  },
+  {
+    "id": "birthday",
+    "name": "Birthday Cake Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "birthday",
+      "cake",
+      "celebration"
+    ],
+    "file": "assets/capes/birthday.png",
+    "url": "assets/capes/birthday.png"
+  },
+  {
+    "id": "millionth_customer",
+    "name": "Millionth Customer Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "millionth",
+      "sale",
+      "star"
+    ],
+    "file": "assets/capes/millionth_customer.png",
+    "url": "assets/capes/millionth_customer.png"
+  },
+  {
+    "id": "pan_pancake",
+    "name": "Pancake Pan Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "pan",
+      "pancake",
+      "breakfast"
+    ],
+    "file": "assets/capes/pan_pancake.png",
+    "url": "assets/capes/pan_pancake.png"
+  },
+  {
+    "id": "translator_crowdin",
+    "name": "Crowdin Translator Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "translator",
+      "crowdin"
+    ],
+    "file": "assets/capes/translator_crowdin.png",
+    "url": "assets/capes/translator_crowdin.png"
+  },
+  {
+    "id": "translator_chinese",
+    "name": "Chinese Translator Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "translator",
+      "chinese"
+    ],
+    "file": "assets/capes/translator_chinese.png",
+    "url": "assets/capes/translator_chinese.png"
+  },
+  {
+    "id": "translator_japanese",
+    "name": "Japanese Translator Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "translator",
+      "japanese"
+    ],
+    "file": "assets/capes/translator_japanese.png",
+    "url": "assets/capes/translator_japanese.png"
+  },
+  {
+    "id": "scrolls",
+    "name": "Scrolls Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "scrolls",
+      "mojang",
+      "classic"
+    ],
+    "file": "assets/capes/scrolls.png",
+    "url": "assets/capes/scrolls.png"
+  },
+  {
+    "id": "bug_tracker",
+    "name": "Mojira Bug Tracker Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "mojira",
+      "bug",
+      "moderator"
+    ],
+    "file": "assets/capes/bug_tracker.png",
+    "url": "assets/capes/bug_tracker.png"
+  },
+  {
+    "id": "hero_dungeons",
+    "name": "Minecraft Dungeons Hero Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "hero",
+      "dungeons"
+    ],
+    "file": "assets/capes/hero_dungeons.png",
+    "url": "assets/capes/hero_dungeons.png"
+  },
+  {
+    "id": "crafter",
+    "name": "Crafter Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "crafter",
+      "copper",
+      "1.21"
+    ],
+    "file": "assets/capes/crafter.png",
+    "url": "assets/capes/crafter.png"
+  },
+  {
+    "id": "common",
+    "name": "Common Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "common",
+      "mojang"
+    ],
+    "file": "assets/capes/common.png",
+    "url": "assets/capes/common.png"
+  },
+  {
+    "id": "menace",
+    "name": "Menace Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "menace",
+      "red",
+      "dark"
+    ],
+    "file": "assets/capes/menace.png",
+    "url": "assets/capes/menace.png"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "aurora",
+      "lights",
+      "glow"
+    ],
+    "file": "assets/capes/aurora.png",
+    "url": "assets/capes/aurora.png"
+  },
+  {
+    "id": "snowman",
+    "name": "Snowman Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "snowman",
+      "winter",
+      "snow"
+    ],
+    "file": "assets/capes/snowman.png",
+    "url": "assets/capes/snowman.png"
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "blueprint",
+      "technical"
+    ],
+    "file": "assets/capes/blueprint.png",
+    "url": "assets/capes/blueprint.png"
+  },
+  {
+    "id": "oxeye",
+    "name": "Oxeye Daisy Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "oxeye",
+      "flower",
+      "daisy"
+    ],
+    "file": "assets/capes/oxeye.png",
+    "url": "assets/capes/oxeye.png"
+  },
+  {
+    "id": "spade",
+    "name": "Spade Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "spade",
+      "card",
+      "ace"
+    ],
+    "file": "assets/capes/spade.png",
+    "url": "assets/capes/spade.png"
+  },
+  {
+    "id": "builder",
+    "name": "Builder Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "builder",
+      "brick"
+    ],
+    "file": "assets/capes/builder.png",
+    "url": "assets/capes/builder.png"
+  },
+  {
+    "id": "twisted",
+    "name": "Twisted Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "twisted",
+      "spiral"
+    ],
+    "file": "assets/capes/twisted.png",
+    "url": "assets/capes/twisted.png"
+  },
+  {
+    "id": "moonlight_trail",
+    "name": "Moonlight Trail Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "moonlight",
+      "trail",
+      "night"
+    ],
+    "file": "assets/capes/moonlight_trail.png",
+    "url": "assets/capes/moonlight_trail.png"
+  },
+  {
+    "id": "db_cape",
+    "name": "dB Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "db",
+      "music"
+    ],
+    "file": "assets/capes/db_cape.png",
+    "url": "assets/capes/db_cape.png"
+  },
+  {
+    "id": "zombie_horse",
+    "name": "Zombie Horse Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "zombie",
+      "horse"
+    ],
+    "file": "assets/capes/zombie_horse.png",
+    "url": "assets/capes/zombie_horse.png"
+  },
+  {
+    "id": "dannybstyle",
+    "name": "DannyBStyle Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "dannybstyle",
+      "creator"
+    ],
+    "file": "assets/capes/dannybstyle.png",
+    "url": "assets/capes/dannybstyle.png"
+  },
+  {
+    "id": "ray_cokes",
+    "name": "Ray Cokes Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "raycokes",
+      "vintage"
+    ],
+    "file": "assets/capes/ray_cokes.png",
+    "url": "assets/capes/ray_cokes.png"
+  },
+  {
+    "id": "better_light",
+    "name": "Better Light Cape",
+    "category": "official",
+    "tags": [
+      "official",
+      "lighting",
+      "classic"
+    ],
+    "file": "assets/capes/better_light.png",
+    "url": "assets/capes/better_light.png"
+  },
+  {
+    "id": "optifine_classic",
+    "name": "OptiFine Classic White",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine classic white"
+    ],
+    "file": "assets/capes/optifine_classic.png",
+    "url": "assets/capes/optifine_classic.png"
+  },
+  {
+    "id": "optifine_black",
+    "name": "OptiFine Shadow Black",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine shadow black"
+    ],
+    "file": "assets/capes/optifine_black.png",
+    "url": "assets/capes/optifine_black.png"
+  },
+  {
+    "id": "optifine_blue",
+    "name": "OptiFine Royal Navy",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine royal navy"
+    ],
+    "file": "assets/capes/optifine_blue.png",
+    "url": "assets/capes/optifine_blue.png"
+  },
+  {
+    "id": "optifine_crimson",
+    "name": "OptiFine Crimson Red",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine crimson red"
+    ],
+    "file": "assets/capes/optifine_crimson.png",
+    "url": "assets/capes/optifine_crimson.png"
+  },
+  {
+    "id": "optifine_amber",
+    "name": "OptiFine Golden Amber",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine golden amber"
+    ],
+    "file": "assets/capes/optifine_amber.png",
+    "url": "assets/capes/optifine_amber.png"
+  },
+  {
+    "id": "optifine_emerald",
+    "name": "OptiFine Emerald Green",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine emerald green"
+    ],
+    "file": "assets/capes/optifine_emerald.png",
+    "url": "assets/capes/optifine_emerald.png"
+  },
+  {
+    "id": "optifine_amethyst",
+    "name": "OptiFine Amethyst Purple",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine amethyst purple"
+    ],
+    "file": "assets/capes/optifine_amethyst.png",
+    "url": "assets/capes/optifine_amethyst.png"
+  },
+  {
+    "id": "optifine_cyan",
+    "name": "OptiFine Aqua Cyan",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine aqua cyan"
+    ],
+    "file": "assets/capes/optifine_cyan.png",
+    "url": "assets/capes/optifine_cyan.png"
+  },
+  {
+    "id": "optifine_sunset",
+    "name": "OptiFine Sunset Glow",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine sunset glow"
+    ],
+    "file": "assets/capes/optifine_sunset.png",
+    "url": "assets/capes/optifine_sunset.png"
+  },
+  {
+    "id": "optifine_neon",
+    "name": "OptiFine Cyber Neon",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine cyber neon"
+    ],
+    "file": "assets/capes/optifine_neon.png",
+    "url": "assets/capes/optifine_neon.png"
+  },
+  {
+    "id": "optifine_rainbow",
+    "name": "OptiFine Chroma Rainbow",
+    "category": "optifine",
+    "tags": [
+      "optifine",
+      "of",
+      "optifine chroma rainbow"
+    ],
+    "file": "assets/capes/optifine_rainbow.png",
+    "url": "assets/capes/optifine_rainbow.png"
+  },
+  {
+    "id": "minecon_2011",
+    "name": "Minecon 2011 (Red Creeper)",
+    "category": "Minecon & Official",
+    "filename": "minecon_2011.png",
+    "url": "assets/capes/minecon_2011.png",
+    "tags": [
+      "minecon",
+      "creeper",
+      "red",
+      "classic",
+      "official"
+    ],
+    "file": "assets/capes/minecon_2011.png"
+  },
+  {
+    "id": "minecon_2012",
+    "name": "Minecon 2012 (Golden Pickaxe)",
+    "category": "Minecon & Official",
+    "filename": "minecon_2012.png",
+    "url": "assets/capes/minecon_2012.png",
+    "tags": [
+      "minecon",
+      "pickaxe",
+      "gold",
+      "official"
+    ],
+    "file": "assets/capes/minecon_2012.png"
+  },
+  {
+    "id": "minecon_2013",
+    "name": "Minecon 2013 (Iron Golem Face)",
+    "category": "Minecon & Official",
+    "filename": "minecon_2013.png",
+    "url": "assets/capes/minecon_2013.png",
+    "tags": [
+      "minecon",
+      "golem",
+      "green",
+      "official"
+    ],
+    "file": "assets/capes/minecon_2013.png"
+  },
+  {
+    "id": "minecon_2015",
+    "name": "Minecon 2015 (Iron Golem & Rose)",
+    "category": "Minecon & Official",
+    "filename": "minecon_2015.png",
+    "url": "assets/capes/minecon_2015.png",
+    "tags": [
+      "minecon",
+      "rose",
+      "blue",
+      "official"
+    ],
+    "file": "assets/capes/minecon_2015.png"
+  },
+  {
+    "id": "minecon_2016",
+    "name": "Minecon 2016 (Enderman Face)",
+    "category": "Minecon & Official",
+    "filename": "minecon_2016.png",
+    "url": "assets/capes/minecon_2016.png",
+    "tags": [
+      "minecon",
+      "enderman",
+      "purple",
+      "official"
+    ],
+    "file": "assets/capes/minecon_2016.png"
+  },
+  {
+    "id": "migrator",
+    "name": "Migrator Cape (Official Mojang)",
+    "category": "Minecon & Official",
+    "filename": "migrator.png",
+    "url": "assets/capes/migrator.png",
+    "tags": [
+      "migrator",
+      "mojang",
+      "red",
+      "gold",
+      "official"
+    ],
+    "file": "assets/capes/migrator.png"
+  },
+  {
+    "id": "mojang_studios",
+    "name": "Mojang Studios Cape (Staff Red)",
+    "category": "Minecon & Official",
+    "filename": "mojang_studios.png",
+    "url": "assets/capes/mojang_studios.png",
+    "tags": [
+      "mojang",
+      "staff",
+      "red",
+      "official"
+    ],
+    "file": "assets/capes/mojang_studios.png"
+  },
+  {
+    "id": "mojang_classic",
+    "name": "Mojang Classic Cape (Ruby Red)",
+    "category": "Minecon & Official",
+    "filename": "mojang_classic.png",
+    "url": "assets/capes/mojang_classic.png",
+    "tags": [
+      "mojang",
+      "classic",
+      "ruby",
+      "official"
+    ],
+    "file": "assets/capes/mojang_classic.png"
+  },
+  {
+    "id": "vanilla",
+    "name": "Vanilla Cape (Java & Bedrock)",
+    "category": "Minecon & Official",
+    "filename": "vanilla.png",
+    "url": "assets/capes/vanilla.png",
+    "tags": [
+      "vanilla",
+      "merger",
+      "gold",
+      "official"
+    ],
+    "file": "assets/capes/vanilla.png"
+  },
+  {
+    "id": "anniversary_15",
+    "name": "15th Anniversary Cape (Neon Creeper)",
+    "category": "Minecon & Official",
+    "filename": "anniversary_15.png",
+    "url": "assets/capes/anniversary_15.png",
+    "tags": [
+      "15th",
+      "anniversary",
+      "neon",
+      "creeper",
+      "official"
+    ],
+    "file": "assets/capes/anniversary_15.png"
+  },
+  {
+    "id": "cherry_blossom",
+    "name": "Cherry Blossom Cape (Spring)",
+    "category": "Minecon & Official",
+    "filename": "cherry_blossom.png",
+    "url": "assets/capes/cherry_blossom.png",
+    "tags": [
+      "cherry",
+      "blossom",
+      "pink",
+      "spring",
+      "official"
+    ],
+    "file": "assets/capes/cherry_blossom.png"
+  },
+  {
+    "id": "tiktok_live",
+    "name": "TikTok Follower Cape (Cyan & Pink)",
+    "category": "Minecon & Official",
+    "filename": "tiktok_live.png",
+    "url": "assets/capes/tiktok_live.png",
+    "tags": [
+      "tiktok",
+      "streamer",
+      "cyan",
+      "pink",
+      "official"
+    ],
+    "file": "assets/capes/tiktok_live.png"
+  },
+  {
+    "id": "twitch_purple",
+    "name": "Twitch Glitch Cape (Purple)",
+    "category": "Minecon & Official",
+    "filename": "twitch_purple.png",
+    "url": "assets/capes/twitch_purple.png",
+    "tags": [
+      "twitch",
+      "streamer",
+      "purple",
+      "glitch",
+      "official"
+    ],
+    "file": "assets/capes/twitch_purple.png"
+  },
+  {
+    "id": "cobalt",
+    "name": "Cobalt High-Tech Cape",
+    "category": "Minecon & Official",
+    "filename": "cobalt.png",
+    "url": "assets/capes/cobalt.png",
+    "tags": [
+      "cobalt",
+      "blue",
+      "tech",
+      "official"
+    ],
+    "file": "assets/capes/cobalt.png"
+  },
+  {
+    "id": "scrolls",
+    "name": "Scrolls Cape (Ancient Papyrus)",
+    "category": "Minecon & Official",
+    "filename": "scrolls.png",
+    "url": "assets/capes/scrolls.png",
+    "tags": [
+      "scrolls",
+      "parchment",
+      "ancient",
+      "official"
+    ],
+    "file": "assets/capes/scrolls.png"
+  },
+  {
+    "id": "translator",
+    "name": "Translator Cape (Language Globe)",
+    "category": "Minecon & Official",
+    "filename": "translator.png",
+    "url": "assets/capes/translator.png",
+    "tags": [
+      "translator",
+      "globe",
+      "gold",
+      "official"
+    ],
+    "file": "assets/capes/translator.png"
+  },
+  {
+    "id": "moderator",
+    "name": "Moderator Cape (Emerald Guardian)",
+    "category": "Minecon & Official",
+    "filename": "moderator.png",
+    "url": "assets/capes/moderator.png",
+    "tags": [
+      "moderator",
+      "emerald",
+      "shield",
+      "official"
+    ],
+    "file": "assets/capes/moderator.png"
+  },
+  {
+    "id": "mapmaker",
+    "name": "Mapmaker Cape (Cartographer)",
+    "category": "Minecon & Official",
+    "filename": "mapmaker.png",
+    "url": "assets/capes/mapmaker.png",
+    "tags": [
+      "mapmaker",
+      "compass",
+      "brown",
+      "official"
+    ],
+    "file": "assets/capes/mapmaker.png"
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon Cape (Crispy Porkchop)",
+    "category": "Minecon & Official",
+    "filename": "bacon.png",
+    "url": "assets/capes/bacon.png",
+    "tags": [
+      "bacon",
+      "food",
+      "stripes",
+      "official"
+    ],
+    "file": "assets/capes/bacon.png"
+  },
+  {
+    "id": "millionth_customer",
+    "name": "Millionth Customer Cape (Golden Star)",
+    "category": "Minecon & Official",
+    "filename": "millionth_customer.png",
+    "url": "assets/capes/millionth_customer.png",
+    "tags": [
+      "millionth",
+      "star",
+      "gold",
+      "official"
+    ],
+    "file": "assets/capes/millionth_customer.png"
+  },
+  {
+    "id": "turtle",
+    "name": "Sea Turtle Shell Cape",
+    "category": "Minecon & Official",
+    "filename": "turtle.png",
+    "url": "assets/capes/turtle.png",
+    "tags": [
+      "turtle",
+      "ocean",
+      "shell",
+      "official"
+    ],
+    "file": "assets/capes/turtle.png"
+  },
+  {
+    "id": "birthday",
+    "name": "Birthday Cake Cape (10 Years)",
+    "category": "Minecon & Official",
+    "filename": "birthday.png",
+    "url": "assets/capes/birthday.png",
+    "tags": [
+      "birthday",
+      "cake",
+      "party",
+      "official"
+    ],
+    "file": "assets/capes/birthday.png"
+  },
+  {
+    "id": "prismarine",
+    "name": "Prismarine Monument Cape",
+    "category": "Minecon & Official",
+    "filename": "prismarine.png",
+    "url": "assets/capes/prismarine.png",
+    "tags": [
+      "prismarine",
+      "ocean",
+      "monument",
+      "official"
+    ],
+    "file": "assets/capes/prismarine.png"
+  },
+  {
+    "id": "valentine",
+    "name": "Valentine Heart Cape",
+    "category": "Minecon & Official",
+    "filename": "valentine.png",
+    "url": "assets/capes/valentine.png",
+    "tags": [
+      "valentine",
+      "heart",
+      "love",
+      "pink",
+      "official"
+    ],
+    "file": "assets/capes/valentine.png"
+  },
+  {
+    "id": "new_year_fireworks",
+    "name": "New Year Fireworks Cape",
+    "category": "Minecon & Official",
+    "filename": "new_year_fireworks.png",
+    "url": "assets/capes/new_year_fireworks.png",
+    "tags": [
+      "newyear",
+      "firework",
+      "gold",
+      "celebration",
+      "official"
+    ],
+    "file": "assets/capes/new_year_fireworks.png"
+  },
+  {
+    "id": "optifine_red",
+    "name": "OptiFine Classic Crimson OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_red.png",
+    "url": "assets/capes/optifine_red.png",
+    "tags": [
+      "optifine",
+      "red",
+      "crimson",
+      "classic",
+      "of"
+    ],
+    "file": "assets/capes/optifine_red.png"
+  },
+  {
+    "id": "optifine_black",
+    "name": "OptiFine Stealth Black OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_black.png",
+    "url": "assets/capes/optifine_black.png",
+    "tags": [
+      "optifine",
+      "black",
+      "stealth",
+      "of"
+    ],
+    "file": "assets/capes/optifine_black.png"
+  },
+  {
+    "id": "optifine_white",
+    "name": "OptiFine Ghost White OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_white.png",
+    "url": "assets/capes/optifine_white.png",
+    "tags": [
+      "optifine",
+      "white",
+      "ghost",
+      "of"
+    ],
+    "file": "assets/capes/optifine_white.png"
+  },
+  {
+    "id": "optifine_blue",
+    "name": "OptiFine Royal Blue OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_blue.png",
+    "url": "assets/capes/optifine_blue.png",
+    "tags": [
+      "optifine",
+      "blue",
+      "royal",
+      "of"
+    ],
+    "file": "assets/capes/optifine_blue.png"
+  },
+  {
+    "id": "optifine_cyan",
+    "name": "OptiFine Electric Cyan OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_cyan.png",
+    "url": "assets/capes/optifine_cyan.png",
+    "tags": [
+      "optifine",
+      "cyan",
+      "neon",
+      "of"
+    ],
+    "file": "assets/capes/optifine_cyan.png"
+  },
+  {
+    "id": "optifine_neon_green",
+    "name": "OptiFine Toxic Green OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_neon_green.png",
+    "url": "assets/capes/optifine_neon_green.png",
+    "tags": [
+      "optifine",
+      "green",
+      "toxic",
+      "of"
+    ],
+    "file": "assets/capes/optifine_neon_green.png"
+  },
+  {
+    "id": "optifine_purple",
+    "name": "OptiFine Void Purple OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_purple.png",
+    "url": "assets/capes/optifine_purple.png",
+    "tags": [
+      "optifine",
+      "purple",
+      "void",
+      "of"
+    ],
+    "file": "assets/capes/optifine_purple.png"
+  },
+  {
+    "id": "optifine_orange",
+    "name": "OptiFine Magma Orange OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_orange.png",
+    "url": "assets/capes/optifine_orange.png",
+    "tags": [
+      "optifine",
+      "orange",
+      "magma",
+      "of"
+    ],
+    "file": "assets/capes/optifine_orange.png"
+  },
+  {
+    "id": "optifine_gold",
+    "name": "OptiFine Rich Gold OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_gold.png",
+    "url": "assets/capes/optifine_gold.png",
+    "tags": [
+      "optifine",
+      "gold",
+      "yellow",
+      "of"
+    ],
+    "file": "assets/capes/optifine_gold.png"
+  },
+  {
+    "id": "optifine_pink",
+    "name": "OptiFine Sakura Pink OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_pink.png",
+    "url": "assets/capes/optifine_pink.png",
+    "tags": [
+      "optifine",
+      "pink",
+      "sakura",
+      "of"
+    ],
+    "file": "assets/capes/optifine_pink.png"
+  },
+  {
+    "id": "optifine_magenta",
+    "name": "OptiFine Cyber Magenta OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_magenta.png",
+    "url": "assets/capes/optifine_magenta.png",
+    "tags": [
+      "optifine",
+      "magenta",
+      "laser",
+      "of"
+    ],
+    "file": "assets/capes/optifine_magenta.png"
+  },
+  {
+    "id": "optifine_lime",
+    "name": "OptiFine Matrix Lime OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_lime.png",
+    "url": "assets/capes/optifine_lime.png",
+    "tags": [
+      "optifine",
+      "lime",
+      "matrix",
+      "of"
+    ],
+    "file": "assets/capes/optifine_lime.png"
+  },
+  {
+    "id": "optifine_ice",
+    "name": "OptiFine Frozen Glacier OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_ice.png",
+    "url": "assets/capes/optifine_ice.png",
+    "tags": [
+      "optifine",
+      "ice",
+      "frozen",
+      "of"
+    ],
+    "file": "assets/capes/optifine_ice.png"
+  },
+  {
+    "id": "optifine_fire",
+    "name": "OptiFine Blazing Flame OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_fire.png",
+    "url": "assets/capes/optifine_fire.png",
+    "tags": [
+      "optifine",
+      "fire",
+      "flame",
+      "of"
+    ],
+    "file": "assets/capes/optifine_fire.png"
+  },
+  {
+    "id": "optifine_galaxy",
+    "name": "OptiFine Cosmic Galaxy OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_galaxy.png",
+    "url": "assets/capes/optifine_galaxy.png",
+    "tags": [
+      "optifine",
+      "galaxy",
+      "space",
+      "of"
+    ],
+    "file": "assets/capes/optifine_galaxy.png"
+  },
+  {
+    "id": "optifine_sunset",
+    "name": "OptiFine Twilight Sunset OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_sunset.png",
+    "url": "assets/capes/optifine_sunset.png",
+    "tags": [
+      "optifine",
+      "sunset",
+      "gradient",
+      "of"
+    ],
+    "file": "assets/capes/optifine_sunset.png"
+  },
+  {
+    "id": "optifine_emerald",
+    "name": "OptiFine Deep Emerald OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_emerald.png",
+    "url": "assets/capes/optifine_emerald.png",
+    "tags": [
+      "optifine",
+      "emerald",
+      "green",
+      "of"
+    ],
+    "file": "assets/capes/optifine_emerald.png"
+  },
+  {
+    "id": "optifine_midnight",
+    "name": "OptiFine Midnight Sky OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_midnight.png",
+    "url": "assets/capes/optifine_midnight.png",
+    "tags": [
+      "optifine",
+      "midnight",
+      "navy",
+      "of"
+    ],
+    "file": "assets/capes/optifine_midnight.png"
+  },
+  {
+    "id": "optifine_ruby",
+    "name": "OptiFine Blood Ruby OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_ruby.png",
+    "url": "assets/capes/optifine_ruby.png",
+    "tags": [
+      "optifine",
+      "ruby",
+      "blood",
+      "of"
+    ],
+    "file": "assets/capes/optifine_ruby.png"
+  },
+  {
+    "id": "optifine_silver",
+    "name": "OptiFine Silver Metallic OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_silver.png",
+    "url": "assets/capes/optifine_silver.png",
+    "tags": [
+      "optifine",
+      "silver",
+      "metal",
+      "of"
+    ],
+    "file": "assets/capes/optifine_silver.png"
+  },
+  {
+    "id": "optifine_copper",
+    "name": "OptiFine Copper Oxide OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_copper.png",
+    "url": "assets/capes/optifine_copper.png",
+    "tags": [
+      "optifine",
+      "copper",
+      "steampunk",
+      "of"
+    ],
+    "file": "assets/capes/optifine_copper.png"
+  },
+  {
+    "id": "optifine_eclipse",
+    "name": "OptiFine Solar Eclipse OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_eclipse.png",
+    "url": "assets/capes/optifine_eclipse.png",
+    "tags": [
+      "optifine",
+      "eclipse",
+      "sun",
+      "of"
+    ],
+    "file": "assets/capes/optifine_eclipse.png"
+  },
+  {
+    "id": "optifine_carbon",
+    "name": "OptiFine Carbon Fiber OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_carbon.png",
+    "url": "assets/capes/optifine_carbon.png",
+    "tags": [
+      "optifine",
+      "carbon",
+      "grey",
+      "of"
+    ],
+    "file": "assets/capes/optifine_carbon.png"
+  },
+  {
+    "id": "optifine_aurora",
+    "name": "OptiFine Northern Aurora OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_aurora.png",
+    "url": "assets/capes/optifine_aurora.png",
+    "tags": [
+      "optifine",
+      "aurora",
+      "borealis",
+      "of"
+    ],
+    "file": "assets/capes/optifine_aurora.png"
+  },
+  {
+    "id": "optifine_rosegold",
+    "name": "OptiFine Rose Gold OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_rosegold.png",
+    "url": "assets/capes/optifine_rosegold.png",
+    "tags": [
+      "optifine",
+      "rosegold",
+      "luxury",
+      "of"
+    ],
+    "file": "assets/capes/optifine_rosegold.png"
+  },
+  {
+    "id": "optifine_rainbow",
+    "name": "OptiFine Chroma Rainbow OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_rainbow.png",
+    "url": "assets/capes/optifine_rainbow.png",
+    "tags": [
+      "optifine",
+      "rainbow",
+      "chroma",
+      "of"
+    ],
+    "file": "assets/capes/optifine_rainbow.png"
+  },
+  {
+    "id": "optifine_nether",
+    "name": "OptiFine Nether Core OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_nether.png",
+    "url": "assets/capes/optifine_nether.png",
+    "tags": [
+      "optifine",
+      "nether",
+      "portal",
+      "of"
+    ],
+    "file": "assets/capes/optifine_nether.png"
+  },
+  {
+    "id": "optifine_end",
+    "name": "OptiFine End Void OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_end.png",
+    "url": "assets/capes/optifine_end.png",
+    "tags": [
+      "optifine",
+      "end",
+      "void",
+      "of"
+    ],
+    "file": "assets/capes/optifine_end.png"
+  },
+  {
+    "id": "optifine_storm",
+    "name": "OptiFine Thunderstorm OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_storm.png",
+    "url": "assets/capes/optifine_storm.png",
+    "tags": [
+      "optifine",
+      "storm",
+      "lightning",
+      "of"
+    ],
+    "file": "assets/capes/optifine_storm.png"
+  },
+  {
+    "id": "optifine_diamond",
+    "name": "OptiFine Diamond Plate OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_diamond.png",
+    "url": "assets/capes/optifine_diamond.png",
+    "tags": [
+      "optifine",
+      "diamond",
+      "plate",
+      "of"
+    ],
+    "file": "assets/capes/optifine_diamond.png"
+  },
+  {
+    "id": "optifine_lava",
+    "name": "OptiFine Molten Lava OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_lava.png",
+    "url": "assets/capes/optifine_lava.png",
+    "tags": [
+      "optifine",
+      "lava",
+      "molten",
+      "of"
+    ],
+    "file": "assets/capes/optifine_lava.png"
+  },
+  {
+    "id": "optifine_sculk",
+    "name": "OptiFine Sculk Sensor OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_sculk.png",
+    "url": "assets/capes/optifine_sculk.png",
+    "tags": [
+      "optifine",
+      "sculk",
+      "warden",
+      "of"
+    ],
+    "file": "assets/capes/optifine_sculk.png"
+  },
+  {
+    "id": "optifine_amethyst",
+    "name": "OptiFine Crystal Amethyst OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_amethyst.png",
+    "url": "assets/capes/optifine_amethyst.png",
+    "tags": [
+      "optifine",
+      "amethyst",
+      "crystal",
+      "of"
+    ],
+    "file": "assets/capes/optifine_amethyst.png"
+  },
+  {
+    "id": "optifine_golden_crown",
+    "name": "OptiFine Royal Crown OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_golden_crown.png",
+    "url": "assets/capes/optifine_golden_crown.png",
+    "tags": [
+      "optifine",
+      "crown",
+      "royal",
+      "of"
+    ],
+    "file": "assets/capes/optifine_golden_crown.png"
+  },
+  {
+    "id": "optifine_dual_gradient",
+    "name": "OptiFine Dual Neon Gradient OF",
+    "category": "OptiFine Series",
+    "filename": "optifine_dual_gradient.png",
+    "url": "assets/capes/optifine_dual_gradient.png",
+    "tags": [
+      "optifine",
+      "gradient",
+      "neon",
+      "of"
+    ],
+    "file": "assets/capes/optifine_dual_gradient.png"
+  },
+  {
+    "id": "viduit_apex_600fps",
+    "name": "VIDUIT Apex 600+ FPS Cape",
+    "category": "PvP & Clients",
+    "filename": "viduit_apex_600fps.png",
+    "url": "assets/capes/viduit_apex_600fps.png",
+    "tags": [
+      "viduit",
+      "apex",
+      "fps",
+      "client",
+      "official"
+    ],
+    "file": "assets/capes/viduit_apex_600fps.png"
+  },
+  {
+    "id": "viduit_hyperspeed",
+    "name": "VIDUIT HyperSpeed Neon Cape",
+    "category": "PvP & Clients",
+    "filename": "viduit_hyperspeed.png",
+    "url": "assets/capes/viduit_hyperspeed.png",
+    "tags": [
+      "viduit",
+      "hyperspeed",
+      "purple",
+      "neon"
+    ],
+    "file": "assets/capes/viduit_hyperspeed.png"
+  },
+  {
+    "id": "lunar_dragon_bw",
+    "name": "Lunar Dragon Monochrome",
+    "category": "PvP & Clients",
+    "filename": "lunar_dragon_bw.png",
+    "url": "assets/capes/lunar_dragon_bw.png",
+    "tags": [
+      "lunar",
+      "dragon",
+      "black",
+      "white",
+      "pvp"
+    ],
+    "file": "assets/capes/lunar_dragon_bw.png"
+  },
+  {
+    "id": "lunar_dragon_purple",
+    "name": "Lunar Dragon Void Purple",
+    "category": "PvP & Clients",
+    "filename": "lunar_dragon_purple.png",
+    "url": "assets/capes/lunar_dragon_purple.png",
+    "tags": [
+      "lunar",
+      "dragon",
+      "purple",
+      "pvp"
+    ],
+    "file": "assets/capes/lunar_dragon_purple.png"
+  },
+  {
+    "id": "lunar_dragon_cyan",
+    "name": "Lunar Dragon Cyan Frost",
+    "category": "PvP & Clients",
+    "filename": "lunar_dragon_cyan.png",
+    "url": "assets/capes/lunar_dragon_cyan.png",
+    "tags": [
+      "lunar",
+      "dragon",
+      "cyan",
+      "frost",
+      "pvp"
+    ],
+    "file": "assets/capes/lunar_dragon_cyan.png"
+  },
+  {
+    "id": "lunar_dragon_crimson",
+    "name": "Lunar Dragon Crimson Flame",
+    "category": "PvP & Clients",
+    "filename": "lunar_dragon_crimson.png",
+    "url": "assets/capes/lunar_dragon_crimson.png",
+    "tags": [
+      "lunar",
+      "dragon",
+      "crimson",
+      "red",
+      "pvp"
+    ],
+    "file": "assets/capes/lunar_dragon_crimson.png"
+  },
+  {
+    "id": "badlion_wings_silver",
+    "name": "Badlion Wings Silver Angel",
+    "category": "PvP & Clients",
+    "filename": "badlion_wings_silver.png",
+    "url": "assets/capes/badlion_wings_silver.png",
+    "tags": [
+      "badlion",
+      "wings",
+      "silver",
+      "angel",
+      "pvp"
+    ],
+    "file": "assets/capes/badlion_wings_silver.png"
+  },
+  {
+    "id": "badlion_wings_onyx",
+    "name": "Badlion Wings Dark Onyx",
+    "category": "PvP & Clients",
+    "filename": "badlion_wings_onyx.png",
+    "url": "assets/capes/badlion_wings_onyx.png",
+    "tags": [
+      "badlion",
+      "wings",
+      "onyx",
+      "dark",
+      "pvp"
+    ],
+    "file": "assets/capes/badlion_wings_onyx.png"
+  },
+  {
+    "id": "badlion_wings_gold",
+    "name": "Badlion Wings Golden Aura",
+    "category": "PvP & Clients",
+    "filename": "badlion_wings_gold.png",
+    "url": "assets/capes/badlion_wings_gold.png",
+    "tags": [
+      "badlion",
+      "wings",
+      "gold",
+      "pvp"
+    ],
+    "file": "assets/capes/badlion_wings_gold.png"
+  },
+  {
+    "id": "feather_angel_wings",
+    "name": "Feather Client Divine Wings",
+    "category": "PvP & Clients",
+    "filename": "feather_angel_wings.png",
+    "url": "assets/capes/feather_angel_wings.png",
+    "tags": [
+      "feather",
+      "wings",
+      "angel",
+      "client",
+      "pvp"
+    ],
+    "file": "assets/capes/feather_angel_wings.png"
+  },
+  {
+    "id": "feather_fallen_angel",
+    "name": "Feather Client Fallen Angel",
+    "category": "PvP & Clients",
+    "filename": "feather_fallen_angel.png",
+    "url": "assets/capes/feather_fallen_angel.png",
+    "tags": [
+      "feather",
+      "wings",
+      "fallen",
+      "red",
+      "pvp"
+    ],
+    "file": "assets/capes/feather_fallen_angel.png"
+  },
+  {
+    "id": "katana_crossed",
+    "name": "Katana Dual Crossed Swords",
+    "category": "PvP & Clients",
+    "filename": "katana_crossed.png",
+    "url": "assets/capes/katana_crossed.png",
+    "tags": [
+      "katana",
+      "swords",
+      "ninja",
+      "pvp"
+    ],
+    "file": "assets/capes/katana_crossed.png"
+  },
+  {
+    "id": "cyber_void_glitch",
+    "name": "Cyber Void Matrix Glitch",
+    "category": "PvP & Clients",
+    "filename": "cyber_void_glitch.png",
+    "url": "assets/capes/cyber_void_glitch.png",
+    "tags": [
+      "cyber",
+      "glitch",
+      "matrix",
+      "pvp"
+    ],
+    "file": "assets/capes/cyber_void_glitch.png"
+  },
+  {
+    "id": "neon_samurai",
+    "name": "Neon Samurai Crest",
+    "category": "PvP & Clients",
+    "filename": "neon_samurai.png",
+    "url": "assets/capes/neon_samurai.png",
+    "tags": [
+      "samurai",
+      "neon",
+      "japanese",
+      "pvp"
+    ],
+    "file": "assets/capes/neon_samurai.png"
+  },
+  {
+    "id": "lightning_strike",
+    "name": "Storm Lightning Striker",
+    "category": "PvP & Clients",
+    "filename": "lightning_strike.png",
+    "url": "assets/capes/lightning_strike.png",
+    "tags": [
+      "lightning",
+      "storm",
+      "thunder",
+      "pvp"
+    ],
+    "file": "assets/capes/lightning_strike.png"
+  },
+  {
+    "id": "frostbite_dagger",
+    "name": "Frostbite Ice Shard Cape",
+    "category": "PvP & Clients",
+    "filename": "frostbite_dagger.png",
+    "url": "assets/capes/frostbite_dagger.png",
+    "tags": [
+      "frostbite",
+      "ice",
+      "dagger",
+      "pvp"
+    ],
+    "file": "assets/capes/frostbite_dagger.png"
+  },
+  {
+    "id": "flame_blade",
+    "name": "Molten Flame Broadsword",
+    "category": "PvP & Clients",
+    "filename": "flame_blade.png",
+    "url": "assets/capes/flame_blade.png",
+    "tags": [
+      "flame",
+      "blade",
+      "fire",
+      "sword",
+      "pvp"
+    ],
+    "file": "assets/capes/flame_blade.png"
+  },
+  {
+    "id": "stealth_ninja",
+    "name": "Stealth Shadow Shuriken",
+    "category": "PvP & Clients",
+    "filename": "stealth_ninja.png",
+    "url": "assets/capes/stealth_ninja.png",
+    "tags": [
+      "ninja",
+      "stealth",
+      "shadow",
+      "pvp"
+    ],
+    "file": "assets/capes/stealth_ninja.png"
+  },
+  {
+    "id": "golden_skull_pirate",
+    "name": "Golden Skull Pirate Warlord",
+    "category": "PvP & Clients",
+    "filename": "golden_skull_pirate.png",
+    "url": "assets/capes/golden_skull_pirate.png",
+    "tags": [
+      "skull",
+      "pirate",
+      "gold",
+      "pvp"
+    ],
+    "file": "assets/capes/golden_skull_pirate.png"
+  },
+  {
+    "id": "diamond_king_crown",
+    "name": "Diamond PvP King Crown",
+    "category": "PvP & Clients",
+    "filename": "diamond_king_crown.png",
+    "url": "assets/capes/diamond_king_crown.png",
+    "tags": [
+      "crown",
+      "king",
+      "diamond",
+      "pvp"
+    ],
+    "file": "assets/capes/diamond_king_crown.png"
+  },
+  {
+    "id": "netherite_warlord",
+    "name": "Netherite Heavy Warlord",
+    "category": "PvP & Clients",
+    "filename": "netherite_warlord.png",
+    "url": "assets/capes/netherite_warlord.png",
+    "tags": [
+      "netherite",
+      "heavy",
+      "armor",
+      "pvp"
+    ],
+    "file": "assets/capes/netherite_warlord.png"
+  },
+  {
+    "id": "valkyrie_gold_wings",
+    "name": "Divine Valkyrie Wings",
+    "category": "PvP & Clients",
+    "filename": "valkyrie_gold_wings.png",
+    "url": "assets/capes/valkyrie_gold_wings.png",
+    "tags": [
+      "valkyrie",
+      "divine",
+      "wings",
+      "gold",
+      "pvp"
+    ],
+    "file": "assets/capes/valkyrie_gold_wings.png"
+  },
+  {
+    "id": "phoenix_rebirth",
+    "name": "Phoenix Rebirth Wings",
+    "category": "PvP & Clients",
+    "filename": "phoenix_rebirth.png",
+    "url": "assets/capes/phoenix_rebirth.png",
+    "tags": [
+      "phoenix",
+      "fire",
+      "wings",
+      "pvp"
+    ],
+    "file": "assets/capes/phoenix_rebirth.png"
+  },
+  {
+    "id": "grim_reaper_void",
+    "name": "Grim Reaper Scythe of Void",
+    "category": "PvP & Clients",
+    "filename": "grim_reaper_void.png",
+    "url": "assets/capes/grim_reaper_void.png",
+    "tags": [
+      "reaper",
+      "scythe",
+      "death",
+      "pvp"
+    ],
+    "file": "assets/capes/grim_reaper_void.png"
+  },
+  {
+    "id": "target_bullseye",
+    "name": "Archery Target Bullseye",
+    "category": "PvP & Clients",
+    "filename": "target_bullseye.png",
+    "url": "assets/capes/target_bullseye.png",
+    "tags": [
+      "target",
+      "archery",
+      "bow",
+      "pvp"
+    ],
+    "file": "assets/capes/target_bullseye.png"
+  },
+  {
+    "id": "critical_hit_star",
+    "name": "Critical Hit Particle Star",
+    "category": "PvP & Clients",
+    "filename": "critical_hit_star.png",
+    "url": "assets/capes/critical_hit_star.png",
+    "tags": [
+      "critical",
+      "particle",
+      "star",
+      "pvp"
+    ],
+    "file": "assets/capes/critical_hit_star.png"
+  },
+  {
+    "id": "combo_streak_10x",
+    "name": "Combo Master 10x Hit Streak",
+    "category": "PvP & Clients",
+    "filename": "combo_streak_10x.png",
+    "url": "assets/capes/combo_streak_10x.png",
+    "tags": [
+      "combo",
+      "hit",
+      "streak",
+      "pvp"
+    ],
+    "file": "assets/capes/combo_streak_10x.png"
+  },
+  {
+    "id": "bedwars_emerald_rush",
+    "name": "Bedwars Emerald Rush",
+    "category": "PvP & Clients",
+    "filename": "bedwars_emerald_rush.png",
+    "url": "assets/capes/bedwars_emerald_rush.png",
+    "tags": [
+      "bedwars",
+      "emerald",
+      "rush",
+      "pvp"
+    ],
+    "file": "assets/capes/bedwars_emerald_rush.png"
+  },
+  {
+    "id": "skywars_void_pearl",
+    "name": "Skywars Void Ender Pearl",
+    "category": "PvP & Clients",
+    "filename": "skywars_void_pearl.png",
+    "url": "assets/capes/skywars_void_pearl.png",
+    "tags": [
+      "skywars",
+      "pearl",
+      "void",
+      "pvp"
+    ],
+    "file": "assets/capes/skywars_void_pearl.png"
+  },
+  {
+    "id": "uhc_golden_head",
+    "name": "UHC Golden Head Trophy",
+    "category": "PvP & Clients",
+    "filename": "uhc_golden_head.png",
+    "url": "assets/capes/uhc_golden_head.png",
+    "tags": [
+      "uhc",
+      "golden",
+      "head",
+      "pvp"
+    ],
+    "file": "assets/capes/uhc_golden_head.png"
+  },
+  {
+    "id": "potpvp_splash_healing",
+    "name": "PotPvP Splash Potion of Healing",
+    "category": "PvP & Clients",
+    "filename": "potpvp_splash_healing.png",
+    "url": "assets/capes/potpvp_splash_healing.png",
+    "tags": [
+      "potpvp",
+      "potion",
+      "healing",
+      "pvp"
+    ],
+    "file": "assets/capes/potpvp_splash_healing.png"
+  },
+  {
+    "id": "crystal_pvp_anchor",
+    "name": "Crystal PvP Respawn Anchor",
+    "category": "PvP & Clients",
+    "filename": "crystal_pvp_anchor.png",
+    "url": "assets/capes/crystal_pvp_anchor.png",
+    "tags": [
+      "crystal",
+      "anchor",
+      "respawn",
+      "pvp"
+    ],
+    "file": "assets/capes/crystal_pvp_anchor.png"
+  },
+  {
+    "id": "speedrunner_gold_clock",
+    "name": "Speedrunner Golden Timer",
+    "category": "PvP & Clients",
+    "filename": "speedrunner_gold_clock.png",
+    "url": "assets/capes/speedrunner_gold_clock.png",
+    "tags": [
+      "speedrun",
+      "clock",
+      "timer",
+      "pvp"
+    ],
+    "file": "assets/capes/speedrunner_gold_clock.png"
+  },
+  {
+    "id": "parkour_leap_boots",
+    "name": "Parkour Master Feather Leap",
+    "category": "PvP & Clients",
+    "filename": "parkour_leap_boots.png",
+    "url": "assets/capes/parkour_leap_boots.png",
+    "tags": [
+      "parkour",
+      "feather",
+      "jump",
+      "pvp"
+    ],
+    "file": "assets/capes/parkour_leap_boots.png"
+  },
+  {
+    "id": "elytra_ace_pilot",
+    "name": "Elytra Ace Pilot Crest",
+    "category": "PvP & Clients",
+    "filename": "elytra_ace_pilot.png",
+    "url": "assets/capes/elytra_ace_pilot.png",
+    "tags": [
+      "elytra",
+      "pilot",
+      "flight",
+      "pvp"
+    ],
+    "file": "assets/capes/elytra_ace_pilot.png"
+  },
+  {
+    "id": "redstone_circuit_master",
+    "name": "Redstone Circuit Core",
+    "category": "PvP & Clients",
+    "filename": "redstone_circuit_master.png",
+    "url": "assets/capes/redstone_circuit_master.png",
+    "tags": [
+      "redstone",
+      "circuit",
+      "tech",
+      "pvp"
+    ],
+    "file": "assets/capes/redstone_circuit_master.png"
+  },
+  {
+    "id": "block_clutch_god",
+    "name": "Block Clutch Godbridge",
+    "category": "PvP & Clients",
+    "filename": "block_clutch_god.png",
+    "url": "assets/capes/block_clutch_god.png",
+    "tags": [
+      "clutch",
+      "godbridge",
+      "breezily",
+      "pvp"
+    ],
+    "file": "assets/capes/block_clutch_god.png"
+  },
+  {
+    "id": "bow_master_snipers",
+    "name": "Bow Master Crossed Longbows",
+    "category": "PvP & Clients",
+    "filename": "bow_master_snipers.png",
+    "url": "assets/capes/bow_master_snipers.png",
+    "tags": [
+      "bow",
+      "sniper",
+      "archer",
+      "pvp"
+    ],
+    "file": "assets/capes/bow_master_snipers.png"
+  },
+  {
+    "id": "shield_wall_iron",
+    "name": "Iron Tower Shield Wall",
+    "category": "PvP & Clients",
+    "filename": "shield_wall_iron.png",
+    "url": "assets/capes/shield_wall_iron.png",
+    "tags": [
+      "shield",
+      "iron",
+      "tank",
+      "pvp"
+    ],
+    "file": "assets/capes/shield_wall_iron.png"
+  },
+  {
+    "id": "apex_champion_gold",
+    "name": "Apex Champion Grandmaster",
+    "category": "PvP & Clients",
+    "filename": "apex_champion_gold.png",
+    "url": "assets/capes/apex_champion_gold.png",
+    "tags": [
+      "apex",
+      "champion",
+      "gold",
+      "pvp"
+    ],
+    "file": "assets/capes/apex_champion_gold.png"
+  },
+  {
+    "id": "akatsuki_cloud",
+    "name": "Akatsuki Red Cloud",
+    "category": "Anime & Pop",
+    "filename": "akatsuki_cloud.png",
+    "url": "assets/capes/akatsuki_cloud.png",
+    "tags": [
+      "naruto",
+      "akatsuki",
+      "cloud",
+      "itachi",
+      "anime"
+    ],
+    "file": "assets/capes/akatsuki_cloud.png"
+  },
+  {
+    "id": "demon_slayer_tanjiro",
+    "name": "Demon Slayer Tanjiro Checker",
+    "category": "Anime & Pop",
+    "filename": "demon_slayer_tanjiro.png",
+    "url": "assets/capes/demon_slayer_tanjiro.png",
+    "tags": [
+      "demonslayer",
+      "tanjiro",
+      "checker",
+      "anime"
+    ],
+    "file": "assets/capes/demon_slayer_tanjiro.png"
+  },
+  {
+    "id": "demon_slayer_zenitsu",
+    "name": "Demon Slayer Zenitsu Triangles",
+    "category": "Anime & Pop",
+    "filename": "demon_slayer_zenitsu.png",
+    "url": "assets/capes/demon_slayer_zenitsu.png",
+    "tags": [
+      "demonslayer",
+      "zenitsu",
+      "yellow",
+      "thunder",
+      "anime"
+    ],
+    "file": "assets/capes/demon_slayer_zenitsu.png"
+  },
+  {
+    "id": "demon_slayer_nezuko",
+    "name": "Demon Slayer Nezuko Asanoha",
+    "category": "Anime & Pop",
+    "filename": "demon_slayer_nezuko.png",
+    "url": "assets/capes/demon_slayer_nezuko.png",
+    "tags": [
+      "demonslayer",
+      "nezuko",
+      "pink",
+      "anime"
+    ],
+    "file": "assets/capes/demon_slayer_nezuko.png"
+  },
+  {
+    "id": "demon_slayer_giyu",
+    "name": "Demon Slayer Giyu Split Haori",
+    "category": "Anime & Pop",
+    "filename": "demon_slayer_giyu.png",
+    "url": "assets/capes/demon_slayer_giyu.png",
+    "tags": [
+      "demonslayer",
+      "giyu",
+      "water",
+      "anime"
+    ],
+    "file": "assets/capes/demon_slayer_giyu.png"
+  },
+  {
+    "id": "demon_slayer_rengoku",
+    "name": "Demon Slayer Rengoku Flame",
+    "category": "Anime & Pop",
+    "filename": "demon_slayer_rengoku.png",
+    "url": "assets/capes/demon_slayer_rengoku.png",
+    "tags": [
+      "demonslayer",
+      "rengoku",
+      "flame",
+      "fire",
+      "anime"
+    ],
+    "file": "assets/capes/demon_slayer_rengoku.png"
+  },
+  {
+    "id": "naruto_uzumaki_spiral",
+    "name": "Naruto Uzumaki Clan Spiral",
+    "category": "Anime & Pop",
+    "filename": "naruto_uzumaki_spiral.png",
+    "url": "assets/capes/naruto_uzumaki_spiral.png",
+    "tags": [
+      "naruto",
+      "uzumaki",
+      "spiral",
+      "orange",
+      "anime"
+    ],
+    "file": "assets/capes/naruto_uzumaki_spiral.png"
+  },
+  {
+    "id": "sharingan_3tomoe",
+    "name": "Sharingan 3-Tomoe (Uchiha Clan)",
+    "category": "Anime & Pop",
+    "filename": "sharingan_3tomoe.png",
+    "url": "assets/capes/sharingan_3tomoe.png",
+    "tags": [
+      "sharingan",
+      "uchiha",
+      "sasuke",
+      "itachi",
+      "naruto",
+      "anime"
+    ],
+    "file": "assets/capes/sharingan_3tomoe.png"
+  },
+  {
+    "id": "mangekyo_sharingan",
+    "name": "Mangekyo Sharingan (Itachi)",
+    "category": "Anime & Pop",
+    "filename": "mangekyo_sharingan.png",
+    "url": "assets/capes/mangekyo_sharingan.png",
+    "tags": [
+      "mangekyo",
+      "itachi",
+      "pinwheel",
+      "naruto",
+      "anime"
+    ],
+    "file": "assets/capes/mangekyo_sharingan.png"
+  },
+  {
+    "id": "rinnegan_purple",
+    "name": "Rinnegan Concentric Ripples",
+    "category": "Anime & Pop",
+    "filename": "rinnegan_purple.png",
+    "url": "assets/capes/rinnegan_purple.png",
+    "tags": [
+      "rinnegan",
+      "pain",
+      "purple",
+      "naruto",
+      "anime"
+    ],
+    "file": "assets/capes/rinnegan_purple.png"
+  },
+  {
+    "id": "dbz_super_saiyan",
+    "name": "Dragon Ball Z Super Saiyan Gold",
+    "category": "Anime & Pop",
+    "filename": "dbz_super_saiyan.png",
+    "url": "assets/capes/dbz_super_saiyan.png",
+    "tags": [
+      "dragonball",
+      "goku",
+      "saiyan",
+      "dbz",
+      "anime"
+    ],
+    "file": "assets/capes/dbz_super_saiyan.png"
+  },
+  {
+    "id": "dbz_capsule_corp",
+    "name": "Dragon Ball Capsule Corp",
+    "category": "Anime & Pop",
+    "filename": "dbz_capsule_corp.png",
+    "url": "assets/capes/dbz_capsule_corp.png",
+    "tags": [
+      "dbz",
+      "capsule",
+      "bulma",
+      "vegeta",
+      "anime"
+    ],
+    "file": "assets/capes/dbz_capsule_corp.png"
+  },
+  {
+    "id": "one_piece_strawhat",
+    "name": "One Piece Straw Hat Jolly Roger",
+    "category": "Anime & Pop",
+    "filename": "one_piece_strawhat.png",
+    "url": "assets/capes/one_piece_strawhat.png",
+    "tags": [
+      "onepiece",
+      "luffy",
+      "strawhat",
+      "pirate",
+      "anime"
+    ],
+    "file": "assets/capes/one_piece_strawhat.png"
+  },
+  {
+    "id": "one_piece_whitebeard",
+    "name": "One Piece Whitebeard Crest",
+    "category": "Anime & Pop",
+    "filename": "one_piece_whitebeard.png",
+    "url": "assets/capes/one_piece_whitebeard.png",
+    "tags": [
+      "onepiece",
+      "whitebeard",
+      "cross",
+      "anime"
+    ],
+    "file": "assets/capes/one_piece_whitebeard.png"
+  },
+  {
+    "id": "one_piece_law_heart",
+    "name": "One Piece Law Heart Pirates",
+    "category": "Anime & Pop",
+    "filename": "one_piece_law_heart.png",
+    "url": "assets/capes/one_piece_law_heart.png",
+    "tags": [
+      "onepiece",
+      "law",
+      "heart",
+      "torao",
+      "anime"
+    ],
+    "file": "assets/capes/one_piece_law_heart.png"
+  },
+  {
+    "id": "aot_survey_corps",
+    "name": "Attack on Titan Wings of Freedom",
+    "category": "Anime & Pop",
+    "filename": "aot_survey_corps.png",
+    "url": "assets/capes/aot_survey_corps.png",
+    "tags": [
+      "aot",
+      "surveycorps",
+      "freedom",
+      "eren",
+      "levi",
+      "anime"
+    ],
+    "file": "assets/capes/aot_survey_corps.png"
+  },
+  {
+    "id": "aot_garrison_rose",
+    "name": "Attack on Titan Garrison Rose",
+    "category": "Anime & Pop",
+    "filename": "aot_garrison_rose.png",
+    "url": "assets/capes/aot_garrison_rose.png",
+    "tags": [
+      "aot",
+      "garrison",
+      "rose",
+      "anime"
+    ],
+    "file": "assets/capes/aot_garrison_rose.png"
+  },
+  {
+    "id": "aot_military_police",
+    "name": "Attack on Titan Military Police",
+    "category": "Anime & Pop",
+    "filename": "aot_military_police.png",
+    "url": "assets/capes/aot_military_police.png",
+    "tags": [
+      "aot",
+      "unicorn",
+      "police",
+      "anime"
+    ],
+    "file": "assets/capes/aot_military_police.png"
+  },
+  {
+    "id": "tokyo_ghoul_kaneki",
+    "name": "Tokyo Ghoul Kaneki Eye",
+    "category": "Anime & Pop",
+    "filename": "tokyo_ghoul_kaneki.png",
+    "url": "assets/capes/tokyo_ghoul_kaneki.png",
+    "tags": [
+      "tokyoghoul",
+      "kaneki",
+      "centipede",
+      "anime"
+    ],
+    "file": "assets/capes/tokyo_ghoul_kaneki.png"
+  },
+  {
+    "id": "bleach_shinigami",
+    "name": "Bleach Substitute Shinigami Badge",
+    "category": "Anime & Pop",
+    "filename": "bleach_shinigami.png",
+    "url": "assets/capes/bleach_shinigami.png",
+    "tags": [
+      "bleach",
+      "ichigo",
+      "shinigami",
+      "anime"
+    ],
+    "file": "assets/capes/bleach_shinigami.png"
+  },
+  {
+    "id": "bleach_hollow_mask",
+    "name": "Bleach Hollow Mask Stripes",
+    "category": "Anime & Pop",
+    "filename": "bleach_hollow_mask.png",
+    "url": "assets/capes/bleach_hollow_mask.png",
+    "tags": [
+      "bleach",
+      "hollow",
+      "ichigo",
+      "anime"
+    ],
+    "file": "assets/capes/bleach_hollow_mask.png"
+  },
+  {
+    "id": "jjk_gojo_six_eyes",
+    "name": "Jujutsu Kaisen Gojo Six Eyes",
+    "category": "Anime & Pop",
+    "filename": "jjk_gojo_six_eyes.png",
+    "url": "assets/capes/jjk_gojo_six_eyes.png",
+    "tags": [
+      "jjk",
+      "gojo",
+      "satoru",
+      "infinity",
+      "anime"
+    ],
+    "file": "assets/capes/jjk_gojo_six_eyes.png"
+  },
+  {
+    "id": "jjk_sukuna_tattoos",
+    "name": "Jujutsu Kaisen Sukuna Markings",
+    "category": "Anime & Pop",
+    "filename": "jjk_sukuna_tattoos.png",
+    "url": "assets/capes/jjk_sukuna_tattoos.png",
+    "tags": [
+      "jjk",
+      "sukuna",
+      "tattoos",
+      "king",
+      "anime"
+    ],
+    "file": "assets/capes/jjk_sukuna_tattoos.png"
+  },
+  {
+    "id": "mha_all_might",
+    "name": "My Hero Academia All Might",
+    "category": "Anime & Pop",
+    "filename": "mha_all_might.png",
+    "url": "assets/capes/mha_all_might.png",
+    "tags": [
+      "mha",
+      "allmight",
+      "hero",
+      "anime"
+    ],
+    "file": "assets/capes/mha_all_might.png"
+  },
+  {
+    "id": "mha_deku_full_cowl",
+    "name": "My Hero Academia Deku Lightning",
+    "category": "Anime & Pop",
+    "filename": "mha_deku_full_cowl.png",
+    "url": "assets/capes/mha_deku_full_cowl.png",
+    "tags": [
+      "mha",
+      "deku",
+      "oneforall",
+      "anime"
+    ],
+    "file": "assets/capes/mha_deku_full_cowl.png"
+  },
+  {
+    "id": "hxh_hunter_license",
+    "name": "Hunter x Hunter Triple Star",
+    "category": "Anime & Pop",
+    "filename": "hxh_hunter_license.png",
+    "url": "assets/capes/hxh_hunter_license.png",
+    "tags": [
+      "hxh",
+      "gon",
+      "killua",
+      "hunter",
+      "anime"
+    ],
+    "file": "assets/capes/hxh_hunter_license.png"
+  },
+  {
+    "id": "fma_flamel_cross",
+    "name": "Fullmetal Alchemist Flamel Cross",
+    "category": "Anime & Pop",
+    "filename": "fma_flamel_cross.png",
+    "url": "assets/capes/fma_flamel_cross.png",
+    "tags": [
+      "fma",
+      "edward",
+      "alchemist",
+      "anime"
+    ],
+    "file": "assets/capes/fma_flamel_cross.png"
+  },
+  {
+    "id": "fma_ouroboros_tattoo",
+    "name": "Fullmetal Alchemist Ouroboros",
+    "category": "Anime & Pop",
+    "filename": "fma_ouroboros_tattoo.png",
+    "url": "assets/capes/fma_ouroboros_tattoo.png",
+    "tags": [
+      "fma",
+      "ouroboros",
+      "homunculus",
+      "anime"
+    ],
+    "file": "assets/capes/fma_ouroboros_tattoo.png"
+  },
+  {
+    "id": "death_note_l_gothic",
+    "name": "Death Note Gothic L Crest",
+    "category": "Anime & Pop",
+    "filename": "death_note_l_gothic.png",
+    "url": "assets/capes/death_note_l_gothic.png",
+    "tags": [
+      "deathnote",
+      "kira",
+      "lawliet",
+      "anime"
+    ],
+    "file": "assets/capes/death_note_l_gothic.png"
+  },
+  {
+    "id": "solo_leveling_arise",
+    "name": "Solo Leveling Shadow Monarch Arise",
+    "category": "Anime & Pop",
+    "filename": "solo_leveling_arise.png",
+    "url": "assets/capes/solo_leveling_arise.png",
+    "tags": [
+      "sololeveling",
+      "jinwoo",
+      "arise",
+      "shadow",
+      "anime"
+    ],
+    "file": "assets/capes/solo_leveling_arise.png"
+  },
+  {
+    "id": "cyberpunk_sandevistan",
+    "name": "Cyberpunk Edgerunners Sandevistan",
+    "category": "Anime & Pop",
+    "filename": "cyberpunk_sandevistan.png",
+    "url": "assets/capes/cyberpunk_sandevistan.png",
+    "tags": [
+      "cyberpunk",
+      "edgerunners",
+      "david",
+      "lucy",
+      "anime"
+    ],
+    "file": "assets/capes/cyberpunk_sandevistan.png"
+  },
+  {
+    "id": "jojo_menacing_kanji",
+    "name": "JoJo Bizarre Adventure Menacing",
+    "category": "Anime & Pop",
+    "filename": "jojo_menacing_kanji.png",
+    "url": "assets/capes/jojo_menacing_kanji.png",
+    "tags": [
+      "jojo",
+      "menacing",
+      "dio",
+      "jotaro",
+      "anime"
+    ],
+    "file": "assets/capes/jojo_menacing_kanji.png"
+  },
+  {
+    "id": "jojo_stand_arrow",
+    "name": "JoJo Stand Arrow of Destiny",
+    "category": "Anime & Pop",
+    "filename": "jojo_stand_arrow.png",
+    "url": "assets/capes/jojo_stand_arrow.png",
+    "tags": [
+      "jojo",
+      "arrow",
+      "stand",
+      "requiem",
+      "anime"
+    ],
+    "file": "assets/capes/jojo_stand_arrow.png"
+  },
+  {
+    "id": "pokemon_pokeball",
+    "name": "Pokémon Classic Pokéball",
+    "category": "Anime & Pop",
+    "filename": "pokemon_pokeball.png",
+    "url": "assets/capes/pokemon_pokeball.png",
+    "tags": [
+      "pokemon",
+      "pokeball",
+      "classic",
+      "nintendo"
+    ],
+    "file": "assets/capes/pokemon_pokeball.png"
+  },
+  {
+    "id": "pokemon_great_ball",
+    "name": "Pokémon Great Ball Blue",
+    "category": "Anime & Pop",
+    "filename": "pokemon_great_ball.png",
+    "url": "assets/capes/pokemon_great_ball.png",
+    "tags": [
+      "pokemon",
+      "greatball",
+      "blue"
+    ],
+    "file": "assets/capes/pokemon_great_ball.png"
+  },
+  {
+    "id": "pokemon_ultra_ball",
+    "name": "Pokémon Ultra Ball Gold",
+    "category": "Anime & Pop",
+    "filename": "pokemon_ultra_ball.png",
+    "url": "assets/capes/pokemon_ultra_ball.png",
+    "tags": [
+      "pokemon",
+      "ultraball",
+      "black",
+      "gold"
+    ],
+    "file": "assets/capes/pokemon_ultra_ball.png"
+  },
+  {
+    "id": "pokemon_master_ball",
+    "name": "Pokémon Master Ball Legendary",
+    "category": "Anime & Pop",
+    "filename": "pokemon_master_ball.png",
+    "url": "assets/capes/pokemon_master_ball.png",
+    "tags": [
+      "pokemon",
+      "masterball",
+      "mewtwo",
+      "legendary"
+    ],
+    "file": "assets/capes/pokemon_master_ball.png"
+  },
+  {
+    "id": "pokemon_pikachu",
+    "name": "Pokémon Pikachu Lightning Tail",
+    "category": "Anime & Pop",
+    "filename": "pokemon_pikachu.png",
+    "url": "assets/capes/pokemon_pikachu.png",
+    "tags": [
+      "pokemon",
+      "pikachu",
+      "yellow",
+      "lightning"
+    ],
+    "file": "assets/capes/pokemon_pikachu.png"
+  },
+  {
+    "id": "pokemon_charizard",
+    "name": "Pokémon Charizard Fire Breath",
+    "category": "Anime & Pop",
+    "filename": "pokemon_charizard.png",
+    "url": "assets/capes/pokemon_charizard.png",
+    "tags": [
+      "pokemon",
+      "charizard",
+      "fire",
+      "dragon"
+    ],
+    "file": "assets/capes/pokemon_charizard.png"
+  },
+  {
+    "id": "pokemon_gengar",
+    "name": "Pokémon Gengar Shadow Smile",
+    "category": "Anime & Pop",
+    "filename": "pokemon_gengar.png",
+    "url": "assets/capes/pokemon_gengar.png",
+    "tags": [
+      "pokemon",
+      "gengar",
+      "ghost",
+      "purple"
+    ],
+    "file": "assets/capes/pokemon_gengar.png"
+  },
+  {
+    "id": "ghibli_totoro",
+    "name": "Studio Ghibli Totoro Spirit",
+    "category": "Anime & Pop",
+    "filename": "ghibli_totoro.png",
+    "url": "assets/capes/ghibli_totoro.png",
+    "tags": [
+      "ghibli",
+      "totoro",
+      "forest",
+      "spirit",
+      "anime"
+    ],
+    "file": "assets/capes/ghibli_totoro.png"
+  },
+  {
+    "id": "ghibli_noface",
+    "name": "Studio Ghibli No-Face Mask",
+    "category": "Anime & Pop",
+    "filename": "ghibli_noface.png",
+    "url": "assets/capes/ghibli_noface.png",
+    "tags": [
+      "ghibli",
+      "noface",
+      "spiritedaway",
+      "anime"
+    ],
+    "file": "assets/capes/ghibli_noface.png"
+  },
+  {
+    "id": "starwars_empire",
+    "name": "Star Wars Galactic Empire Crest",
+    "category": "Anime & Pop",
+    "filename": "starwars_empire.png",
+    "url": "assets/capes/starwars_empire.png",
+    "tags": [
+      "starwars",
+      "empire",
+      "vader",
+      "sith"
+    ],
+    "file": "assets/capes/starwars_empire.png"
+  },
+  {
+    "id": "starwars_rebel",
+    "name": "Star Wars Rebel Alliance Starbird",
+    "category": "Anime & Pop",
+    "filename": "starwars_rebel.png",
+    "url": "assets/capes/starwars_rebel.png",
+    "tags": [
+      "starwars",
+      "rebel",
+      "alliance",
+      "jedi"
+    ],
+    "file": "assets/capes/starwars_rebel.png"
+  },
+  {
+    "id": "starwars_mandalorian",
+    "name": "Star Wars Mandalorian Mudhorn",
+    "category": "Anime & Pop",
+    "filename": "starwars_mandalorian.png",
+    "url": "assets/capes/starwars_mandalorian.png",
+    "tags": [
+      "starwars",
+      "mandalorian",
+      "beskar",
+      "mudhorn"
+    ],
+    "file": "assets/capes/starwars_mandalorian.png"
+  },
+  {
+    "id": "ender_dragon_eyes",
+    "name": "Ender Dragon Wings & Purple Eyes",
+    "category": "Mobs & Biomes",
+    "filename": "ender_dragon_eyes.png",
+    "url": "assets/capes/ender_dragon_eyes.png",
+    "tags": [
+      "ender",
+      "dragon",
+      "boss",
+      "purple"
+    ],
+    "file": "assets/capes/ender_dragon_eyes.png"
+  },
+  {
+    "id": "warden_sculk_heart",
+    "name": "Warden Sculk Soul Heart",
+    "category": "Mobs & Biomes",
+    "filename": "warden_sculk_heart.png",
+    "url": "assets/capes/warden_sculk_heart.png",
+    "tags": [
+      "warden",
+      "sculk",
+      "deepdark",
+      "cyan"
+    ],
+    "file": "assets/capes/warden_sculk_heart.png"
+  },
+  {
+    "id": "creeper_classic_green",
+    "name": "Creeper Classic Camouflage",
+    "category": "Mobs & Biomes",
+    "filename": "creeper_classic_green.png",
+    "url": "assets/capes/creeper_classic_green.png",
+    "tags": [
+      "creeper",
+      "green",
+      "classic",
+      "mob"
+    ],
+    "file": "assets/capes/creeper_classic_green.png"
+  },
+  {
+    "id": "charged_creeper_neon",
+    "name": "Charged Creeper Electric Blue",
+    "category": "Mobs & Biomes",
+    "filename": "charged_creeper_neon.png",
+    "url": "assets/capes/charged_creeper_neon.png",
+    "tags": [
+      "charged",
+      "creeper",
+      "electric",
+      "lightning"
+    ],
+    "file": "assets/capes/charged_creeper_neon.png"
+  },
+  {
+    "id": "enderman_teleport",
+    "name": "Enderman Void Teleport",
+    "category": "Mobs & Biomes",
+    "filename": "enderman_teleport.png",
+    "url": "assets/capes/enderman_teleport.png",
+    "tags": [
+      "enderman",
+      "teleport",
+      "purple",
+      "mob"
+    ],
+    "file": "assets/capes/enderman_teleport.png"
+  },
+  {
+    "id": "blaze_core_fire",
+    "name": "Blaze Rods & Fire Core",
+    "category": "Mobs & Biomes",
+    "filename": "blaze_core_fire.png",
+    "url": "assets/capes/blaze_core_fire.png",
+    "tags": [
+      "blaze",
+      "nether",
+      "fire",
+      "mob"
+    ],
+    "file": "assets/capes/blaze_core_fire.png"
+  },
+  {
+    "id": "wither_three_skulls",
+    "name": "Wither Boss 3 Skulls",
+    "category": "Mobs & Biomes",
+    "filename": "wither_three_skulls.png",
+    "url": "assets/capes/wither_three_skulls.png",
+    "tags": [
+      "wither",
+      "skulls",
+      "netherstar",
+      "boss"
+    ],
+    "file": "assets/capes/wither_three_skulls.png"
+  },
+  {
+    "id": "wither_storm_command",
+    "name": "Wither Storm Command Block Core",
+    "category": "Mobs & Biomes",
+    "filename": "wither_storm_command.png",
+    "url": "assets/capes/wither_storm_command.png",
+    "tags": [
+      "witherstorm",
+      "commandblock",
+      "storymode",
+      "boss"
+    ],
+    "file": "assets/capes/wither_storm_command.png"
+  },
+  {
+    "id": "breeze_wind_swirl",
+    "name": "Breeze Trial Chamber Wind",
+    "category": "Mobs & Biomes",
+    "filename": "breeze_wind_swirl.png",
+    "url": "assets/capes/breeze_wind_swirl.png",
+    "tags": [
+      "breeze",
+      "trial",
+      "chamber",
+      "wind",
+      "1.21"
+    ],
+    "file": "assets/capes/breeze_wind_swirl.png"
+  },
+  {
+    "id": "bogged_mossy_skull",
+    "name": "Bogged Mossy Skeleton",
+    "category": "Mobs & Biomes",
+    "filename": "bogged_mossy_skull.png",
+    "url": "assets/capes/bogged_mossy_skull.png",
+    "tags": [
+      "bogged",
+      "skeleton",
+      "moss",
+      "poison",
+      "1.21"
+    ],
+    "file": "assets/capes/bogged_mossy_skull.png"
+  },
+  {
+    "id": "allay_golden_note",
+    "name": "Allay Friendly Fairy & Music",
+    "category": "Mobs & Biomes",
+    "filename": "allay_golden_note.png",
+    "url": "assets/capes/allay_golden_note.png",
+    "tags": [
+      "allay",
+      "blue",
+      "fairy",
+      "music"
+    ],
+    "file": "assets/capes/allay_golden_note.png"
+  },
+  {
+    "id": "axolotl_lucy_pink",
+    "name": "Axolotl Lucy Pink Gills",
+    "category": "Mobs & Biomes",
+    "filename": "axolotl_lucy_pink.png",
+    "url": "assets/capes/axolotl_lucy_pink.png",
+    "tags": [
+      "axolotl",
+      "pink",
+      "cute",
+      "mob"
+    ],
+    "file": "assets/capes/axolotl_lucy_pink.png"
+  },
+  {
+    "id": "sniffer_ancient_egg",
+    "name": "Sniffer Ancient Blossom",
+    "category": "Mobs & Biomes",
+    "filename": "sniffer_ancient_egg.png",
+    "url": "assets/capes/sniffer_ancient_egg.png",
+    "tags": [
+      "sniffer",
+      "ancient",
+      "egg",
+      "plant"
+    ],
+    "file": "assets/capes/sniffer_ancient_egg.png"
+  },
+  {
+    "id": "phantom_night_membrane",
+    "name": "Phantom Night Membrane",
+    "category": "Mobs & Biomes",
+    "filename": "phantom_night_membrane.png",
+    "url": "assets/capes/phantom_night_membrane.png",
+    "tags": [
+      "phantom",
+      "night",
+      "membrane",
+      "green"
+    ],
+    "file": "assets/capes/phantom_night_membrane.png"
+  },
+  {
+    "id": "ghast_crying_fireball",
+    "name": "Ghast Crying Nether Fireball",
+    "category": "Mobs & Biomes",
+    "filename": "ghast_crying_fireball.png",
+    "url": "assets/capes/ghast_crying_fireball.png",
+    "tags": [
+      "ghast",
+      "crying",
+      "fireball",
+      "nether"
+    ],
+    "file": "assets/capes/ghast_crying_fireball.png"
+  },
+  {
+    "id": "piglin_brute_gold",
+    "name": "Piglin Brute Golden Tusk",
+    "category": "Mobs & Biomes",
+    "filename": "piglin_brute_gold.png",
+    "url": "assets/capes/piglin_brute_gold.png",
+    "tags": [
+      "piglin",
+      "brute",
+      "nether",
+      "gold"
+    ],
+    "file": "assets/capes/piglin_brute_gold.png"
+  },
+  {
+    "id": "slime_bouncing_cube",
+    "name": "Slime Bouncing Green Jelly",
+    "category": "Mobs & Biomes",
+    "filename": "slime_bouncing_cube.png",
+    "url": "assets/capes/slime_bouncing_cube.png",
+    "tags": [
+      "slime",
+      "green",
+      "bouncy",
+      "mob"
+    ],
+    "file": "assets/capes/slime_bouncing_cube.png"
+  },
+  {
+    "id": "magma_cube_core",
+    "name": "Magma Cube Molten Layers",
+    "category": "Mobs & Biomes",
+    "filename": "magma_cube_core.png",
+    "url": "assets/capes/magma_cube_core.png",
+    "tags": [
+      "magmacube",
+      "molten",
+      "lava",
+      "nether"
+    ],
+    "file": "assets/capes/magma_cube_core.png"
+  },
+  {
+    "id": "guardian_ocean_laser",
+    "name": "Guardian Ocean Laser Eye",
+    "category": "Mobs & Biomes",
+    "filename": "guardian_ocean_laser.png",
+    "url": "assets/capes/guardian_ocean_laser.png",
+    "tags": [
+      "guardian",
+      "laser",
+      "ocean",
+      "elder"
+    ],
+    "file": "assets/capes/guardian_ocean_laser.png"
+  },
+  {
+    "id": "netherite_block_heavy",
+    "name": "Netherite Reinforced Armor Block",
+    "category": "Mobs & Biomes",
+    "filename": "netherite_block_heavy.png",
+    "url": "assets/capes/netherite_block_heavy.png",
+    "tags": [
+      "netherite",
+      "block",
+      "heavy",
+      "armor"
+    ],
+    "file": "assets/capes/netherite_block_heavy.png"
+  },
+  {
+    "id": "diamond_block_gem",
+    "name": "Diamond Block Crystal Facets",
+    "category": "Mobs & Biomes",
+    "filename": "diamond_block_gem.png",
+    "url": "assets/capes/diamond_block_gem.png",
+    "tags": [
+      "diamond",
+      "gem",
+      "crystal",
+      "ore"
+    ],
+    "file": "assets/capes/diamond_block_gem.png"
+  },
+  {
+    "id": "emerald_block_trade",
+    "name": "Emerald Block Villager Trade",
+    "category": "Mobs & Biomes",
+    "filename": "emerald_block_trade.png",
+    "url": "assets/capes/emerald_block_trade.png",
+    "tags": [
+      "emerald",
+      "trade",
+      "villager",
+      "ore"
+    ],
+    "file": "assets/capes/emerald_block_trade.png"
+  },
+  {
+    "id": "redstone_dust_power",
+    "name": "Redstone Dust High Power 15",
+    "category": "Mobs & Biomes",
+    "filename": "redstone_dust_power.png",
+    "url": "assets/capes/redstone_dust_power.png",
+    "tags": [
+      "redstone",
+      "dust",
+      "power",
+      "circuit"
+    ],
+    "file": "assets/capes/redstone_dust_power.png"
+  },
+  {
+    "id": "lapis_enchant_runes",
+    "name": "Lapis Lazuli Enchanting Runes",
+    "category": "Mobs & Biomes",
+    "filename": "lapis_enchant_runes.png",
+    "url": "assets/capes/lapis_enchant_runes.png",
+    "tags": [
+      "lapis",
+      "enchanting",
+      "runes",
+      "magic"
+    ],
+    "file": "assets/capes/lapis_enchant_runes.png"
+  },
+  {
+    "id": "golden_apple_notch",
+    "name": "Enchanted Golden Apple of Notch",
+    "category": "Mobs & Biomes",
+    "filename": "golden_apple_notch.png",
+    "url": "assets/capes/golden_apple_notch.png",
+    "tags": [
+      "goldenapple",
+      "notch",
+      "enchanted",
+      "regen"
+    ],
+    "file": "assets/capes/golden_apple_notch.png"
+  },
+  {
+    "id": "totem_of_undying_revive",
+    "name": "Totem of Undying Divine Savior",
+    "category": "Mobs & Biomes",
+    "filename": "totem_of_undying_revive.png",
+    "url": "assets/capes/totem_of_undying_revive.png",
+    "tags": [
+      "totem",
+      "undying",
+      "revive",
+      "emerald"
+    ],
+    "file": "assets/capes/totem_of_undying_revive.png"
+  },
+  {
+    "id": "enchanting_table_book",
+    "name": "Enchanting Table Mystic Book",
+    "category": "Mobs & Biomes",
+    "filename": "enchanting_table_book.png",
+    "url": "assets/capes/enchanting_table_book.png",
+    "tags": [
+      "enchanting",
+      "table",
+      "book",
+      "magic"
+    ],
+    "file": "assets/capes/enchanting_table_book.png"
+  },
+  {
+    "id": "end_portal_void_stars",
+    "name": "End Portal Swirling Void Stars",
+    "category": "Mobs & Biomes",
+    "filename": "end_portal_void_stars.png",
+    "url": "assets/capes/end_portal_void_stars.png",
+    "tags": [
+      "endportal",
+      "void",
+      "stars",
+      "stronghold"
+    ],
+    "file": "assets/capes/end_portal_void_stars.png"
+  },
+  {
+    "id": "nether_portal_swirl",
+    "name": "Nether Portal Obsidian Swirl",
+    "category": "Mobs & Biomes",
+    "filename": "nether_portal_swirl.png",
+    "url": "assets/capes/nether_portal_swirl.png",
+    "tags": [
+      "netherportal",
+      "obsidian",
+      "purple",
+      "swirl"
+    ],
+    "file": "assets/capes/nether_portal_swirl.png"
+  },
+  {
+    "id": "sculk_shrieker_sonic",
+    "name": "Sculk Shrieker Sonic Boom",
+    "category": "Mobs & Biomes",
+    "filename": "sculk_shrieker_sonic.png",
+    "url": "assets/capes/sculk_shrieker_sonic.png",
+    "tags": [
+      "sculk",
+      "shrieker",
+      "sonic",
+      "ancientcity"
+    ],
+    "file": "assets/capes/sculk_shrieker_sonic.png"
+  },
+  {
+    "id": "lush_caves_spore",
+    "name": "Lush Caves Spore Blossom",
+    "category": "Mobs & Biomes",
+    "filename": "lush_caves_spore.png",
+    "url": "assets/capes/lush_caves_spore.png",
+    "tags": [
+      "lushcaves",
+      "spore",
+      "blossom",
+      "green"
+    ],
+    "file": "assets/capes/lush_caves_spore.png"
+  },
+  {
+    "id": "deep_dark_ancient_city",
+    "name": "Deep Dark Ancient City Ruin",
+    "category": "Mobs & Biomes",
+    "filename": "deep_dark_ancient_city.png",
+    "url": "assets/capes/deep_dark_ancient_city.png",
+    "tags": [
+      "deepdark",
+      "ancientcity",
+      "ruins"
+    ],
+    "file": "assets/capes/deep_dark_ancient_city.png"
+  },
+  {
+    "id": "badlands_terracotta",
+    "name": "Badlands Terracotta Sunset",
+    "category": "Mobs & Biomes",
+    "filename": "badlands_terracotta.png",
+    "url": "assets/capes/badlands_terracotta.png",
+    "tags": [
+      "badlands",
+      "mesa",
+      "terracotta",
+      "sunset"
+    ],
+    "file": "assets/capes/badlands_terracotta.png"
+  },
+  {
+    "id": "cherry_grove_petals",
+    "name": "Cherry Grove Falling Petals",
+    "category": "Mobs & Biomes",
+    "filename": "cherry_grove_petals.png",
+    "url": "assets/capes/cherry_grove_petals.png",
+    "tags": [
+      "cherry",
+      "grove",
+      "petals",
+      "pink"
+    ],
+    "file": "assets/capes/cherry_grove_petals.png"
+  },
+  {
+    "id": "deepslate_diamond_ore",
+    "name": "Deepslate Diamond Ore Vein",
+    "category": "Mobs & Biomes",
+    "filename": "deepslate_diamond_ore.png",
+    "url": "assets/capes/deepslate_diamond_ore.png",
+    "tags": [
+      "deepslate",
+      "diamond",
+      "ore",
+      "mining"
+    ],
+    "file": "assets/capes/deepslate_diamond_ore.png"
+  },
+  {
+    "id": "synthwave_sunset_grid",
+    "name": "Retro Synthwave Sunset & Grid",
+    "category": "Aesthetics & Flags",
+    "filename": "synthwave_sunset_grid.png",
+    "url": "assets/capes/synthwave_sunset_grid.png",
+    "tags": [
+      "synthwave",
+      "retrowave",
+      "sunset",
+      "neon",
+      "aesthetic"
+    ],
+    "file": "assets/capes/synthwave_sunset_grid.png"
+  },
+  {
+    "id": "vaporwave_greek_statue",
+    "name": "Vaporwave Pastel Dream",
+    "category": "Aesthetics & Flags",
+    "filename": "vaporwave_greek_statue.png",
+    "url": "assets/capes/vaporwave_greek_statue.png",
+    "tags": [
+      "vaporwave",
+      "pastel",
+      "pink",
+      "aesthetic"
+    ],
+    "file": "assets/capes/vaporwave_greek_statue.png"
+  },
+  {
+    "id": "starry_night_galaxy",
+    "name": "Starry Night Spiral Galaxy",
+    "category": "Aesthetics & Flags",
+    "filename": "starry_night_galaxy.png",
+    "url": "assets/capes/starry_night_galaxy.png",
+    "tags": [
+      "starry",
+      "night",
+      "galaxy",
+      "space",
+      "aesthetic"
+    ],
+    "file": "assets/capes/starry_night_galaxy.png"
+  },
+  {
+    "id": "aurora_borealis_sky",
+    "name": "Aurora Borealis Mystic Night",
+    "category": "Aesthetics & Flags",
+    "filename": "aurora_borealis_sky.png",
+    "url": "assets/capes/aurora_borealis_sky.png",
+    "tags": [
+      "aurora",
+      "borealis",
+      "northern",
+      "aesthetic"
+    ],
+    "file": "assets/capes/aurora_borealis_sky.png"
+  },
+  {
+    "id": "cyber_matrix_green",
+    "name": "Cyberpunk Matrix Rain",
+    "category": "Aesthetics & Flags",
+    "filename": "cyber_matrix_green.png",
+    "url": "assets/capes/cyber_matrix_green.png",
+    "tags": [
+      "matrix",
+      "cyberpunk",
+      "green",
+      "hacker",
+      "aesthetic"
+    ],
+    "file": "assets/capes/cyber_matrix_green.png"
+  },
+  {
+    "id": "sakura_blossom_falling",
+    "name": "Sakura Blossom Falling Petals",
+    "category": "Aesthetics & Flags",
+    "filename": "sakura_blossom_falling.png",
+    "url": "assets/capes/sakura_blossom_falling.png",
+    "tags": [
+      "sakura",
+      "blossom",
+      "japan",
+      "pink",
+      "aesthetic"
+    ],
+    "file": "assets/capes/sakura_blossom_falling.png"
+  },
+  {
+    "id": "deep_ocean_bioluminescence",
+    "name": "Deep Ocean Bioluminescence",
+    "category": "Aesthetics & Flags",
+    "filename": "deep_ocean_bioluminescence.png",
+    "url": "assets/capes/deep_ocean_bioluminescence.png",
+    "tags": [
+      "ocean",
+      "bioluminescence",
+      "blue",
+      "cyan",
+      "aesthetic"
+    ],
+    "file": "assets/capes/deep_ocean_bioluminescence.png"
+  },
+  {
+    "id": "pride_rainbow_progress",
+    "name": "Pride Progress Rainbow Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_rainbow_progress.png",
+    "url": "assets/capes/pride_rainbow_progress.png",
+    "tags": [
+      "pride",
+      "rainbow",
+      "lgbt",
+      "flag"
+    ],
+    "file": "assets/capes/pride_rainbow_progress.png"
+  },
+  {
+    "id": "pride_transgender",
+    "name": "Transgender Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_transgender.png",
+    "url": "assets/capes/pride_transgender.png",
+    "tags": [
+      "trans",
+      "transgender",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_transgender.png"
+  },
+  {
+    "id": "pride_bisexual",
+    "name": "Bisexual Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_bisexual.png",
+    "url": "assets/capes/pride_bisexual.png",
+    "tags": [
+      "bi",
+      "bisexual",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_bisexual.png"
+  },
+  {
+    "id": "pride_nonbinary",
+    "name": "Non-Binary Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_nonbinary.png",
+    "url": "assets/capes/pride_nonbinary.png",
+    "tags": [
+      "nonbinary",
+      "enby",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_nonbinary.png"
+  },
+  {
+    "id": "pride_pansexual",
+    "name": "Pansexual Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_pansexual.png",
+    "url": "assets/capes/pride_pansexual.png",
+    "tags": [
+      "pan",
+      "pansexual",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_pansexual.png"
+  },
+  {
+    "id": "pride_lesbian",
+    "name": "Lesbian Sunset Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_lesbian.png",
+    "url": "assets/capes/pride_lesbian.png",
+    "tags": [
+      "lesbian",
+      "sunset",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_lesbian.png"
+  },
+  {
+    "id": "pride_asexual",
+    "name": "Asexual Pride Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "pride_asexual.png",
+    "url": "assets/capes/pride_asexual.png",
+    "tags": [
+      "ace",
+      "asexual",
+      "pride",
+      "flag"
+    ],
+    "file": "assets/capes/pride_asexual.png"
+  },
+  {
+    "id": "flag_japan",
+    "name": "Japan Rising Sun Hinomaru",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_japan.png",
+    "url": "assets/capes/flag_japan.png",
+    "tags": [
+      "japan",
+      "flag",
+      "tokyo",
+      "hinomaru"
+    ],
+    "file": "assets/capes/flag_japan.png"
+  },
+  {
+    "id": "flag_usa",
+    "name": "United States Stars & Stripes",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_usa.png",
+    "url": "assets/capes/flag_usa.png",
+    "tags": [
+      "usa",
+      "america",
+      "flag",
+      "stars"
+    ],
+    "file": "assets/capes/flag_usa.png"
+  },
+  {
+    "id": "flag_uk",
+    "name": "United Kingdom Union Jack",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_uk.png",
+    "url": "assets/capes/flag_uk.png",
+    "tags": [
+      "uk",
+      "britain",
+      "flag",
+      "unionjack"
+    ],
+    "file": "assets/capes/flag_uk.png"
+  },
+  {
+    "id": "flag_canada",
+    "name": "Canada Maple Leaf Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_canada.png",
+    "url": "assets/capes/flag_canada.png",
+    "tags": [
+      "canada",
+      "maple",
+      "leaf",
+      "flag"
+    ],
+    "file": "assets/capes/flag_canada.png"
+  },
+  {
+    "id": "flag_germany",
+    "name": "Germany Flag Tricolor",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_germany.png",
+    "url": "assets/capes/flag_germany.png",
+    "tags": [
+      "germany",
+      "flag",
+      "deutschland"
+    ],
+    "file": "assets/capes/flag_germany.png"
+  },
+  {
+    "id": "flag_france",
+    "name": "France Tricolor Blue White Red",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_france.png",
+    "url": "assets/capes/flag_france.png",
+    "tags": [
+      "france",
+      "french",
+      "flag",
+      "tricolor"
+    ],
+    "file": "assets/capes/flag_france.png"
+  },
+  {
+    "id": "flag_brazil",
+    "name": "Brazil Green & Gold Diamond",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_brazil.png",
+    "url": "assets/capes/flag_brazil.png",
+    "tags": [
+      "brazil",
+      "flag",
+      "green",
+      "gold"
+    ],
+    "file": "assets/capes/flag_brazil.png"
+  },
+  {
+    "id": "flag_india",
+    "name": "India Tiranga & Ashoka Chakra",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_india.png",
+    "url": "assets/capes/flag_india.png",
+    "tags": [
+      "india",
+      "tiranga",
+      "flag",
+      "chakra"
+    ],
+    "file": "assets/capes/flag_india.png"
+  },
+  {
+    "id": "flag_italy",
+    "name": "Italy Tricolor Green White Red",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_italy.png",
+    "url": "assets/capes/flag_italy.png",
+    "tags": [
+      "italy",
+      "italian",
+      "flag"
+    ],
+    "file": "assets/capes/flag_italy.png"
+  },
+  {
+    "id": "flag_spain",
+    "name": "Spain Red & Yellow Flag",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_spain.png",
+    "url": "assets/capes/flag_spain.png",
+    "tags": [
+      "spain",
+      "spanish",
+      "flag"
+    ],
+    "file": "assets/capes/flag_spain.png"
+  },
+  {
+    "id": "flag_sweden",
+    "name": "Sweden Nordic Blue & Gold Cross",
+    "category": "Aesthetics & Flags",
+    "filename": "flag_sweden.png",
+    "url": "assets/capes/flag_sweden.png",
+    "tags": [
+      "sweden",
+      "nordic",
+      "flag",
+      "mojang"
+    ],
+    "file": "assets/capes/flag_sweden.png"
+  }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Isometric Minecraft 3D Cube SVG -->
+  <!-- Top Face -->
+  <polygon points="16,3 29,10 16,17 3,10" fill="#94a3b8"/>
+  <!-- Left Face -->
+  <polygon points="3,10 16,17 16,29 3,22" fill="#64748b"/>
+  <!-- Right Face -->
+  <polygon points="29,10 16,17 16,29 29,22" fill="#475569"/>
+  <!-- Highlight / Outline -->
+  <polyline points="16,3 29,10 29,22 16,29 3,22 3,10 16,3" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <line x1="16" y1="17" x2="16" y2="29" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+</svg>

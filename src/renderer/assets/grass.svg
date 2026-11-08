@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Minecraft Grass Block SVG -->
+  <!-- Dirt Base -->
+  <rect width="32" height="32" fill="#866043"/>
+  <rect x="0" y="16" width="8" height="6" fill="#725138"/>
+  <rect x="18" y="18" width="8" height="6" fill="#5c402b"/>
+  <rect x="6" y="24" width="8" height="6" fill="#5c402b"/>
+  <rect x="22" y="24" width="6" height="6" fill="#9c7250"/>
+  <!-- Grass Top Layer -->
+  <rect x="0" y="0" width="32" height="10" fill="#5b8c32"/>
+  <rect x="2" y="0" width="8" height="6" fill="#4c7827"/>
+  <rect x="18" y="0" width="10" height="5" fill="#6ba33b"/>
+  <!-- Drip Hanging Grass Blades -->
+  <rect x="2" y="10" width="4" height="4" fill="#5b8c32"/>
+  <rect x="10" y="10" width="4" height="6" fill="#4c7827"/>
+  <rect x="18" y="10" width="4" height="3" fill="#5b8c32"/>
+  <rect x="26" y="10" width="4" height="5" fill="#4c7827"/>
+</svg>

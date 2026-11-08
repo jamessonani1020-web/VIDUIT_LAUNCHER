@@ -1,0 +1,28 @@
+{
+  "name": "viduit_launcher",
+  "productName": "VIDUIT_LAUNCHER",
+  "version": "1.0.0",
+  "description": "The Ultimate High-FPS Minecraft Launcher with No Skin/Cape Restrictions",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "npx electron-packager . VIDUIT_LAUNCHER --platform=win32 --arch=x64 --out=dist --overwrite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "axios": "^1.20.0",
+    "electron": "^45.0.0",
+    "minecraft-launcher-core": "^3.18.2",
+    "skinview3d": "^3.4.2",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "electron-packager": "^17.1.2"
+  }
+}
