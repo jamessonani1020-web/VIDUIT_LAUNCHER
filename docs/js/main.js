@@ -54,19 +54,7 @@ function initSlidingNavbar() {
     moveIndicatorTo(activeLink);
   });
 
-  // Hover sliding interaction
-  links.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      moveIndicatorTo(link);
-    });
-  });
-
-  menu.addEventListener('mouseleave', () => {
-    const currentActive = menu.querySelector('.nav-link.active') || activeLink;
-    moveIndicatorTo(currentActive);
-  });
-
-  // Window resize observer
+  // Window resize observer (keeps active indicator perfectly aligned)
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => {
       const currentActive = menu.querySelector('.nav-link.active') || activeLink;
