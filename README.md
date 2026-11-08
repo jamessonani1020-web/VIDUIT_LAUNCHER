@@ -24,6 +24,17 @@ Equipped with a refractive glassmorphic user interface, an interactive Three.js 
 
 ---
 
+## 📥 Direct Downloads (v1.0.0 Official Release)
+
+| Package | Platform | Format | Direct Download Link | Size |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows Installer (Recommended)** | Windows 10 / 11 (64-bit) | `.exe` Setup | [⬇️ **Download Setup.exe**](https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.0.0/VIDUIT_LAUNCHER_v1.0.0_Setup.exe) | ~178 MB |
+| **Portable ZIP Package** | Windows 10 / 11 (64-bit) | `.zip` Portable | [⬇️ **Download Portable.zip**](https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.0.0/VIDUIT_LAUUUUNCHER-v1.0.0-Windows-x64.zip) | ~175 MB |
+
+> **Installation Note**: Run `VIDUIT_LAUNCHER_v1.0.0_Setup.exe` to install to `%LOCALAPPDATA%\VIDUIT_LAUNCHER` with a Desktop shortcut automatically created. Alternatively, extract the portable `.zip` anywhere and launch `VIDUIT_LAUNCHER.exe`.
+
+---
+
 ## ✨ Key Features
 
 ### ⚡ 1. Apex Client & FPS Optimization Engine (600+ FPS)
