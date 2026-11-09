@@ -132,12 +132,20 @@ body {
   padding: 6px 18px;
   min-height: 58px;
   box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06);
-  transition: all 0.25s ease;
+  transition: min-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-wrapper.nav-scrolled {
+  min-height: 52px;
+  padding: 4px 16px;
+  border-color: rgba(14, 165, 233, 0.28);
+  box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .nav-wrapper:hover {
   border-color: rgba(14, 165, 233, 0.35);
-  box-shadow: 0 6px 24px -4px rgba(14, 165, 233, 0.12);
+  box-shadow: 0 6px 24px -4px rgba(14, 165, 233, 0.14);
 }
 
 .brand-link {
@@ -150,6 +158,7 @@ body {
   font-size: 1.1rem;
   letter-spacing: -0.01em;
   line-height: 1;
+  transition: transform 0.25s ease;
 }
 
 .brand-logo {
@@ -160,7 +169,26 @@ body {
   display: inline-block;
   vertical-align: middle;
   filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.32));
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  animation: logoAuraPulse 3.5s infinite ease-in-out;
+}
+
+@keyframes logoAuraPulse {
+  0%, 100% {
+    filter: drop-shadow(0 2px 7px rgba(14, 165, 233, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 3px 14px rgba(14, 165, 233, 0.55));
+  }
+}
+
+.brand-link:hover .brand-logo {
+  transform: scale(1.08) rotate(-1.5deg);
+  filter: drop-shadow(0 4px 16px rgba(14, 165, 233, 0.65));
+}
+
+.brand-link:active .brand-logo {
+  transform: scale(0.97);
 }
 
 .company-logo {
@@ -1098,5 +1126,88 @@ main.page-entering {
     flex-direction: column;
     gap: 12px;
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Advanced Multipage Animations & Micro-Interactions
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* High-Impact Interactive Cards */
+.feature-card, .download-card, .spec-card, .guide-step-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.feature-card:hover, .download-card:hover, .spec-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 36px -6px rgba(14, 165, 233, 0.18), 0 4px 12px rgba(15, 23, 42, 0.05);
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+/* Animated Interactive Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Fluid Badge Pulses */
+.badge, .brand-badge, .stat-badge, .version-pill {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-badge:hover, .stat-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+}
+
+/* Smooth Page Transitions */
+main.page-entering {
+  animation: pageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+main.page-leaving {
+  animation: pageLeave 0.14s ease-in forwards;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageLeave {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }

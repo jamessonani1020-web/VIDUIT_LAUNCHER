@@ -10,6 +10,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   initSlidingNavbar();
   initPageTransitions();
+  initScrollAnimations();
+  initNavbarScrollState();
   init3DViewer();
   initMetricAnimations();
   initMobileMenu();
@@ -19,6 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
    1. Sliding Navbar Capsule Engine
    ========================================================================== */
 let activeNavIndicator = null;
+
+function normalizePath(pathStr) {
+  if (!pathStr) return '/';
+  let clean = pathStr.split('?')[0].split('#')[0].trim();
+  clean = clean.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+  if (!clean.startsWith('/')) clean = '/' + clean;
+  if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+  return clean === '' ? '/' : clean;
+}
 
 function initSlidingNavbar() {
   const menu = document.querySelector('.nav-menu');
@@ -34,7 +45,12 @@ function initSlidingNavbar() {
   activeNavIndicator = indicator;
 
   const links = Array.from(menu.querySelectorAll('.nav-link'));
-  let activeLink = menu.querySelector('.nav-link.active') || links[0];
+  const currentPath = normalizePath(window.location.pathname);
+
+  let activeLink = links.find(l => normalizePath(l.getAttribute('href')) === currentPath) || menu.querySelector('.nav-link.active') || links[0];
+
+  links.forEach(l => l.classList.remove('active'));
+  if (activeLink) activeLink.classList.add('active');
 
   function moveIndicatorTo(targetEl) {
     if (!targetEl || !indicator) return;
@@ -65,50 +81,57 @@ function initSlidingNavbar() {
 }
 
 /* ==========================================================================
-   2. Page Transition Engine (Smooth Transitions, No Harsh Reloads)
+   2. Clean URL & Multi-Page Transition Engine (Silky SPA transitions)
    ========================================================================== */
+function resolveRoute(urlStr) {
+  const norm = normalizePath(urlStr);
+  const map = {
+    '/': { fetchUrl: '/index.html', pushUrl: '/', filename: 'index.html' },
+    '/download': { fetchUrl: '/download.html', pushUrl: '/download', filename: 'download.html' },
+    '/features': { fetchUrl: '/features.html', pushUrl: '/features', filename: 'features.html' },
+    '/guide': { fetchUrl: '/guide.html', pushUrl: '/guide', filename: 'guide.html' },
+    '/about': { fetchUrl: '/about.html', pushUrl: '/about', filename: 'about.html' }
+  };
+  return map[norm] || null;
+}
+
 function initPageTransitions() {
   document.addEventListener('click', async (e) => {
     const anchor = e.target.closest('a');
     if (!anchor) return;
 
     const href = anchor.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('//') || href.startsWith('#') || anchor.hasAttribute('download') || anchor.target === '_blank') {
-      return; // External or download link, let browser handle natively
+    if (!href || href.startsWith('http') || href.startsWith('//') || href.startsWith('#') || href.startsWith('mailto:') || anchor.hasAttribute('download') || anchor.target === '_blank') {
+      return; // External or download link
     }
 
-    // Only handle internal HTML pages
-    const isHtmlPage = href.endsWith('.html') || href === 'index.html' || href === 'download.html' || href === 'features.html' || href === 'guide.html' || href === 'about.html';
-    if (!isHtmlPage) return;
+    const route = resolveRoute(href);
+    if (!route) return; // Not an internal route
 
     e.preventDefault();
 
-    // Prevent re-navigating to the current page
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const targetPath = href.split('/').pop() || 'index.html';
-    if (currentPath === targetPath) return;
+    const currentNorm = normalizePath(window.location.pathname);
+    if (currentNorm === route.pushUrl) return; // Already on this page
 
-    navigateToPage(href);
+    navigateToRoute(route, true);
   });
 
   window.addEventListener('popstate', () => {
-    const targetHref = window.location.pathname.split('/').pop() || 'index.html';
-    navigateToPage(targetHref, false);
+    const route = resolveRoute(window.location.pathname) || { fetchUrl: '/index.html', pushUrl: '/', filename: 'index.html' };
+    navigateToRoute(route, false);
   });
 }
 
-async function navigateToPage(url, pushState = true) {
+async function navigateToRoute(route, pushState = true) {
   const main = document.querySelector('main');
   const navMenu = document.querySelector('.nav-menu');
 
   try {
     // 1. Immediately slide nav indicator to clicked link
-    const targetFilename = url.split('/').pop() || 'index.html';
     if (navMenu) {
       const navLinks = navMenu.querySelectorAll('.nav-link');
       navLinks.forEach(link => {
-        const linkHref = link.getAttribute('href').split('/').pop() || 'index.html';
-        if (linkHref === targetFilename) {
+        if (normalizePath(link.getAttribute('href')) === route.pushUrl) {
           navLinks.forEach(l => l.classList.remove('active'));
           link.classList.add('active');
           if (activeNavIndicator) {
@@ -128,7 +151,7 @@ async function navigateToPage(url, pushState = true) {
     }
 
     // 3. Fetch the target document
-    const response = await fetch(url);
+    const response = await fetch(route.fetchUrl);
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);
     const htmlText = await response.text();
 
@@ -138,7 +161,7 @@ async function navigateToPage(url, pushState = true) {
     const newTitle = newDoc.querySelector('title');
 
     if (!newMain) {
-      window.location.href = url;
+      window.location.href = route.pushUrl;
       return;
     }
 
@@ -157,22 +180,69 @@ async function navigateToPage(url, pushState = true) {
       document.title = newTitle.textContent;
     }
 
-    // 5. Update browser history
+    // 5. Update browser history with CLEAN URL (no .html)
     if (pushState) {
-      window.history.pushState(null, '', url);
+      window.history.pushState(null, '', route.pushUrl);
     }
 
     // Scroll to top smoothly
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // 6. Re-initialize 3D viewer & animations for new page content
+    // 6. Re-initialize page dynamic features
     init3DViewer();
     initMetricAnimations();
+    initScrollAnimations();
 
   } catch (err) {
     console.warn('Page transition fallback to native navigation:', err);
-    window.location.href = url;
+    window.location.href = route.pushUrl;
   }
+}
+
+/* ==========================================================================
+   2b. Scroll Reveal & Navbar State Engine
+   ========================================================================== */
+function initScrollAnimations() {
+  const elements = document.querySelectorAll('.feature-card, .spec-card, .guide-step-card, .faq-item, .hero-content, .download-card, .metric-box, .stat-item');
+  
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  elements.forEach((el, index) => {
+    el.classList.add('reveal-on-scroll');
+    el.style.setProperty('--stagger-delay', `${(index % 4) * 0.08}s`);
+    observer.observe(el);
+  });
+}
+
+function initNavbarScrollState() {
+  const navWrapper = document.querySelector('.nav-wrapper');
+  if (!navWrapper) return;
+
+  const onScroll = () => {
+    if (window.scrollY > 30) {
+      navWrapper.classList.add('nav-scrolled');
+    } else {
+      navWrapper.classList.remove('nav-scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 /* ==========================================================================

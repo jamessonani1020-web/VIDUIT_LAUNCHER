@@ -36,6 +36,13 @@ const server = http.createServer((req, res) => {
     filePath = path.join(filePath, 'index.html');
   }
 
+  // Clean URLs: If file without extension requested (e.g. /guide), check for .html
+  if (!fs.existsSync(filePath) && !path.extname(filePath)) {
+    if (fs.existsSync(filePath + '.html')) {
+      filePath = filePath + '.html';
+    }
+  }
+
   if (!fs.existsSync(filePath)) {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=UTF-8' });
     res.end(`<h1>404 Not Found</h1><p>The requested file ${reqPath} does not exist.</p><a href="/">Back to Home</a>`);
