@@ -1290,8 +1290,8 @@ main.page-entering {
   -webkit-backdrop-filter: blur(32px) saturate(220%);
   border-top: 1px solid rgba(186, 230, 253, 0.70);
   box-shadow: 0 -12px 36px rgba(2, 132, 199, 0.10), inset 0 1.5px 2px 0 rgba(224, 242, 254, 0.85);
-  padding: 56px 0 32px;
-  margin-top: 80px;
+  padding: 38px 0 24px;
+  margin-top: 36px;
   position: relative;
 }
 
@@ -1441,16 +1441,16 @@ main.page-entering {
    Advanced Multipage Animations & Micro-Interactions
    ========================================================================== */
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--stagger-delay, 0s);
   will-change: opacity, transform;
 }
 
 .reveal-on-scroll.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 /* High-Impact Interactive Cards */
@@ -1591,14 +1591,14 @@ main.page-leaving {
 
 /* Upcoming Editions Section */
 .upcoming-section {
-  margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px solid #e2e8f0;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(186, 230, 253, 0.50);
 }
 
 .upcoming-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .upcoming-grid {

@@ -216,7 +216,7 @@ async function navigateToRoute(route, pushState = true) {
    2b. Scroll Reveal & Navbar State Engine
    ========================================================================== */
 function initScrollAnimations() {
-  const elements = document.querySelectorAll('.feature-card, .spec-card, .guide-step-card, .faq-item, .hero-content, .download-card, .metric-box, .stat-item');
+  const elements = document.querySelectorAll('.feature-card, .spec-card, .guide-step-card, .faq-item, .hero-content, .download-card, .metric-box, .stat-item, .reveal-on-scroll, .upcoming-card, .upcoming-section');
   
   if (!('IntersectionObserver' in window)) {
     elements.forEach(el => el.classList.add('is-revealed'));
