@@ -51,3 +51,4 @@ for path in html_files:
         print('Applied glass classes to:', os.path.relpath(path, docs_dir))
     else:
         print('No change in:', os.path.relpath(path, docs_dir))
+

@@ -6,3 +6,4 @@ for f in glob.glob('docs/*.html'):
         c = fh.read()
     for m in re.finditer(r'style="[^"]*background:[^"]*"', c):
         print(f, m.group(0)[:90])
+
