@@ -21,6 +21,7 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  initNetworkMonitor();
   initSlidingNavbar();
   initPageTransitions();
   initScrollAnimations();
@@ -135,6 +136,65 @@ function initPageTransitions() {
   });
 }
 
+function getSkeletonHTML(routeUrl) {
+  if (routeUrl === '/download') {
+    return `
+      <div class="skeleton-container container">
+        <div class="skeleton-head">
+          <div class="skeleton-bone skeleton-pill" style="width: 140px; height: 26px; margin: 0 auto 14px;"></div>
+          <div class="skeleton-bone skeleton-title" style="width: 60%; height: 38px; margin: 0 auto 14px;"></div>
+          <div class="skeleton-bone skeleton-text" style="width: 45%; height: 16px; margin: 0 auto;"></div>
+        </div>
+        <div class="skeleton-grid-2">
+          <div class="skeleton-card" style="min-height: 380px;">
+            <div class="skeleton-bone" style="width: 110px; height: 18px; margin-bottom: 12px;"></div>
+            <div class="skeleton-bone" style="width: 75%; height: 32px; margin-bottom: 14px;"></div>
+            <div class="skeleton-bone" style="width: 90%; height: 16px; margin-bottom: 8px;"></div>
+            <div class="skeleton-bone" style="width: 80%; height: 16px; margin-bottom: 24px;"></div>
+            <div class="skeleton-bone" style="width: 100%; height: 46px; border-radius: 9999px; margin-top: auto;"></div>
+          </div>
+          <div class="skeleton-card" style="min-height: 380px;">
+            <div class="skeleton-bone" style="width: 110px; height: 18px; margin-bottom: 12px;"></div>
+            <div class="skeleton-bone" style="width: 75%; height: 32px; margin-bottom: 14px;"></div>
+            <div class="skeleton-bone" style="width: 90%; height: 16px; margin-bottom: 8px;"></div>
+            <div class="skeleton-bone" style="width: 80%; height: 16px; margin-bottom: 24px;"></div>
+            <div class="skeleton-bone" style="width: 100%; height: 46px; border-radius: 9999px; margin-top: auto;"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  // Default / Home skeleton
+  return `
+    <div class="skeleton-container container">
+      <div class="skeleton-hero-grid">
+        <div class="skeleton-card">
+          <div class="skeleton-badge-row" style="display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
+            <div class="skeleton-bone skeleton-pill" style="width: 180px; height: 28px;"></div>
+            <div class="skeleton-bone skeleton-pill" style="width: 210px; height: 28px;"></div>
+          </div>
+          <div class="skeleton-bone" style="width: 85%; height: 40px; margin-bottom: 12px;"></div>
+          <div class="skeleton-bone" style="width: 65%; height: 40px; margin-bottom: 18px;"></div>
+          <div class="skeleton-bone" style="width: 95%; height: 16px; margin-bottom: 8px;"></div>
+          <div class="skeleton-bone" style="width: 90%; height: 16px; margin-bottom: 8px;"></div>
+          <div class="skeleton-bone" style="width: 75%; height: 16px; margin-bottom: 24px;"></div>
+          <div class="skeleton-cta-row" style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+            <div class="skeleton-bone" style="width: 190px; height: 44px; border-radius: 9999px;"></div>
+            <div class="skeleton-bone" style="width: 190px; height: 44px; border-radius: 9999px;"></div>
+          </div>
+          <div class="skeleton-bone" style="width: 70%; height: 14px; margin-top: auto;"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-bone" style="width: 100%; height: 34px; border-radius: 9999px; margin-bottom: 16px;"></div>
+          <div class="skeleton-bone" style="width: 100%; height: 260px; border-radius: 14px; margin-bottom: 16px;"></div>
+          <div class="skeleton-bone" style="width: 100%; height: 40px; border-radius: 9999px; margin-bottom: 16px;"></div>
+          <div class="skeleton-bone" style="width: 100%; height: 56px; border-radius: 14px;"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 async function navigateToRoute(route, pushState = true) {
   const main = document.querySelector('main');
   const navMenu = document.querySelector('.nav-menu');
@@ -163,8 +223,19 @@ async function navigateToRoute(route, pushState = true) {
       main.classList.add('page-leaving');
     }
 
-    // 3. Fetch the target document
+    // 3. Low network / slow connection detection: if fetch takes >70ms, show skeleton screen
+    let skeletonTimer = setTimeout(() => {
+      if (main && main.classList.contains('page-leaving')) {
+        main.innerHTML = getSkeletonHTML(route.pushUrl);
+        main.classList.remove('page-leaving');
+        main.classList.add('page-entering');
+      }
+    }, 70);
+
+    // 4. Fetch the target document
     const response = await fetch(route.fetchUrl);
+    clearTimeout(skeletonTimer);
+
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);
     const htmlText = await response.text();
 
@@ -178,10 +249,10 @@ async function navigateToRoute(route, pushState = true) {
       return;
     }
 
-    // Wait for leaving animation to finish smoothly (140ms)
-    await new Promise(r => setTimeout(r, 140));
+    // Smooth transition buffer
+    await new Promise(r => setTimeout(r, 120));
 
-    // 4. Swap Content & update title
+    // 5. Swap Content & update title
     if (main) {
       main.innerHTML = newMain.innerHTML;
       main.className = newMain.className;
@@ -193,7 +264,7 @@ async function navigateToRoute(route, pushState = true) {
       document.title = newTitle.textContent;
     }
 
-    // 5. Update browser history with CLEAN URL (no .html)
+    // 6. Update browser history with CLEAN URL (no .html)
     if (pushState) {
       window.history.pushState(null, '', route.pushUrl);
     }
@@ -201,15 +272,98 @@ async function navigateToRoute(route, pushState = true) {
     // Scroll to top smoothly
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // 6. Re-initialize page dynamic features
+    // 7. Re-initialize page dynamic features
     init3DViewer();
     initMetricAnimations();
     initScrollAnimations();
 
   } catch (err) {
-    console.warn('Page transition fallback to native navigation:', err);
-    window.location.href = route.pushUrl;
+    console.warn('Network issue or offline navigation error:', err);
+    // If offline, render offline state into main instead of crashing
+    if (!navigator.onLine && main) {
+      main.innerHTML = `
+        <div class="container" style="padding: 60px 20px; text-align: center;">
+          <div class="glass-card" style="max-width: 520px; margin: 0 auto; padding: 40px;">
+            <div style="font-size: 2.4rem; margin-bottom: 14px;">📡</div>
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: #041729; margin-bottom: 10px;">Offline Mode Active</h2>
+            <p style="font-size: 0.95rem; color: #334155; line-height: 1.6; margin-bottom: 24px;">
+              You are currently browsing without internet. Check your connection or click retry to reload cached assets.
+            </p>
+            <button class="btn btn-primary btn-lg" onclick="location.reload()" style="cursor: pointer;">
+              <span>Retry Connection</span>
+            </button>
+          </div>
+        </div>
+      `;
+      main.classList.remove('page-leaving');
+      main.classList.add('page-entering');
+    } else {
+      window.location.href = route.pushUrl;
+    }
   }
+}
+
+/* ==========================================================================
+   2. Network Monitor & Low-Network / Offline Banner System
+   ========================================================================== */
+function initNetworkMonitor() {
+  let banner = document.querySelector('.network-status-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.className = 'network-status-banner';
+    banner.innerHTML = `
+      <span class="network-status-icon">●</span>
+      <span class="network-status-text">Network Notice</span>
+      <button class="network-retry-btn" onclick="location.reload()">Retry</button>
+    `;
+    document.body.appendChild(banner);
+  }
+
+  const iconEl = banner.querySelector('.network-status-icon');
+  const textEl = banner.querySelector('.network-status-text');
+
+  function showStatus(type, msg, autoDismiss = 0) {
+    banner.className = `network-status-banner visible ${type}`;
+    if (type === 'offline') {
+      iconEl.textContent = '⚡';
+    } else if (type === 'slow') {
+      iconEl.textContent = '🐢';
+    } else {
+      iconEl.textContent = '✓';
+    }
+    textEl.textContent = msg;
+
+    if (autoDismiss > 0) {
+      setTimeout(() => {
+        banner.classList.remove('visible');
+      }, autoDismiss);
+    }
+  }
+
+  // Check initial state
+  if (!navigator.onLine) {
+    showStatus('offline', 'Offline Mode • No Internet Connection');
+  }
+
+  // Detect low network connection (2G / slow-2G)
+  if (navigator.connection) {
+    const conn = navigator.connection;
+    const checkSpeed = () => {
+      if (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') {
+        showStatus('slow', 'Low Network Detected • Skeleton Screens Enabled', 5000);
+      }
+    };
+    conn.addEventListener('change', checkSpeed);
+    checkSpeed();
+  }
+
+  window.addEventListener('offline', () => {
+    showStatus('offline', 'Offline Mode • Connection Lost');
+  });
+
+  window.addEventListener('online', () => {
+    showStatus('online', 'Connection Restored • Live Synchronized', 3000);
+  });
 }
 
 /* ==========================================================================

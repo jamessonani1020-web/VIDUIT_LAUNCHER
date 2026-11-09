@@ -245,10 +245,10 @@ a, button, [role="button"], input, select, textarea, .btn, .nav-link, .cape-pill
   transition: transform 0.25s ease;
 }
 
-/* Translucent Water Emblem Tile (Breathing room, no border collision, Image 4 matching) */
+/* Translucent Water Emblem Tile (Enlarged & Prominent) */
 .brand-emblem-tile {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -261,9 +261,9 @@ a, button, [role="button"], input, select, textarea, .btn, .nav-link, .cape-pill
 }
 
 .brand-emblem-tile .brand-logo {
-  width: 24px;
-  height: 18px;
-  max-height: 18px;
+  width: 32px;
+  height: 24px;
+  max-height: 24px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.22));
@@ -1785,6 +1785,152 @@ main.page-leaving {
     gap: 8px;
   }
   .upcoming-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   High-Fidelity Skeleton Screen & Network Resilience System
+   ========================================================================== */
+.skeleton-container {
+  padding: 24px 0 64px;
+}
+
+.skeleton-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.skeleton-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+  min-height: 480px;
+}
+
+.skeleton-grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.skeleton-card {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.45) 0%, rgba(224, 242, 254, 0.30) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(186, 230, 253, 0.70);
+  border-radius: var(--radius-xl);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px -8px rgba(2, 132, 199, 0.16);
+}
+
+.skeleton-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(224, 242, 254, 0.95) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.skeleton-bone {
+  background: linear-gradient(
+    90deg,
+    rgba(186, 230, 253, 0.32) 0%,
+    rgba(224, 242, 254, 0.75) 50%,
+    rgba(186, 230, 253, 0.32) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s infinite ease-in-out;
+  border-radius: 8px;
+}
+
+.skeleton-bone.skeleton-pill {
+  border-radius: 9999px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Offline & Network Status Banner */
+.network-status-banner {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120px);
+  z-index: 100000;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(28px) saturate(220%);
+  -webkit-backdrop-filter: blur(28px) saturate(220%);
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 20px 48px -6px rgba(2, 132, 199, 0.28);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.network-status-banner.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.network-status-banner.offline {
+  background: linear-gradient(135deg, rgba(254, 205, 211, 0.92) 0%, rgba(255, 228, 230, 0.88) 100%);
+  border: 1px solid rgba(244, 63, 94, 0.70);
+  color: #9f1239;
+}
+
+.network-status-banner.online {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.92) 0%, rgba(236, 253, 245, 0.88) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.70);
+  color: #065f46;
+}
+
+.network-status-banner.slow {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.88) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.70);
+  color: #92400e;
+}
+
+.network-retry-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.network-retry-btn:hover {
+  background: #ffffff;
+  transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+  .skeleton-hero-grid, .skeleton-grid-2 {
     grid-template-columns: 1fr;
   }
 }
