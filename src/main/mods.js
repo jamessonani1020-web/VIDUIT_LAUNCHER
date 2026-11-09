@@ -4,7 +4,7 @@ const path = require('path');
 const axios = require('axios');
 
 const MODRINTH_API = 'https://api.modrinth.com/v2';
-const USER_AGENT = 'AetherisLauncher/1.0.0 (contact@aetherislauncher.org)';
+const USER_AGENT = 'ViduitLabs/VIDUIT-Launcher/1.0.0 (https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER)';
 
 class ModManager {
   constructor(gameDir) {
