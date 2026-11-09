@@ -1,3 +1,4 @@
 # Cloudflare Pages Clean URLs Redirection
 /*.html /:splat 301
 /index.html / 301
+

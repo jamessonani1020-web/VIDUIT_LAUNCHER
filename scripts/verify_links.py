@@ -16,3 +16,4 @@ for root, dirs, files in os.walk(docs_dir):
 print('Total files with .html hrefs:', len(found))
 for item in found:
     print(item)
+

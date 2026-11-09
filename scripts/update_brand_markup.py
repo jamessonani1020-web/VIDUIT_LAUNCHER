@@ -56,3 +56,4 @@ for path in html_files:
         print('Updated:', os.path.relpath(path, docs_dir))
     else:
         print('No change:', os.path.relpath(path, docs_dir))
+

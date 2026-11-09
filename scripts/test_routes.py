@@ -20,3 +20,4 @@ for r in redirects_301:
     except urllib.error.HTTPError as e:
         loc = e.headers.get('Location')
         print(f'{r:15} -> {e.code} Redirected to: {loc}')
+
