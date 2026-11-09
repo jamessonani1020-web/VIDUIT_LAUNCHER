@@ -29,3 +29,4 @@ for root, dirs, files in os.walk(docs_dir):
                 print(f"Updated {os.path.relpath(filepath, docs_dir)}")
 
 print("Website HTML version strings updated successfully.")
+
