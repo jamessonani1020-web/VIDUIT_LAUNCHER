@@ -176,20 +176,75 @@ async function navigateToPage(url, pushState = true) {
 }
 
 /* ==========================================================================
-   3. 3D Skinview3d Character Canvas Controller
+   3. 3D Skinview3d Character Canvas Controller (High-Performance Lazy Loading)
    ========================================================================== */
 let viewer = null;
 let currentCape = 'assets/capes/migrator.png';
 let currentEquipment = 'cape';
+let isSkinviewScriptLoaded = false;
+let isSkinviewScriptLoading = false;
+
+function loadSkinview3dScript(onLoaded) {
+  if (typeof skinview3d !== 'undefined') {
+    isSkinviewScriptLoaded = true;
+    if (onLoaded) onLoaded();
+    return;
+  }
+
+  if (isSkinviewScriptLoading) {
+    window.addEventListener('skinview3d:ready', onLoaded, { once: true });
+    return;
+  }
+
+  isSkinviewScriptLoading = true;
+  const script = document.createElement('script');
+  script.src = 'js/skinview3d.bundle.js';
+  script.async = true;
+  script.onload = () => {
+    isSkinviewScriptLoaded = true;
+    isSkinviewScriptLoading = false;
+    window.dispatchEvent(new CustomEvent('skinview3d:ready'));
+    if (onLoaded) onLoaded();
+  };
+  script.onerror = (e) => {
+    isSkinviewScriptLoading = false;
+    console.warn('Could not load 3D engine:', e);
+  };
+  document.body.appendChild(script);
+}
 
 function init3DViewer() {
   const canvas = document.getElementById('skin-canvas');
   if (!canvas) return; // Not on home page
 
-  if (typeof skinview3d === 'undefined') {
-    console.warn('skinview3d bundle not yet loaded.');
-    return;
+  // 1. Immediately bind UI buttons so they respond instantly to user clicks
+  setupStageTabs();
+  setupCapePills();
+
+  // 2. Defer heavy WebGL / Three.js 478KB engine loading until main thread is idle or canvas is visible
+  const startViewer = () => {
+    loadSkinview3dScript(() => {
+      createSkinViewer(canvas);
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0] && entries[0].isIntersecting) {
+        observer.disconnect();
+        startViewer();
+      }
+    }, { rootMargin: '150px' });
+    observer.observe(canvas);
+  } else if ('requestIdleCallback' in window) {
+    requestIdleCallback(startViewer, { timeout: 1500 });
+  } else {
+    setTimeout(startViewer, 250);
   }
+}
+
+function createSkinViewer(canvas) {
+  if (!canvas || typeof skinview3d === 'undefined') return;
 
   try {
     const container = canvas.parentElement;
@@ -206,7 +261,8 @@ function init3DViewer() {
       width: width,
       height: height,
       skin: 'assets/skins/steve.png',
-      cape: currentCape
+      cape: currentEquipment === 'none' ? null : currentCape,
+      backEquipment: currentEquipment === 'elytra' ? 'elytra' : 'cape'
     });
 
     viewer.camera.position.set(0, 5, 55);
@@ -234,9 +290,6 @@ function init3DViewer() {
       }, 4000);
     });
 
-    setupStageTabs();
-    setupCapePills();
-
   } catch (err) {
     console.error('Failed to initialize 3D skin viewer:', err);
   }
@@ -250,20 +303,25 @@ function setupStageTabs() {
       tab.classList.add('active');
 
       const mode = tab.getAttribute('data-mode');
-      if (!viewer) return;
 
       if (mode === 'skin') {
         currentEquipment = 'none';
-        viewer.loadCape(null);
-        if (viewer.animation) viewer.animation = new skinview3d.WalkingAnimation();
+        if (viewer) {
+          viewer.loadCape(null);
+          if (viewer.animation) viewer.animation = new skinview3d.WalkingAnimation();
+        }
       } else if (mode === 'cape') {
         currentEquipment = 'cape';
-        viewer.loadCape(currentCape, { backEquipment: 'cape' });
-        if (viewer.animation) viewer.animation = new skinview3d.IdleAnimation();
+        if (viewer) {
+          viewer.loadCape(currentCape, { backEquipment: 'cape' });
+          if (viewer.animation) viewer.animation = new skinview3d.IdleAnimation();
+        }
       } else if (mode === 'elytra') {
         currentEquipment = 'elytra';
-        viewer.loadCape(currentCape, { backEquipment: 'elytra' });
-        if (viewer.animation) viewer.animation = new skinview3d.FlyingAnimation();
+        if (viewer) {
+          viewer.loadCape(currentCape, { backEquipment: 'elytra' });
+          if (viewer.animation) viewer.animation = new skinview3d.FlyingAnimation();
+        }
       }
     });
   });
@@ -277,12 +335,14 @@ function setupCapePills() {
       pill.classList.add('active');
 
       const capePath = pill.getAttribute('data-cape');
-      if (!capePath || !viewer) return;
-
-      currentCape = capePath;
-      viewer.loadCape(currentCape, {
-        backEquipment: currentEquipment === 'elytra' ? 'elytra' : 'cape'
-      });
+      if (capePath) {
+        currentCape = capePath;
+        if (viewer) {
+          viewer.loadCape(currentCape, {
+            backEquipment: currentEquipment === 'elytra' ? 'elytra' : 'cape'
+          });
+        }
+      }
     });
   });
 }

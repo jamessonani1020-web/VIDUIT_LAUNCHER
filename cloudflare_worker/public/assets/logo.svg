@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="grad-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="70%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="grad-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="glow-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="v-slash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0284c7" flood-opacity="0.25"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <filter id="core-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Logo -->
+  <circle cx="256" cy="240" r="180" fill="url(#grad-top)" opacity="0.12" filter="url(#core-glow)"/>
+
+  <!-- Main Isometric Hexagon Block with Soft Luxury Shadow -->
+  <g filter="url(#soft-shadow)">
+    <!-- Base Isometric Cube Facets -->
+    <!-- Top Face -->
+    <polygon points="256,60 416,152 256,244 96,152" fill="url(#grad-top)" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round"/>
+    
+    <!-- Left Face -->
+    <polygon points="96,152 256,244 256,428 96,336" fill="url(#grad-left)" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/>
+    
+    <!-- Right Face -->
+    <polygon points="256,244 416,152 416,336 256,428" fill="url(#grad-right)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- High-Tech Minecraft Grid Cuts / Facets on Top -->
+    <path d="M 176,106 L 336,198 M 336,106 L 176,198" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.35" stroke-linecap="round"/>
+    
+    <!-- Dynamic 'V' Monogram Carved with Light Inlay -->
+    <!-- Left Wing of 'V' -->
+    <polygon points="176,160 216,137 256,290 220,310" fill="url(#v-slash)" opacity="0.95"/>
+    <!-- Right Wing of 'V' -->
+    <polygon points="336,160 296,137 256,290 292,310" fill="#bae6fd" opacity="0.9"/>
+    
+    <!-- Center Prism Crystal Spike (Signifying Ultra High FPS & Performance) -->
+    <polygon points="256,110 274,180 256,270 238,180" fill="#ffffff" opacity="0.85" filter="url(#core-glow)"/>
+    
+    <!-- Subtle Edge Highlight Lines -->
+    <line x1="256" y1="62" x2="256" y2="242" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.6" stroke-linecap="round"/>
+    <line x1="256" y1="244" x2="256" y2="424" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Glowing Accent Sparks -->
+  <circle cx="256" cy="60" r="5" fill="#ffffff"/>
+  <circle cx="416" cy="152" r="4" fill="#38bdf8"/>
+  <circle cx="96" cy="152" r="4" fill="#38bdf8"/>
+  <circle cx="256" cy="428" r="5" fill="#0ea5e9"/>
+</svg>
+

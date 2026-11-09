@@ -58,3 +58,4 @@ server.listen(PORT, () => {
   console.log(`[VIDUIT_LAUNCHER] Localhost website server running at http://localhost:${PORT}`);
   console.log(`Serving files from: ${DOCS_DIR}`);
 });
+
