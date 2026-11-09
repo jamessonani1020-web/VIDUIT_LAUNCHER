@@ -22,7 +22,7 @@ namespace ViduitLauncherInstaller
 
         public InstallerForm()
         {
-            this.Text = "VIDUIT Launcher 1.0.0 Setup";
+            this.Text = "VIDUIT Launcher 1.1.0 Setup";
             this.Size = new Size(520, 360);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;

@@ -8,7 +8,7 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const appSourceDir = path.join(distDir, 'VIDUIT_LAUNCHER-win32-x64');
 const payloadZip = path.join(distDir, 'app_payload.zip');
-const setupExe = path.join(distDir, 'VIDUIT_LAUNCHER_v1.0.0_Setup.exe');
+const setupExe = path.join(distDir, 'VIDUIT_LAUNCHER_v1.1.0_Setup.exe');
 
 console.log('--- 1. Packaging App Payload into ZIP ---');
 if (fs.existsSync(payloadZip)) fs.unlinkSync(payloadZip);
@@ -47,7 +47,7 @@ namespace ViduitLauncherInstaller
 
         public InstallerForm()
         {
-            this.Text = "VIDUIT Launcher 1.0.0 Setup";
+            this.Text = "VIDUIT Launcher 1.1.0 Setup";
             this.Size = new Size(520, 360);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;

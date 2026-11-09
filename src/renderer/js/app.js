@@ -211,11 +211,40 @@ document.addEventListener('DOMContentLoaded', async () => {
     showView(viewClient);
   });
 
-  // Clicking user profile card opens Account Switcher view (Screenshot 2)
-  sidebarUserCard?.addEventListener('click', () => {
+  // Clicking user profile card opens Account Switcher view (Instant 1-Click Response)
+  const openAccountsViewDirect = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     window.soundEngine?.playClick();
-    renderAccountsView();
+    // 1. Immediately switch view on the exact frame of the click (Zero delay!)
     showView(viewAccounts);
+    // 2. Render and refresh account data across animation frames
+    requestAnimationFrame(() => {
+      try {
+        renderAccountsView();
+        initStudioSkinViewer();
+        refreshStudioSkinViewer();
+      } catch (err) {
+        console.warn('renderAccountsView error:', err);
+      }
+    });
+    setTimeout(() => {
+      initStudioSkinViewer();
+      refreshStudioSkinViewer();
+    }, 50);
+    setTimeout(() => {
+      initStudioSkinViewer();
+      refreshStudioSkinViewer();
+    }, 150);
+  };
+
+  sidebarUserCard?.addEventListener('click', openAccountsViewDirect);
+  sidebarUserCard?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      openAccountsViewDirect(e);
+    }
   });
 
   document.getElementById('btn-close-settings-view')?.addEventListener('click', () => {
@@ -280,6 +309,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  // Safety dismissal timer: Guarantees launcher splash screen NEVER gets stuck under any circumstance
+  const dismissSplashScreen = () => {
+    if (splashScreen && splashScreen.style.display !== 'none') {
+      splashScreen.classList.add('fade-out');
+      setTimeout(() => {
+        if (splashScreen) {
+          splashScreen.style.display = 'none';
+          splashScreen.style.pointerEvents = 'none';
+        }
+      }, 350);
+      if (!activeAccount) {
+        showView(viewAccounts);
+      } else {
+        showView(viewHome);
+      }
+    }
+  };
+  setTimeout(dismissSplashScreen, 2200);
+
   // 1. Initial Load of Data & Splash Animation
   try {
     if (splashBar) splashBar.style.width = '25%';
@@ -334,6 +382,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     setTimeout(() => {
       splashScreen?.classList.add('fade-out');
+      setTimeout(() => {
+        if (splashScreen) {
+          splashScreen.style.display = 'none';
+          splashScreen.style.pointerEvents = 'none';
+        }
+      }, 350);
       // If user is not logged in or logged out, start on the Login screen!
       if (!activeAccount) {
         showView(viewAccounts);
@@ -345,6 +399,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.error('Initialization error:', err);
     splashScreen?.classList.add('fade-out');
+    setTimeout(() => {
+      if (splashScreen) {
+        splashScreen.style.display = 'none';
+        splashScreen.style.pointerEvents = 'none';
+      }
+    }, 350);
   }
 
   // 2. Pixel-Perfect Minecraft Avatar Head Extraction (8x8 Face + 8x8 Helmet Layer)
@@ -932,18 +992,52 @@ document.addEventListener('DOMContentLoaded', async () => {
     const canvas = document.getElementById('skin-viewer-canvas');
     if (!canvas || !window.skinview3d) return;
 
+    canvas.width = 240;
+    canvas.height = 310;
+
+    const safeInitialSkin = (activeAccount?.skinUrl && !activeAccount.skinUrl.startsWith('http')) 
+      ? activeAccount.skinUrl 
+      : 'assets/skins/steve.png';
+
     if (!studioSkinViewer) {
       try {
         studioSkinViewer = new window.skinview3d.SkinViewer({
           canvas: canvas,
           width: 240,
           height: 310,
-          skin: activeAccount?.skinUrl || 'assets/skins/steve.png',
+          skin: safeInitialSkin,
           enableControls: true
         });
         studioSkinViewer.animation = new window.skinview3d.IdleAnimation();
       } catch (e) {
         console.warn('Could not initialize studioSkinViewer:', e);
+      }
+    }
+
+    if (studioSkinViewer) {
+      try {
+        if (typeof studioSkinViewer.setSize === 'function') {
+          studioSkinViewer.setSize(240, 310);
+        } else {
+          studioSkinViewer.width = 240;
+          studioSkinViewer.height = 310;
+          if (studioSkinViewer.renderer) {
+            studioSkinViewer.renderer.setSize(240, 310);
+          }
+        }
+        if (studioSkinViewer.camera) {
+          studioSkinViewer.camera.aspect = 240 / 310;
+          studioSkinViewer.camera.updateProjectionMatrix();
+        }
+        if (!studioSkinViewer.animation) {
+          studioSkinViewer.animation = new window.skinview3d.IdleAnimation();
+        }
+        if (studioSkinViewer.playerObject) {
+          studioSkinViewer.playerObject.visible = true;
+        }
+        studioSkinViewer.render();
+      } catch (err) {
+        console.warn('Error adjusting studioSkinViewer viewport:', err);
       }
     }
 
@@ -953,9 +1047,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   function refreshStudioSkinViewer() {
     if (!studioSkinViewer) return;
     try {
-      const skin = activeAccount?.skinUrl || 'assets/skins/steve.png';
+      if (typeof studioSkinViewer.setSize === 'function') {
+        studioSkinViewer.setSize(240, 310);
+      }
+      if (studioSkinViewer.camera) {
+        studioSkinViewer.camera.aspect = 240 / 310;
+        studioSkinViewer.camera.updateProjectionMatrix();
+      }
+      if (studioSkinViewer.renderer) {
+        studioSkinViewer.renderer.setSize(240, 310);
+      }
+
+      const skin = (activeAccount?.skinUrl && !activeAccount.skinUrl.startsWith('http')) 
+        ? activeAccount.skinUrl 
+        : 'assets/skins/steve.png';
       const model = activeAccount?.skinType === 'slim' ? 'slim' : 'default';
-      studioSkinViewer.loadSkin(skin, { model });
+      const pSkin = studioSkinViewer.loadSkin(skin, { model });
+      if (pSkin && typeof pSkin.catch === 'function') {
+        pSkin.catch((err) => {
+          console.warn('Primary skin failed, falling back to local Steve:', err);
+          studioSkinViewer.loadSkin('assets/skins/steve.png', { model: 'default' });
+        });
+      }
 
       const applyThinStudioScaling = () => {
         if (studioSkinViewer?.playerObject?.cape?.cape) {
@@ -989,6 +1102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (lbl) {
         lbl.textContent = activeAccount?.skinType === 'slim' ? 'Model: Slim (Alex 3px)' : 'Model: Classic (Steve 4px)';
       }
+      studioSkinViewer.render();
     } catch (e) {
       console.warn('Error refreshing studioSkinViewer textures:', e);
     }
@@ -1351,11 +1465,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       const defaultName = activeAccount.name ? `${activeAccount.name}'s Skin` : 'Custom Skin';
-      const name = prompt('Enter a name for this saved skin:', defaultName);
-      if (!name || !name.trim()) return;
+      let name = defaultName;
+      try {
+        const userInput = prompt('Enter a name for this saved skin:', defaultName);
+        if (userInput && userInput.trim()) name = userInput.trim();
+        else if (userInput === '') return;
+      } catch (_) {}
 
-      await api.addSavedSkin(name.trim(), activeAccount.skinUrl);
-      window.toast?.success('Skin Saved', `"${name.trim()}" saved to your custom vault!`);
+      await api.addSavedSkin(name, activeAccount.skinUrl);
+      window.toast?.success('Skin Saved', `"${name}" saved to your custom vault!`);
       renderSavedVault('skins');
     });
 
@@ -1365,12 +1483,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         window.toast?.error('No Cape', 'Please equip a cape first before saving.');
         return;
       }
-      const defaultName = 'Custom Cape';
-      const name = prompt('Enter a name for this saved cape:', defaultName);
-      if (!name || !name.trim()) return;
+      const defaultName = activeAccount.name ? `${activeAccount.name}'s Cape` : 'Custom Cape';
+      let name = defaultName;
+      try {
+        const userInput = prompt('Enter a name for this saved cape:', defaultName);
+        if (userInput && userInput.trim()) name = userInput.trim();
+        else if (userInput === '') return;
+      } catch (_) {}
 
-      await api.addSavedCape(name.trim(), activeAccount.capeUrl, activeAccount.capePreset || 'custom');
-      window.toast?.success('Cape Saved', `"${name.trim()}" saved to your custom vault!`);
+      await api.addSavedCape(name, activeAccount.capeUrl, activeAccount.capePreset || 'custom');
+      window.toast?.success('Cape Saved', `"${name}" saved to your custom vault!`);
       renderSavedVault('capes');
     });
 
@@ -2742,8 +2864,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.toast?.error('No Account', 'Please select an account first.');
             return;
           }
-          await api.updateAccountSkin(activeAccount.id, skin.url);
-          activeAccount.skinUrl = skin.url;
+          const savedUrl = await api.updateAccountSkin(activeAccount.id, skin.url);
+          activeAccount.skinUrl = (typeof savedUrl === 'string' && savedUrl) ? savedUrl : skin.url;
           updateUserDisplay();
           refreshStudioSkinViewer();
           refreshSkinViewerTextures();

@@ -1054,12 +1054,24 @@ select.form-input option {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: #0f1216 radial-gradient(circle at center, #1e242d 0%, #0d1014 100%);
+  background: url('../assets/bg.jpg') center center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 99999;
   transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.splash-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(186, 230, 253, 0.45);
+  backdrop-filter: blur(28px) saturate(220%);
+  -webkit-backdrop-filter: blur(28px) saturate(220%);
 }
 
 .splash-screen.fade-out {
@@ -1069,32 +1081,48 @@ select.form-input option {
 }
 
 .splash-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 440px;
+  max-width: 480px;
   width: 90%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.75) 100%) !important;
+  backdrop-filter: blur(28px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.95) !important;
+  border-radius: 28px !important;
+  padding: 38px 42px !important;
+  box-shadow: 0 24px 60px rgba(2, 132, 199, 0.22), inset 0 1.5px 3px rgba(255, 255, 255, 1) !important;
 }
 
-@keyframes pulseLogo {
-  0% {
-    transform: scale(0.98);
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.3), 0 0 40px rgba(56, 189, 248, 0.15);
-  }
-  100% {
-    transform: scale(1.02);
-    box-shadow: 0 0 35px rgba(52, 211, 153, 0.6), 0 0 70px rgba(56, 189, 248, 0.35);
-  }
+/* Translucent Water Emblem Tile for Logo (No Squish, No Sharp Box Artifacts) */
+.splash-logo-tile {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.85) 0%, rgba(56, 189, 248, 0.45) 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.95);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28), inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
 }
 
 .splash-app-logo {
-  width: 140px;
-  height: 96px;
+  width: 58px;
+  height: 40px;
   object-fit: contain;
-  margin-bottom: 20px;
-  filter: drop-shadow(0 6px 20px rgba(0, 168, 204, 0.45));
-  animation: pulseLogo 2.2s infinite alternate ease-in-out;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.25));
+  margin: 0 !important;
+  border: none !important;
+  animation: none !important;
 }
 
 .titlebar-app-icon {
@@ -1105,51 +1133,54 @@ select.form-input option {
 }
 
 .splash-logo-row {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 8px;
 }
 
 .splash-title-bold {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #0f172a;
 }
 
 .splash-title-sub {
-  font-size: 30px;
-  font-weight: 300;
-  letter-spacing: 1px;
-  color: #94a3b8;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #0284c7;
 }
 
 .splash-status-text {
-  font-size: 13px;
-  color: #94a3b8;
-  margin-bottom: 14px;
-  font-weight: 500;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 16px;
+  font-weight: 600;
   min-height: 20px;
 }
 
 .splash-progress-track {
   width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
+  height: 8px;
+  background: rgba(186, 230, 253, 0.55);
+  border: 1px solid rgba(186, 230, 253, 0.85);
+  border-radius: 9999px;
   overflow: hidden;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   position: relative;
+  box-shadow: inset 0 1px 2px rgba(2, 132, 199, 0.1);
 }
 
 .splash-progress-bar {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #34d399);
-  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  border-radius: 9999px;
   transition: width 0.3s ease;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.5);
 }
 
 .splash-features-badges {
@@ -1157,6 +1188,17 @@ select.form-input option {
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.splash-features-badges .badge-tag {
+  background: rgba(186, 230, 253, 0.70) !important;
+  border: 1px solid rgba(2, 132, 199, 0.40) !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 4px 12px !important;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08) !important;
 }
 
 .badge-tag {
@@ -1345,9 +1387,7 @@ select.form-input option {
   object-fit: contain;
   background: rgba(15, 23, 42, 0.6);
   padding: 4px;
-}
   box-shadow: 0 0 16px rgba(88, 101, 242, 0.5);
-  object-fit: cover;
 }
 
 .brand-bold {
@@ -2338,28 +2378,29 @@ select.form-input option {
   display: block;
 }
 
-/* Segmented Equipment Toggle: Cape vs Elytra Wings (Refractive Cut) */
+/* Segmented Equipment Toggle: Cape vs Elytra Wings (Website Style) */
 .equipment-toggle-row {
   display: flex;
   width: 100%;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 4px;
+  background: rgba(186, 230, 253, 0.45) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 9999px !important;
+  padding: 4px !important;
   margin-top: 10px;
-  gap: 4px;
+  gap: 2px;
   box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
 }
 
 .btn-equip-toggle {
   flex: 1;
   background: transparent;
-  border: 1px solid transparent;
-  color: #94a3b8;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 7px 6px;
-  border-radius: 9px;
+  border: none;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 9999px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2369,22 +2410,21 @@ select.form-input option {
 }
 
 .btn-equip-toggle svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   fill: currentColor;
 }
 
 .btn-equip-toggle:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  color: #0f172a;
 }
 
 .btn-equip-toggle.active {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35) 0%, rgba(37, 99, 235, 0.22) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  border-top: 1px solid rgba(255, 255, 255, 0.65);
-  color: #ffffff;
-  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(56, 189, 248, 0.3);
+  background: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.95) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35) !important;
 }
 
 .skin-model-actions {
@@ -3589,25 +3629,24 @@ select.form-input option {
 .app-container {
   border-radius: 20px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 2px 3px 0 rgba(255, 255, 255, 0.6), 0 24px 70px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow: 0 16px 40px -8px rgba(2, 132, 199, 0.18), inset 0 1.5px 2.5px 0 rgba(224, 242, 254, 0.85);
 }
 
 .titlebar {
-  background: rgba(18, 23, 31, 0.92) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15) !important;
-  box-shadow: inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.45) !important;
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.75) 0%, rgba(224, 242, 254, 0.60) 50%, rgba(186, 230, 253, 0.75) 100%) !important;
+  backdrop-filter: blur(28px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.75) !important;
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.08) !important;
 }
 
 .sidebar {
-  background: rgba(20, 26, 36, 0.88) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  border-right: 1.5px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: inset -1px 0 0 0 rgba(255, 255, 255, 0.08), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(180deg, rgba(186, 230, 253, 0.55) 0%, rgba(125, 211, 252, 0.32) 60%, rgba(186, 230, 253, 0.45) 100%) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  border-right: 1px solid rgba(186, 230, 253, 0.70) !important;
+  box-shadow: 4px 0 24px rgba(2, 132, 199, 0.10) !important;
 }
 
 /* Sidebar button spacing and zero skeleton */
@@ -3669,7 +3708,7 @@ select.form-input option {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Refractive Cut Glass Buttons & List Items */
+/* Authentic Translucent Aquatic Glass Buttons & List Items (Exact Website Match) */
 .sidebar-item,
 .btn-inst-action,
 .btn-skin-tool,
@@ -3682,14 +3721,10 @@ select.form-input option {
 .btn-upload-action,
 .btn-skin-action {
   border-radius: 18px !important;
-  border: 1.2px solid rgba(255, 255, 255, 0.22) !important;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.75) !important;
-  border-left: 1.2px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.55),
-              inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.25),
-              0 6px 16px rgba(0, 0, 0, 0.25) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(186, 230, 253, 0.70) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.8) !important;
+  backdrop-filter: blur(20px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(200%) !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -3701,17 +3736,16 @@ select.form-input option {
 .module-toggle-item:hover,
 .user-profile-card:hover,
 .btn-back-to-launcher:hover {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-top: 1.5px solid #ffffff !important;
-  box-shadow: inset 0 2px 3px 0 rgba(255, 255, 255, 0.85), 0 8px 22px rgba(0, 0, 0, 0.4) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(224, 242, 254, 0.95) !important;
   transform: translateY(-2px) !important;
 }
 
 .btn-play-rectangular {
   border-radius: 20px !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.9) !important;
-  box-shadow: inset 0 2px 3px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 3px 0 rgba(0, 0, 0, 0.45), 0 10px 28px rgba(99, 102, 241, 0.5) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.8) !important;
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.9) !important;
 }
 
 /* Capsule Pills (Image 8 matching: Shopping list items & Segmented buttons) */
@@ -3719,8 +3753,13 @@ select.form-input option {
 .inst-tab-link,
 .settings-tab-btn,
 .skin-tab-btn,
+/* Capsule Pills (Exact Website Segmented Slider Match) */
+.loader-pill,
+.inst-tab-link,
+.settings-tab-btn,
+.skin-tab-btn,
 .btn-equip-toggle {
-  border-radius: 999px !important;
+  border-radius: 9999px !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -3729,17 +3768,16 @@ select.form-input option {
 .loader-pill.active,
 .inst-tab-link.active,
 .settings-tab-btn.active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(99, 102, 241, 0.55) 100%) !important;
-  border: 1.2px solid rgba(255, 255, 255, 0.4) !important;
-  border-top: 1.5px solid #ffffff !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.95) !important;
   color: #ffffff !important;
-  font-weight: 700 !important;
-  box-shadow: inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.8), 0 4px 14px rgba(99, 102, 241, 0.45) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.20) !important;
 }
 
 /* =========================================================
    SEGMENTED TRACK SLIDING GLIDER PILL ANIMATION
-   Smooth physical gliding animation across buttons
+   Exact Website Match: Translucent Water Glass Track + Dark Navy Capsule Glider
    ========================================================= */
 .skin-tabs-header,
 .equipment-toggle-row,
@@ -3747,19 +3785,26 @@ select.form-input option {
 .inst-tabs-nav,
 .loader-pills {
   position: relative !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
+  background: rgba(186, 230, 253, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 9999px !important;
+  padding: 4px !important;
+  gap: 2px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
 }
 
 .sliding-pill-indicator {
   position: absolute !important;
   top: 0;
   left: 0;
-  border-radius: 999px !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(99, 102, 241, 0.6) 100%) !important;
-  border: 1.2px solid rgba(255, 255, 255, 0.45) !important;
-  border-top: 1.5px solid #ffffff !important;
-  box-shadow: inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(99, 102, 241, 0.45) !important;
+  border-radius: 9999px !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.20) !important;
   pointer-events: none !important;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3780,9 +3825,26 @@ select.form-input option {
   position: relative !important;
   z-index: 2 !important;
   background: transparent !important;
-  border: 1px solid transparent !important;
+  border: none !important;
+  border-radius: 9999px !important;
   box-shadow: none !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  padding: 7px 18px !important;
+  cursor: pointer !important;
   transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.has-sliding-indicator > button:hover,
+.has-sliding-indicator > .skin-tab-btn:hover,
+.has-sliding-indicator > .btn-equip-toggle:hover,
+.has-sliding-indicator > .loader-pill:hover,
+.has-sliding-indicator > .settings-tab-btn:hover,
+.has-sliding-indicator > .inst-tab-link:hover {
+  color: #0f172a !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .has-sliding-indicator > button.active,
@@ -3792,11 +3854,11 @@ select.form-input option {
 .has-sliding-indicator > .settings-tab-btn.active,
 .has-sliding-indicator > .inst-tab-link.active {
   background: transparent !important;
-  border: 1px solid transparent !important;
+  border: none !important;
   box-shadow: none !important;
   color: #ffffff !important;
-  font-weight: 700 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  font-weight: 800 !important;
+  text-shadow: none !important;
 }
 
 /* ACCOUNTS & SKIN STUDIO RESPONSIVE DESKTOP LAYOUT (Image 1 & 2 Perfect Fit) */
@@ -4237,6 +4299,1445 @@ select.form-input option {
     font-size: 11px !important;
   }
 }
+
+/* ==========================================================================
+   VIDUIT LAUNCHER - WEBSITE WATER-GLASS UI THEME & REFINEMENTS
+   Palette: Translucent Aquatic Water Glass, Electric Sky Blue, Deep Navy
+   Matches the exact website visual identity without modifying launcher functions
+   ========================================================================== */
+
+/* 1. Custom Minecraft Dirt Block Cursor */
+html, body {
+  cursor: url('../assets/minecraft_cursor.png') 16 16, auto !important;
+}
+
+a, button, [role="button"], input, select, textarea,
+.btn, .sidebar-item, .content-card, .btn-card-equip, .btn-card-download,
+.cape-card, .user-profile-card, .loader-pill, .skin-tab-btn, .inst-tab-link,
+.btn-switch-account, .btn-delete-account, .btn-confirm-add-acc, .btn-inst-action,
+.btn-skin-action, .btn-upload-action, .btn-play-rectangular, .modal-close-btn,
+.settings-tab-btn, .stage-tab-btn, .download-option-card {
+  cursor: url('../assets/minecraft_cursor.png') 16 16, pointer !important;
+}
+
+/* 2. Atmospheric Water-Glass Wallpaper & Background */
+body, .app-container {
+  background-color: #030712 !important;
+  background-image: 
+    radial-gradient(circle at 14% 16%, rgba(14, 165, 233, 0.38) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.30) 0%, transparent 42%),
+    radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 82% 82%, rgba(14, 165, 233, 0.32) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(207, 250, 254, 0.36) 0%, rgba(186, 230, 253, 0.42) 40%, rgba(224, 242, 254, 0.50) 100%),
+    url('../assets/bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  color: #0f172a !important;
+}
+
+.bg-stage-overlay {
+  opacity: 0.12 !important;
+  filter: saturate(140%) !important;
+}
+
+/* 3. Titlebar: Sleek Frosted Strip */
+.titlebar {
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.70) 0%, rgba(224, 242, 254, 0.55) 50%, rgba(186, 230, 253, 0.70) 100%) !important;
+  backdrop-filter: blur(28px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.80) !important;
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.08) !important;
+}
+
+.titlebar-title {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.fps-badge {
+  background: rgba(2, 132, 199, 0.12) !important;
+  color: #0284c7 !important;
+  border: 1px solid rgba(14, 165, 233, 0.45) !important;
+  border-radius: 9999px !important;
+}
+
+/* 4. Sidebar: Translucent Aquatic Glass Rail */
+.sidebar {
+  background: linear-gradient(180deg, rgba(186, 230, 253, 0.55) 0%, rgba(125, 211, 252, 0.32) 60%, rgba(186, 230, 253, 0.45) 100%) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  border-right: 1px solid rgba(186, 230, 253, 0.70) !important;
+  box-shadow: 4px 0 24px rgba(2, 132, 199, 0.12) !important;
+}
+
+.sidebar-item {
+  border-radius: 14px !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.sidebar-item:hover {
+  background: rgba(186, 230, 253, 0.55) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+  color: #0284c7 !important;
+  transform: translateX(3px) !important;
+}
+
+.sidebar-item.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.20) 0%, rgba(14, 165, 233, 0.32) 100%) !important;
+  border: 1px solid rgba(14, 165, 233, 0.60) !important;
+  color: #0284c7 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* User Card on Sidebar (Crystal Clear High Contrast & Instant 1-Click Hit Target) */
+.user-profile-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 242, 254, 0.60) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.user-profile-card * {
+  pointer-events: none !important;
+}
+
+.user-profile-card:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(224, 242, 254, 0.95) !important;
+  transform: translateY(-1px) !important;
+}
+
+.user-profile-card .user-subtext,
+.user-subtext {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.2px !important;
+}
+
+.user-profile-card .user-name,
+#sidebar-user-name,
+.user-name,
+.user-profile-name {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: -0.2px !important;
+  text-shadow: none !important;
+}
+
+/* 5. Translucent Water Glass Cards (Matches website .glass-card exactly) */
+.content-card,
+.inst-card,
+.settings-card,
+.about-card,
+.engine-card,
+.discord-modal,
+.edit-inst-modal,
+.modal-card,
+.logs-modal-card,
+.modal-content,
+.skin-avatar-card,
+.skin-options-card,
+.skin-controls-panel {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.42) 0%, rgba(125, 211, 252, 0.20) 45%, rgba(6, 182, 212, 0.22) 75%, rgba(14, 165, 233, 0.32) 100%) !important;
+  backdrop-filter: blur(28px) saturate(220%) contrast(104%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(220%) contrast(104%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.70) !important;
+  border-radius: 24px !important;
+  box-shadow: 
+    0 16px 40px -8px rgba(2, 132, 199, 0.18),
+    inset 0 1.5px 3px 0 rgba(224, 242, 254, 0.85),
+    inset 0 -1.5px 3px 0 rgba(14, 165, 233, 0.22) !important;
+  color: #0f172a !important;
+}
+
+/* 6. Play Bar & CTA Buttons */
+.play-bar {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.60) 0%, rgba(224, 242, 254, 0.45) 100%) !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 16px 40px -8px rgba(2, 132, 199, 0.25), inset 0 1.5px 3px 0 rgba(224, 242, 254, 0.95) !important;
+}
+
+.btn-play-rectangular {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%) !important;
+  border: 1px solid rgba(224, 242, 254, 0.75) !important;
+  box-shadow: 0 10px 28px -4px rgba(14, 165, 233, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-play-rectangular:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 14px 34px -4px rgba(14, 165, 233, 0.70), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+}
+
+.play-main-text {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.play-sub-text {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 7. LOGIN PANEL & ACCOUNTS VIEW REPAIR */
+.accounts-screen-layout {
+  display: flex !important;
+  gap: 18px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 16px 20px !important;
+  box-sizing: border-box !important;
+}
+
+.accounts-left-pane {
+  width: 370px !important;
+  min-width: 350px !important;
+  max-width: 420px !important;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.48) 0%, rgba(224, 242, 254, 0.32) 100%) !important;
+  backdrop-filter: blur(28px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.75) !important;
+  border-radius: 24px !important;
+  padding: 22px 20px !important;
+  box-shadow: 0 16px 40px -8px rgba(2, 132, 199, 0.20), inset 0 1.5px 3px 0 rgba(224, 242, 254, 0.85) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  gap: 16px !important;
+}
+
+.accounts-section-label {
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+
+.accounts-select-box,
+.form-input,
+.content-search-input {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 12px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.accounts-select-box:focus,
+.form-input:focus,
+.content-search-input:focus {
+  border-color: #0284c7 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25) !important;
+}
+
+.saved-accounts-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  max-height: 220px !important;
+  overflow-y: auto !important;
+  padding-right: 4px !important;
+}
+
+.saved-account-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 242, 254, 0.50) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 16px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  transition: all 0.2s ease !important;
+}
+
+.saved-account-card:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.16) !important;
+  transform: translateY(-1px) !important;
+}
+
+.saved-account-card.active-acc {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.90) 0%, rgba(224, 242, 254, 0.80) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25) !important;
+}
+
+.saved-account-name {
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.saved-account-tag {
+  color: #0284c7 !important;
+  font-weight: 600 !important;
+  font-size: 10px !important;
+}
+
+.btn-confirm-add-acc {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(224, 242, 254, 0.5) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+  width: 100% !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-confirm-add-acc:hover {
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-switch-account {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
+}
+
+.btn-delete-account {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 5px 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-delete-account:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* 8. CAPE STORE & CAPE VAULT REPAIR */
+.content-card-thumb-cape {
+  width: 44px !important;
+  height: 66px !important;
+  image-rendering: pixelated !important;
+  object-fit: contain !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12) !important;
+}
+
+.content-card-thumb-skin {
+  width: 48px !important;
+  height: 48px !important;
+  image-rendering: pixelated !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  padding: 2px !important;
+}
+
+.content-card-title {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+.content-card-author {
+  color: #475569 !important;
+  font-size: 11px !important;
+}
+
+.content-card-desc {
+  color: #334155 !important;
+  font-size: 12px !important;
+}
+
+.btn-card-equip {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(224, 242, 254, 0.5) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+
+.btn-card-download {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(186, 230, 253, 0.8) !important;
+  border-radius: 9999px !important;
+}
+
+/* Cape Presets Vault Grid in 3D Accounts Studio */
+.cape-presets-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 6px !important;
+  overflow-y: auto !important;
+  max-height: 280px !important;
+}
+
+.cape-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(224, 242, 254, 0.45) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08) !important;
+}
+
+.cape-card:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.20) !important;
+  transform: translateY(-1px) !important;
+}
+
+.cape-card.active {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 0 14px rgba(14, 165, 233, 0.35) !important;
+}
+
+.cape-card-name {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+/* 9. Segmented & Active Pill Tabs (Website Nav Segmented Track Parity) */
+.skin-tab-btn,
+.loader-pill,
+.inst-tab-link,
+.settings-tab-btn,
+.btn-equip-toggle {
+  border-radius: 9999px !important;
+  background: transparent !important;
+  border: none !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+}
+
+.skin-tab-btn:hover,
+.loader-pill:hover,
+.inst-tab-link:hover,
+.settings-tab-btn:hover,
+.btn-equip-toggle:hover {
+  color: #0f172a !important;
+}
+
+.skin-tab-btn.active,
+.loader-pill.active,
+.inst-tab-link.active,
+.settings-tab-btn.active,
+.btn-equip-toggle.active {
+  background: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.95) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35) !important;
+}
+
+.has-sliding-indicator > .skin-tab-btn.active,
+.has-sliding-indicator > .loader-pill.active,
+.has-sliding-indicator > .inst-tab-link.active,
+.has-sliding-indicator > .settings-tab-btn.active,
+.has-sliding-indicator > .btn-equip-toggle.active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   10. REMOVAL OF ALL DARK EDGES, BLACK SHADOWS & LOW-CONTRAST TEXT
+   Fixes user circled items: installation cards, buttons, badges, and seams
+   ========================================================================== */
+
+/* Remove rectangular background cutout causing horizontal line across top */
+.bg-stage-overlay {
+  display: none !important;
+}
+
+/* Sidebar Installation Cards (Exact Website .glass-subcard Styling) */
+.installation-item,
+.sidebar .installation-item,
+#sidebar-custom-installations .installation-item {
+  background: rgba(186, 230, 253, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.75) !important;
+  border-radius: 20px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 8px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  overflow: hidden !important;
+}
+
+.installation-item:hover,
+.sidebar .installation-item:hover,
+#sidebar-custom-installations .installation-item:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(224, 242, 254, 0.95) !important;
+  transform: translateY(-2px) !important;
+}
+
+.installation-item.active,
+.sidebar .installation-item.active,
+#sidebar-custom-installations .installation-item.active {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28), inset 0 1.5px 2px rgba(255, 255, 255, 1) !important;
+}
+
+/* Crystal-Clear High-Contrast Installation Card Text */
+.installation-item .inst-name,
+.sidebar .inst-name,
+#sidebar-custom-installations .inst-name,
+.inst-name {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 13.5px !important;
+  letter-spacing: -0.2px !important;
+  text-shadow: none !important;
+}
+
+/* High-Contrast Vibrant Version Pill Tags */
+.installation-item .inst-version-badge,
+.sidebar .inst-version-badge,
+#sidebar-custom-installations .inst-version-badge,
+.inst-version-badge,
+.badge-tag,
+.version-tag {
+  color: #0369a1 !important;
+  background: rgba(186, 230, 253, 0.70) !important;
+  border: 1px solid rgba(2, 132, 199, 0.40) !important;
+  font-weight: 700 !important;
+  font-size: 10.5px !important;
+  border-radius: 6px !important;
+  padding: 2.5px 8px !important;
+  display: inline-block !important;
+  letter-spacing: 0.2px !important;
+  text-shadow: none !important;
+}
+
+.installation-item:hover .inst-version-badge,
+.sidebar .installation-item:hover .inst-version-badge {
+  color: #0284c7 !important;
+  background: rgba(186, 230, 253, 0.95) !important;
+  border-color: #0ea5e9 !important;
+}
+
+/* Remove all dark edges and black inset shadows across buttons & components */
+.sidebar-installations-list,
+#sidebar-installations,
+#sidebar-installations-real {
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+.btn-inst-action,
+.btn-skin-tool,
+.btn-equip-toggle,
+.module-toggle-item,
+.btn-back-to-launcher,
+.btn-back-to-home,
+.btn-upload-action,
+.btn-skin-action {
+  background: rgba(186, 230, 253, 0.35) !important;
+  border: 1px solid rgba(186, 230, 253, 0.75) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.8) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.btn-inst-action:hover,
+.btn-skin-tool:hover,
+.btn-equip-toggle:hover,
+.module-toggle-item:hover,
+.btn-back-to-launcher:hover,
+.btn-back-to-home:hover,
+.btn-upload-action:hover,
+.btn-skin-action:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 1) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Three-dot Context Menu Button in Installation Cards */
+.inst-menu-btn,
+.installation-item svg,
+.btn-icon-subtle {
+  color: #475569 !important;
+  transition: color 0.15s ease !important;
+}
+
+.inst-menu-btn:hover,
+.installation-item:hover .inst-menu-btn {
+  color: #0284c7 !important;
+}
+
+/* Global High-Contrast Headings & Descriptions across all Views */
+h1, h2, h3, h4, h5, h6,
+.content-card-title,
+.inst-card-title,
+.settings-section-title,
+.skin-controls-title,
+.accounts-brand-title,
+.stage-title,
+.modal-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+p,
+.content-card-desc,
+.inst-row-sub,
+.settings-desc,
+.form-hint,
+.about-desc,
+.accounts-section-desc {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+.form-label,
+.accounts-section-label,
+.skin-label,
+.settings-label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   11. TRANSLUCENT AQUATIC GLASS INPUTS, SELECTS & SEARCH BARS (NO BLACK BOXES)
+   Exact match to Website UI: Soft Glass Surface, Navy Text, Glowing Focus Ring
+   ========================================================================== */
+select,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+.settings-select,
+.form-input,
+.accounts-select-box,
+.search-input-wrap,
+.content-search-input {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 12px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+.settings-select:focus,
+.form-input:focus,
+.accounts-select-box:focus,
+.search-input-wrap:focus-within {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22), 0 4px 14px rgba(2, 132, 199, 0.12) !important;
+  outline: none !important;
+}
+
+select option,
+.settings-select option,
+.accounts-select-box option,
+.form-input option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  padding: 8px 12px !important;
+}
+
+.search-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px 14px !important;
+  gap: 10px !important;
+  border-radius: 14px !important;
+}
+
+.search-input-wrap .search-icon {
+  fill: #475569 !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.search-input-wrap input,
+.content-search-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  width: 100% !important;
+  padding: 8px 0 !important;
+}
+
+.search-input-wrap input::placeholder,
+.content-search-input::placeholder,
+.form-input::placeholder {
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+
+/* ==========================================================================
+   12. SETTINGS VIEW TYPOGRAPHY & VISIBILITY OVERHAUL (IMAGE 3 FIX)
+   ========================================================================== */
+.settings-section-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 15px !important;
+  letter-spacing: -0.3px !important;
+  margin-bottom: 8px !important;
+}
+
+.settings-row-label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  margin-bottom: 4px !important;
+  display: block !important;
+}
+
+.settings-row-desc {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  display: block !important;
+  margin-top: 4px !important;
+}
+
+.checkbox-label-text {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+.settings-checkbox-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+}
+
+/* ==========================================================================
+   13. ACCOUNTS VIEW LEFT PANE TYPOGRAPHY & BUTTONS (IMAGE 1 FIX)
+   ========================================================================== */
+.accounts-brand-title .brand-bold {
+  color: #0f172a !important;
+  font-weight: 900 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.5px !important;
+}
+
+.accounts-brand-title .brand-light {
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  letter-spacing: -0.2px !important;
+}
+
+.btn-account-logout {
+  color: #e11d48 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+  padding: 4px 6px !important;
+}
+
+.btn-account-logout:hover {
+  color: #be123c !important;
+}
+
+.btn-account-play-small {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.95) !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  border-radius: 9999px !important;
+  padding: 8px 26px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.30) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-account-play-small:hover {
+  background: #1e293b !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.38) !important;
+}
+
+#current-active-badge {
+  background: rgba(186, 230, 253, 0.75) !important;
+  color: #0369a1 !important;
+  border: 1px solid rgba(2, 132, 199, 0.40) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+}
+
+/* ==========================================================================
+   14. 3D SKIN STUDIO CANVAS & ROTATION CONTROLS (IMAGE 2 FIX)
+   ========================================================================== */
+.skin-avatar-card {
+  width: 260px !important;
+  background: rgba(186, 230, 253, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.75) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
+}
+
+.skin-canvas-container {
+  width: 240px !important;
+  height: 310px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#skin-viewer-canvas {
+  width: 240px !important;
+  height: 310px !important;
+  display: block !important;
+}
+
+.skin-model-actions .btn-skin-tool {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 9999px !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  padding: 8px 16px !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.95) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.skin-model-actions .btn-skin-tool:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.22) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   15. ULTIMATE WEBSITE WATER-GLASS THEME REFINEMENTS & CONTRAST FIXES
+   ========================================================================== */
+
+/* Eliminate any bottom border seam across all containers */
+.sidebar-bottom {
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+.app-container,
+.main-content,
+.main-body,
+.view-screen {
+  border-bottom: none !important;
+}
+
+/* Sidebar Installation Cards: High-Contrast & Exact Glass-Subcard */
+.installation-item,
+.sidebar .installation-item,
+#sidebar-custom-installations .installation-item {
+  background: rgba(186, 230, 253, 0.40) !important;
+  backdrop-filter: blur(20px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 18px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
+}
+
+.installation-item:hover,
+.sidebar .installation-item:hover,
+#sidebar-custom-installations .installation-item:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(224, 242, 254, 0.95) !important;
+  transform: translateY(-1px) !important;
+}
+
+.installation-item.active,
+.sidebar .installation-item.active,
+#sidebar-custom-installations .installation-item.active {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28), inset 0 1.5px 2px #ffffff !important;
+}
+
+.installation-item .inst-name,
+.sidebar .inst-name,
+#sidebar-custom-installations .inst-name,
+.inst-name,
+.inst-row-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 13.5px !important;
+  text-shadow: none !important;
+}
+
+.installation-item .inst-version-badge,
+.sidebar .inst-version-badge,
+#sidebar-custom-installations .inst-version-badge,
+.inst-version-badge,
+.inst-row-sub {
+  color: #0369a1 !important;
+  background: rgba(186, 230, 253, 0.75) !important;
+  border: 1px solid rgba(2, 132, 199, 0.40) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border-radius: 6px !important;
+  padding: 2.5px 8px !important;
+  text-shadow: none !important;
+}
+
+/* Sidebar User Profile Button Text */
+.user-subtext,
+.user-profile-card .user-subtext {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+}
+
+.user-name,
+#sidebar-user-name,
+.user-profile-card .user-name {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  text-shadow: none !important;
+}
+
+/* Installations & Content Hub: Translucent Capsule Track */
+.inst-tabs-nav,
+.content-tabs-track {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(186, 230, 253, 0.40) !important;
+  border: 1px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 9999px !important;
+  padding: 4px 6px !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.08) !important;
+  position: relative !important;
+}
+
+.inst-tabs-nav .inst-tab-link,
+.content-tabs-track .inst-tab-link {
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  padding: 7px 16px !important;
+  border-radius: 9999px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  border: none !important;
+  background: transparent !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.inst-tabs-nav .inst-tab-link:hover,
+.content-tabs-track .inst-tab-link:hover {
+  color: #0f172a !important;
+}
+
+.inst-tabs-nav .inst-tab-link.active,
+.content-tabs-track .inst-tab-link.active {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  background: transparent !important;
+}
+
+.inst-tabs-nav .sliding-pill-indicator {
+  background: #0f172a !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28) !important;
+  z-index: 1 !important;
+}
+
+/* Accounts View Brand & Label Contrast */
+.brand-bold {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+.brand-light {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+.accounts-section-label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.btn-account-logout {
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+
+.btn-account-play-small {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(2, 132, 199, 0.85) !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+
+/* APEX CLIENT VIEW: COMPLETE WEBSITE WATER-GLASS RESTYLING */
+#view-client .client-section-box {
+  background: rgba(186, 230, 253, 0.35) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  backdrop-filter: blur(24px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+  box-shadow: 0 8px 32px rgba(2, 132, 199, 0.08), inset 0 1px 2px rgba(224, 242, 254, 0.85) !important;
+  margin-bottom: 16px !important;
+}
+
+#view-client .client-section-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+}
+
+#view-client .client-section-hint {
+  color: #475569 !important;
+  font-size: 11.5px !important;
+}
+
+#view-client .engine-card {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.06), inset 0 1px 1.5px rgba(255, 255, 255, 0.8) !important;
+}
+
+#view-client .engine-card:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: #0ea5e9 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.20) !important;
+}
+
+#view-client .engine-card.active {
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28), inset 0 1.5px 2px #ffffff !important;
+}
+
+#view-client .engine-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 13.5px !important;
+}
+
+#view-client .engine-desc {
+  color: #334155 !important;
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  margin: 8px 0 !important;
+}
+
+#view-client .engine-card-stats span {
+  color: #0284c7 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+#view-client .module-toggle-item {
+  background: rgba(255, 255, 255, 0.60) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.05), inset 0 1px 1.5px rgba(255, 255, 255, 0.8) !important;
+}
+
+#view-client .module-toggle-item:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.18) !important;
+}
+
+#view-client .module-toggle-label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+#view-client .hotkey-item {
+  background: rgba(255, 255, 255, 0.70) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+}
+
+#view-client .hotkey-key {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+}
+
+#view-client .hotkey-label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+#view-client .ram-cleaner-action-box {
+  background: rgba(255, 255, 255, 0.60) !important;
+  border: 1px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+}
+
+#view-client .ram-clean-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+#view-client .ram-clean-desc {
+  color: #475569 !important;
+}
+
+/* ==========================================================================
+   16. DEFINITIVE GLASSMORPHISM & SEAM ELIMINATION (USER IMAGES 1-10 FIXES)
+   ========================================================================== */
+
+/* 1. Eliminate Black Pills & Dark Boxes (Images 5 & 6 Fix) */
+.inst-tab-link.active,
+.settings-tab-btn.active,
+.skin-tab-btn.active,
+.btn-equip-toggle.active,
+.loader-pill.active {
+  background: rgba(14, 165, 233, 0.22) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.70) !important;
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+}
+
+.has-sliding-indicator > .inst-tab-link.active,
+.has-sliding-indicator > .settings-tab-btn.active,
+.has-sliding-indicator > .skin-tab-btn.active,
+.has-sliding-indicator > .btn-equip-toggle.active,
+.has-sliding-indicator > .loader-pill.active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+}
+
+.sliding-pill-indicator,
+.inst-tabs-nav .sliding-pill-indicator,
+.skin-tabs-header .sliding-pill-indicator,
+.equipment-toggle-row .sliding-pill-indicator,
+.settings-tabs-header .sliding-pill-indicator {
+  background: rgba(14, 165, 233, 0.25) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.75) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+  z-index: 1 !important;
+}
+
+/* 2. Fix Sidebar Installation Items Clipping & Bottom Edge (Image 1 Fix) */
+.sidebar {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 16px 14px !important;
+  border-right: 1px solid rgba(186, 230, 253, 0.75) !important;
+}
+
+.sidebar-installations-list,
+#sidebar-installations {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-height: calc(100vh - 270px) !important;
+  padding: 4px 6px 26px 4px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+#sidebar-installations-real,
+#sidebar-custom-installations {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.installation-item,
+.sidebar .installation-item,
+#sidebar-custom-installations .installation-item {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 4px 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08), inset 0 1px 1.5px rgba(224, 242, 254, 0.85) !important;
+}
+
+.sidebar-bottom {
+  border-top: none !important;
+  box-shadow: none !important;
+  padding-top: 6px !important;
+}
+
+/* 3. Eliminate Bottom Black Line / Edge Artifact (Image 9 Fix) */
+body, html {
+  background-color: #dbeafe !important;
+  background: #dbeafe !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.app-container {
+  border-bottom: none !important;
+  box-shadow: none !important;
+  height: 100vh !important;
+  width: 100vw !important;
+}
+
+.main-body {
+  flex: 1 1 auto !important;
+  height: calc(100vh - 40px) !important;
+  border-bottom: none !important;
+  overflow: hidden !important;
+}
+
+.view-screen,
+.main-content {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* 4. User Profile Card & Typography High Contrast (Image 2 Fix) */
+.user-subtext,
+.user-profile-card .user-subtext {
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+.user-nickname,
+.user-profile-card .user-nickname {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+}
+
+/* 5. Account Manager Screen Contrast & Log Out Button (Image 3 Fix) */
+.accounts-brand-title .brand-bold {
+  color: #0f172a !important;
+  font-weight: 900 !important;
+  font-size: 24px !important;
+  letter-spacing: -0.5px !important;
+}
+
+.accounts-brand-title .brand-light,
+.brand-light {
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  opacity: 1 !important;
+}
+
+.btn-account-logout {
+  color: #e11d48 !important;
+  background: rgba(254, 226, 226, 0.75) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  border-radius: 9999px !important;
+  padding: 6px 16px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-account-logout:hover {
+  background: rgba(254, 202, 202, 0.95) !important;
+  color: #be123c !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 6. In-Game Client View & Engine Cards (Image 7 Fix) */
+.hud-simulation-viewport,
+.mock-hud-badge,
+.mock-crosshair,
+.hud-module-top-left,
+.hud-module-top-right,
+.hud-module-top-center,
+.hud-module-bottom-left,
+.hud-module-bottom-right {
+  display: none !important;
+}
+
+.engine-card {
+  background: rgba(186, 230, 253, 0.40) !important;
+  backdrop-filter: blur(20px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.85) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.10), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+  padding: 16px !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.engine-card:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.25), inset 0 1px 2px rgba(255, 255, 255, 1) !important;
+  transform: translateY(-2px) !important;
+}
+
+.engine-card.active {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95) 0%, rgba(186, 230, 253, 0.85) 100%) !important;
+  border: 2px solid #0284c7 !important;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.30), inset 0 1.5px 2px #ffffff !important;
+}
+
+.engine-card .engine-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+.engine-card .engine-desc {
+  color: #334155 !important;
+  font-weight: 500 !important;
+  font-size: 12.5px !important;
+}
+
+.client-section-box {
+  background: rgba(186, 230, 253, 0.35) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.80) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08) !important;
+  margin-bottom: 20px !important;
+}
+
+#view-client {
+  padding-bottom: 60px !important;
+}
+
+/* 7. Universal "Back to Launcher" Capsule Button (Image 10 Fix) */
+.btn-back-to-launcher {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 18px !important;
+  background: rgba(186, 230, 253, 0.55) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.90) !important;
+  border-radius: 9999px !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.10), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-back-to-launcher:hover {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: #0ea5e9 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(255, 255, 255, 1) !important;
+}
+
+
+
 
 
 

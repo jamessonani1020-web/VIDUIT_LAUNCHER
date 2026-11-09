@@ -69,7 +69,7 @@ class UniversalSkinSync {
 
   // Automatically configures in-game CustomSkinLoader & Offline Universal ResourcePack
   // so that both cracked & premium players see the skin & cape both ONLINE and OFFLINE!
-  configureInGameSync(account, customGameDir = null) {
+  async configureInGameSync(account, customGameDir = null) {
     if (!account) return false;
 
     try {
@@ -97,7 +97,24 @@ class UniversalSkinSync {
         } else if (account.skinUrl.startsWith('file://')) {
           const fp = this.cleanFilePath(account.skinUrl);
           if (fp && fs.existsSync(fp)) skinSource = fp;
-        } else if (!account.skinUrl.startsWith('http')) {
+        } else if (account.skinUrl.startsWith('http://') || account.skinUrl.startsWith('https://')) {
+          // Asynchronously fetch remote skin texture or use cached version
+          try {
+            const axios = require('axios');
+            const resp = await axios.get(account.skinUrl, { responseType: 'arraybuffer', timeout: 8000 });
+            if (resp && resp.data && resp.data.length > 0) {
+              skinBuffer = Buffer.from(resp.data);
+            }
+          } catch (netErr) {
+            console.warn('Network error fetching remote skin, trying cached backup:', netErr.message);
+          }
+          if (!skinBuffer) {
+            const cachedSkin = path.join(this.skinsDir, cleanName + '_skin.png');
+            if (fs.existsSync(cachedSkin)) {
+              skinSource = cachedSkin;
+            }
+          }
+        } else {
           // Relative asset path
           const relPaths = [
             path.resolve(__dirname, '..', 'renderer', account.skinUrl),
@@ -151,7 +168,20 @@ class UniversalSkinSync {
         } else if (account.capeUrl.startsWith('file://')) {
           const fp = this.cleanFilePath(account.capeUrl);
           if (fp && fs.existsSync(fp)) capeSource = fp;
-        } else if (!account.capeUrl.startsWith('http')) {
+        } else if (account.capeUrl.startsWith('http://') || account.capeUrl.startsWith('https://')) {
+          try {
+            const axios = require('axios');
+            const resp = await axios.get(account.capeUrl, { responseType: 'arraybuffer', timeout: 8000 });
+            if (resp && resp.data && resp.data.length > 0) {
+              capeBuffer = Buffer.from(resp.data);
+            }
+          } catch (netErr) {
+            console.warn('Network error fetching remote cape, trying cached backup:', netErr.message);
+          }
+          if (!capeBuffer) {
+            if (fs.existsSync(outStorageCape)) capeSource = outStorageCape;
+          }
+        } else {
           // Check presets & renderer assets
           const candidates = [];
           if (account.capePreset && account.capePreset !== 'custom') {
@@ -226,11 +256,15 @@ class UniversalSkinSync {
         version: "15.1",
         enable: true,
         enableCape: true,
-        forceLoadAllTextures: true,
+        forceLoadAllTextures: false,
         forceDisableCache: true,
         enableLocalProfileCache: false,
         enableCacheAutoClean: true,
         loadlist: [
+          {
+            name: "GameProfile",
+            type: "GameProfile"
+          },
           {
             name: "LocalSkin",
             type: "Legacy",
@@ -241,12 +275,25 @@ class UniversalSkinSync {
             elytra: "LocalSkin/capes/{USERNAME}.png"
           },
           {
+            name: "LocalSkinLower",
+            type: "Legacy",
+            checkPNG: "false",
+            skin: "LocalSkin/skins/{USERNAMELOWER}.png",
+            model: account.skinType === 'slim' ? 'slim' : 'auto',
+            cape: "LocalSkin/capes/{USERNAMELOWER}.png",
+            elytra: "LocalSkin/capes/{USERNAMELOWER}.png"
+          },
+          {
             name: "ElyBy",
             type: "ElyByAPI",
-            root: "http://skinsystem.ely.by/textures/",
+            root: "https://skinsystem.ely.by/textures/",
             skin: "https://skin.ely.by/skins/{USERNAME}.png",
             cape: "https://skin.ely.by/cloaks/{USERNAME}.png",
             elytra: "https://skin.ely.by/cloaks/{USERNAME}.png"
+          },
+          {
+            name: "MinecraftCapes",
+            type: "MinecraftCapesAPI"
           },
           {
             name: "OptiFine",

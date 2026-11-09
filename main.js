@@ -2,22 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-try {
-  fs.writeFileSync('simulation_log.txt', 'Main process started at ' + new Date().toISOString() + '\n');
-} catch (_) {}
-
-let app, BrowserWindow, ipcMain, dialog, shell;
-try {
-  const electron = require('electron');
-  app = electron.app;
-  BrowserWindow = electron.BrowserWindow;
-  ipcMain = electron.ipcMain;
-  dialog = electron.dialog;
-  shell = electron.shell;
-  fs.appendFileSync('simulation_log.txt', 'Electron module resolved: ' + (typeof app) + '\n');
-} catch (err) {
-  fs.appendFileSync('simulation_log.txt', 'Electron require error: ' + err.stack + '\n');
-}
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 
 const { AccountsManager } = require('./src/main/accounts');
 const { VersionManager } = require('./src/main/versions');
@@ -68,14 +53,14 @@ function createWindow() {
   const isSimulateMobile = process.argv.includes('--simulate-mobile') || process.env.VIDUIT_SIMULATE_MOBILE === '1';
 
   mainWindow = new BrowserWindow({
-    title: 'VIDUIT Launcher 1.0.0',
+    title: 'VIDUIT Launcher 1.1.0',
     width: isSimulateMobile ? 390 : 1240,
     height: isSimulateMobile ? 844 : 760,
     minWidth: isSimulateMobile ? 320 : 1024,
     minHeight: isSimulateMobile ? 480 : 640,
     frame: false, // Frameless custom Minecraft window
     titleBarStyle: 'hidden',
-    backgroundColor: '#0c0f12',
+    backgroundColor: '#bbf2f6',
     icon: windowIcon,
     show: !isSimulateMobile,
     webPreferences: {
@@ -87,6 +72,10 @@ function createWindow() {
   });
 
   mainWindow.loadFile(path.join(__dirname, 'src', 'renderer', 'index.html'));
+
+  mainWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
+    console.log(`[RENDERER-CONSOLE] ${message}`);
+  });
 
   if (isSimulateMobile) {
     mainWindow.webContents.on('did-finish-load', async () => {
@@ -473,6 +462,28 @@ function registerIpcHandlers() {
 
   // Accounts
   ipcMain.handle('get-accounts', async () => {
+    // Automatically ensure all remote skins are cached locally so WebGL 3D viewer never encounters CORS
+    const accounts = accountsManager.getAll();
+    for (const acc of accounts) {
+      if (acc.skinUrl && (acc.skinUrl.startsWith('http://') || acc.skinUrl.startsWith('https://'))) {
+        try {
+          const axios = require('axios');
+          const cleanName = (acc.name || acc.username || 'player').toLowerCase();
+          const dest = path.join(dataDir, 'skins', `${cleanName}_skin.png`);
+          if (!fs.existsSync(path.dirname(dest))) fs.mkdirSync(path.dirname(dest), { recursive: true });
+          if (!fs.existsSync(dest)) {
+            const resp = await axios.get(acc.skinUrl, { responseType: 'arraybuffer', timeout: 5000 });
+            if (resp && resp.data) {
+              fs.writeFileSync(dest, Buffer.from(resp.data));
+            }
+          }
+          if (fs.existsSync(dest)) {
+            acc.skinUrl = `file://${dest.replace(/\\/g, '/')}`;
+            accountsManager.updateSkin(acc.id, acc.skinUrl);
+          }
+        } catch (_) {}
+      }
+    }
     return {
       accounts: accountsManager.getAll(),
       activeAccount: accountsManager.getActiveAccount()
@@ -488,17 +499,38 @@ function registerIpcHandlers() {
   });
 
   ipcMain.handle('update-account-skin', async (e, id, skinUrl) => {
-    const res = accountsManager.updateSkin(id, skinUrl);
-    if (skinSync) {
-      skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    let finalSkinUrl = skinUrl;
+    const acc = (accountsManager?.accounts || []).find((a) => a.id === id) || accountsManager?.getActiveAccount();
+    const rawName = acc ? (acc.name || acc.username || 'player') : 'player';
+    const cleanName = rawName.toLowerCase();
+
+    // If skin is a remote HTTP/HTTPS URL (e.g. from store), download and cache locally immediately
+    if (skinUrl && (skinUrl.startsWith('http://') || skinUrl.startsWith('https://'))) {
+      try {
+        const axios = require('axios');
+        const dest = path.join(dataDir, 'skins', `${cleanName}_skin.png`);
+        if (!fs.existsSync(path.dirname(dest))) fs.mkdirSync(path.dirname(dest), { recursive: true });
+        const resp = await axios.get(skinUrl, { responseType: 'arraybuffer', timeout: 8000 });
+        if (resp && resp.data) {
+          fs.writeFileSync(dest, Buffer.from(resp.data));
+          finalSkinUrl = `file://${dest.replace(/\\/g, '/')}`;
+        }
+      } catch (err) {
+        console.warn('Could not cache remote skin locally:', err.message);
+      }
     }
-    return res;
+
+    const res = accountsManager.updateSkin(id, finalSkinUrl);
+    if (skinSync) {
+      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    }
+    return finalSkinUrl;
   });
 
   ipcMain.handle('update-account-cape', async (e, id, capeUrl, capePreset) => {
     const res = accountsManager.updateCape(id, capeUrl, capePreset);
     if (skinSync) {
-      skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
     }
     return res;
   });
@@ -506,7 +538,7 @@ function registerIpcHandlers() {
   ipcMain.handle('update-account-skin-type', async (e, id, skinType) => {
     const res = accountsManager.updateSkinType(id, skinType);
     if (skinSync) {
-      skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
     }
     return res;
   });
@@ -528,7 +560,7 @@ function registerIpcHandlers() {
     const saved = skinSync.saveUploadedSkin(acc?.name || 'player', filePath);
     const skinUrl = `file://${saved.replace(/\\/g, '/')}`;
     accountsManager.updateSkin(id, skinUrl);
-    skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
     return skinUrl;
   });
 
@@ -545,13 +577,13 @@ function registerIpcHandlers() {
     const saved = skinSync.saveUploadedCape(acc?.name || 'player', filePath);
     const capeUrl = `file://${saved.replace(/\\/g, '/')}`;
     accountsManager.updateCape(id, capeUrl, 'custom');
-    skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
     return capeUrl;
   });
 
   ipcMain.handle('sync-skin-and-cape-in-game', async (e, id) => {
     const acc = accountsManager.getActiveAccount();
-    return skinSync.configureInGameSync(acc, settingsManager.get().gameDir);
+    return await skinSync.configureInGameSync(acc, settingsManager.get().gameDir);
   });
 
   ipcMain.handle('delete-account', async (e, id) => {
@@ -707,20 +739,33 @@ function registerIpcHandlers() {
 
     try {
       const dest = result.filePath;
-      if (url.startsWith('file://')) {
+      if (url.startsWith('data:image/')) {
+        const base64Data = url.replace(/^data:image\/[a-z]+;base64,/, '');
+        fs.writeFileSync(dest, Buffer.from(base64Data, 'base64'));
+      } else if (url.startsWith('file://')) {
         const localPath = url.replace('file://', '').replace(/^\/([A-Za-z]:)/, '$1');
         fs.copyFileSync(localPath, dest);
       } else if (url.startsWith('http://') || url.startsWith('https://')) {
         const axios = require('axios');
         const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 15000 });
         fs.writeFileSync(dest, Buffer.from(resp.data));
-      } else if (fs.existsSync(url)) {
-        fs.copyFileSync(url, dest);
       } else {
-        const full = path.join(__dirname, url);
-        if (fs.existsSync(full)) {
-          fs.copyFileSync(full, dest);
-        } else {
+        const candidates = [
+          url,
+          path.join(__dirname, 'src', 'renderer', url),
+          path.join(__dirname, url),
+          path.join(app.getAppPath(), 'src', 'renderer', url),
+          path.join(app.getAppPath(), url)
+        ];
+        let found = false;
+        for (const cand of candidates) {
+          if (fs.existsSync(cand) && fs.statSync(cand).isFile()) {
+            fs.copyFileSync(cand, dest);
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
           throw new Error('Asset source not found: ' + url);
         }
       }
@@ -743,7 +788,7 @@ function registerIpcHandlers() {
 
     // Auto-sync custom skin & cape without restrictions to in-game client
     if (skinSync) {
-      skinSync.configureInGameSync(activeAccount, launchOverrides.gameDir || currentSettings.gameDir);
+      await skinSync.configureInGameSync(activeAccount, launchOverrides.gameDir || currentSettings.gameDir);
     }
 
     // Reset game-alive flag for this launch

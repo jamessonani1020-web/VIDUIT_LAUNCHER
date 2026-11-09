@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-console.log('>>> Building VIDUIT_LAUNCHER 1.0.0 Standalone Distribution Package...');
+console.log('>>> Building VIDUIT_LAUNCHER 1.1.0 Standalone Distribution Package...');
 
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist', 'VIDUIT_LAUNCHER-win32-x64');
@@ -75,7 +75,7 @@ title Installing VIDUIT Launcher...
 setlocal enabledelayedexpansion
 
 echo ========================================================
-echo         VIDUIT LAUNCHER 1.0.0 - QUICK INSTALLER
+echo         VIDUIT LAUNCHER 1.1.0 - QUICK INSTALLER
 echo   Ultimate High-FPS Minecraft Launcher with Apex Engine
 echo ========================================================
 echo.
@@ -108,7 +108,7 @@ start "" "%~dp0VIDUIT_LAUUUUNCHER.exe"
 `;
 
 const readmeTxt = `=======================================================
-VIDUIT_LAUUUUNCHER 1.0.0 (Official Windows Edition)
+VIDUIT_LAUNCHER 1.1.0 (Official Windows Edition)
 Cracked & Offline-First Minecraft Launcher
 Owner: jamessonani1020@gmail.com
 Discord: https://discord.gg/D32M9KZ6xx
@@ -142,7 +142,7 @@ fs.writeFileSync(path.join(distDir, 'README_INSTRUCTIONS.txt'), readmeTxt);
 
 // 7. Compress into standalone zip archive
 console.log('7. Compressing entire bundle into standalone ZIP distribution archive...');
-const zipName = 'VIDUIT_LAUUUUNCHER-v1.0.0-Windows-x64.zip';
+const zipName = 'VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip';
 const rootZipPath = path.join(rootDir, zipName);
 const distZipPath = path.join(rootDir, 'dist', zipName);
 
