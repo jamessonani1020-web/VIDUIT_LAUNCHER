@@ -1,11 +1,24 @@
 /**
  * VIDUIT Launcher - Official Web Showcase Controller
  * Handles:
+ *  - Immediate Clean URL enforcement in address bar (zero .html display)
  *  - Sliding navbar capsule indicator with smooth physics
  *  - Fast SPA-like smooth page transitions (zero flash, sliding content)
  *  - 3D WebGL skinview3d character rendering & animation
  *  - Interactive metric pills and mobile menu
  */
+
+// Immediate Clean URL Address Bar Normalization
+(function enforceCleanAddressBar() {
+  if (typeof window !== 'undefined' && window.location) {
+    const p = window.location.pathname;
+    if (p.endsWith('.html') || p.endsWith('.htm')) {
+      let clean = p.replace(/\/index\.html?$/i, '/').replace(/\.html?$/i, '');
+      if (clean === '') clean = '/';
+      window.history.replaceState(null, '', clean + window.location.search + window.location.hash);
+    }
+  }
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
   initSlidingNavbar();

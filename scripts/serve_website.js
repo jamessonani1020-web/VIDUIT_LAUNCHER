@@ -1,4 +1,4 @@
-// Simple local HTTP static server for the VIDUIT Launcher website
+// Clean URL Static Server for VIDUIT Launcher Website
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -15,13 +15,33 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.xml': 'application/xml; charset=UTF-8',
+  '.txt': 'text/plain; charset=UTF-8'
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURI(req.url.split('?')[0]);
-  if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
+  const parts = req.url.split('?');
+  const rawPath = decodeURI(parts[0]);
+  const queryString = parts[1] ? '?' + parts[1] : '';
 
+  // 1. Strict Clean URLs: Redirect any .html access to extensionless route
+  if (rawPath.toLowerCase().endsWith('.html')) {
+    let cleanPath = rawPath.replace(/\.html$/i, '');
+    if (cleanPath.toLowerCase().endsWith('/index')) {
+      cleanPath = cleanPath.slice(0, -6) || '/';
+    }
+    if (cleanPath === '' || cleanPath === '/index') cleanPath = '/';
+    res.writeHead(301, {
+      'Location': cleanPath + queryString,
+      'Cache-Control': 'no-cache'
+    });
+    res.end();
+    return;
+  }
+
+  // 2. Resolve target file
+  let reqPath = rawPath === '/' || rawPath === '' ? '/index.html' : rawPath;
   let filePath = path.join(DOCS_DIR, reqPath);
 
   // Security: prevent path traversal
@@ -36,16 +56,19 @@ const server = http.createServer((req, res) => {
     filePath = path.join(filePath, 'index.html');
   }
 
-  // Clean URLs: If file without extension requested (e.g. /guide), check for .html
+  // Clean URLs: If extensionless route (e.g. /guide, /about, /download), check folder/index.html or .html
   if (!fs.existsSync(filePath) && !path.extname(filePath)) {
-    if (fs.existsSync(filePath + '.html')) {
+    const dirIndex = path.join(filePath, 'index.html');
+    if (fs.existsSync(dirIndex)) {
+      filePath = dirIndex;
+    } else if (fs.existsSync(filePath + '.html')) {
       filePath = filePath + '.html';
     }
   }
 
   if (!fs.existsSync(filePath)) {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=UTF-8' });
-    res.end(`<h1>404 Not Found</h1><p>The requested file ${reqPath} does not exist.</p><a href="/">Back to Home</a>`);
+    res.end(`<h1>404 Not Found</h1><p>The requested route ${rawPath} does not exist.</p><a href="/">Back to Home</a>`);
     return;
   }
 
@@ -63,6 +86,6 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`[VIDUIT_LAUNCHER] Localhost website server running at http://localhost:${PORT}`);
+  console.log(`Clean URLs Active: Automatic 301 redirection from .html to clean routes.`);
   console.log(`Serving files from: ${DOCS_DIR}`);
 });
-

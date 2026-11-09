@@ -33,13 +33,21 @@ binding = "ASSETS"
 with open(os.path.join(cf_dir, 'wrangler.toml'), 'w', encoding='utf-8') as f:
     f.write(wrangler_toml)
 
-# 2. Write src/index.js (Cloudflare Worker fetch handler)
+# 2. Write src/index.js (Cloudflare Worker fetch handler with clean URL redirection)
 os.makedirs(os.path.join(cf_dir, 'src'), exist_ok=True)
 worker_js = """export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Clean URL routing: /about -> /about.html, etc.
+    // 1. Strict Clean URLs: 301 Redirect any .html access to extensionless route
+    if (url.pathname.endsWith('.html') || url.pathname.endsWith('.htm')) {
+      let clean = url.pathname.replace(/\\/index\\.html?$/i, '/').replace(/\\.html?$/i, '');
+      if (clean === '') clean = '/';
+      url.pathname = clean;
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // 2. Clean URL internal resolution for Cloudflare static assets
     const cleanRoutes = ['/about', '/download', '/features', '/guide'];
     if (cleanRoutes.includes(url.pathname)) {
       url.pathname = url.pathname + '.html';
@@ -58,40 +66,45 @@ headers_content = """/*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 """
 with open(os.path.join(public_dir, '_headers'), 'w', encoding='utf-8') as f:
     f.write(headers_content)
 
-# 4. Create cloudflare_pages_upload.zip (containing all static web files for 1-click Drag & Drop in Cloudflare Dashboard)
-zip_pages_path = os.path.join(root_dir, 'cloudflare_pages_upload.zip')
-if os.path.exists(zip_pages_path):
-    os.remove(zip_pages_path)
+# 4. Add _redirects for Cloudflare Pages native 301 redirect
+redirects_content = """/*.html /:splat 301
+/index.html / 301
+"""
+with open(os.path.join(public_dir, '_redirects'), 'w', encoding='utf-8') as f:
+    f.write(redirects_content)
 
-with zipfile.ZipFile(zip_pages_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+# 5. Create Desktop Zip for Direct Drag & Drop into Cloudflare Pages
+desktop_zip = r'c:\Users\james\OneDrive\Documents\Desktop\cloudflare_pages_upload.zip'
+with zipfile.ZipFile(desktop_zip, 'w', zipfile.ZIP_DEFLATED) as zipf:
     for root, dirs, files in os.walk(public_dir):
         for file in files:
-            file_path = os.path.join(root, file)
-            arcname = os.path.relpath(file_path, public_dir)
-            zipf.write(file_path, arcname)
+            full_path = os.path.join(root, file)
+            rel_path = os.path.relpath(full_path, public_dir)
+            zipf.write(full_path, rel_path)
 
-size_mb = os.path.getsize(zip_pages_path) / (1024 * 1024)
-print(f"SUCCESS: Created cloudflare_pages_upload.zip ({size_mb:.2f} MB)")
+print(f"Created Cloudflare Pages upload zip at: {desktop_zip} ({os.path.getsize(desktop_zip) // 1024} KB)")
 
-# 5. Create cloudflare_worker_project.zip (entire worker CLI project with wrangler.toml)
-zip_worker_path = os.path.join(root_dir, 'cloudflare_worker_project.zip')
-if os.path.exists(zip_worker_path):
-    os.remove(zip_worker_path)
-
-with zipfile.ZipFile(zip_worker_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+# 6. Create full worker bundle zip
+worker_zip = os.path.join(root_dir, 'cloudflare_worker_project.zip')
+with zipfile.ZipFile(worker_zip, 'w', zipfile.ZIP_DEFLATED) as zipf:
     for root, dirs, files in os.walk(cf_dir):
         for file in files:
-            file_path = os.path.join(root, file)
-            arcname = os.path.relpath(file_path, cf_dir)
-            zipf.write(file_path, arcname)
+            full_path = os.path.join(root, file)
+            rel_path = os.path.relpath(full_path, root_dir)
+            zipf.write(full_path, rel_path)
 
-size_w_mb = os.path.getsize(zip_worker_path) / (1024 * 1024)
-print(f"SUCCESS: Created cloudflare_worker_project.zip ({size_w_mb:.2f} MB)")
-
+print(f"Created Cloudflare Worker project zip at: {worker_zip} ({os.path.getsize(worker_zip) // 1024} KB)")
