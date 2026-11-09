@@ -1098,8 +1098,8 @@ select.form-input option {
 }
 
 .titlebar-app-icon {
-  width: 26px;
-  height: 18px;
+  width: 32px;
+  height: 22px;
   object-fit: contain;
   filter: drop-shadow(0 2px 6px rgba(0, 168, 204, 0.45));
 }
