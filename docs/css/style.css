@@ -160,16 +160,16 @@ body {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   line-height: 1;
   transition: transform 0.25s ease;
 }
 
 .brand-logo {
-  height: 30px;
+  height: 28px;
   width: auto;
-  max-height: 30px;
+  max-height: 28px;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
@@ -178,7 +178,7 @@ body {
 }
 
 .brand-link:hover .brand-logo {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .brand-link:active .brand-logo {
@@ -187,22 +187,25 @@ body {
 
 .brand-text-lockup {
   display: flex;
-  align-items: baseline;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
 }
 
 .brand-title-main {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #0f172a;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .brand-title-sub {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 800;
   color: #0284c7;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .brand-badge {
