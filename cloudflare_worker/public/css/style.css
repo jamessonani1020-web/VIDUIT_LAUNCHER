@@ -70,7 +70,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  cursor: url('/assets/minecraft_cursor.png') 16 0, auto;
+  cursor: url('/assets/minecraft_cursor.png') 16 16, auto;
 }
 
 body {
@@ -79,7 +79,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: url('/assets/minecraft_cursor.png') 16 0, auto;
+  cursor: url('/assets/minecraft_cursor.png') 16 16, auto;
   background-image: 
     radial-gradient(circle at 14% 16%, rgba(14, 165, 233, 0.38) 0%, transparent 45%),
     radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.30) 0%, transparent 42%),
@@ -96,7 +96,7 @@ body {
 
 /* Custom Minecraft Block Interactive Elements Cursor */
 a, button, [role="button"], input, select, textarea, .btn, .nav-link, .cape-pill-thumb, .stage-tab-btn, .brand-link, .download-option-card {
-  cursor: url('/assets/minecraft_cursor.png') 16 0, pointer !important;
+  cursor: url('/assets/minecraft_cursor.png') 16 16, pointer !important;
 }
 
 /* Motion Graphics Keyframes */
