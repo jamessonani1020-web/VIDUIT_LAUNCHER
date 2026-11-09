@@ -520,26 +520,30 @@ main.page-entering {
 .hero-section {
   display: grid;
   grid-template-columns: 1.15fr 0.95fr;
-  gap: 36px;
-  align-items: center;
-  padding: 30px 0 64px;
+  gap: 28px;
+  align-items: stretch;
+  padding: 24px 0 54px;
   position: relative;
 }
 
-/* Hero Content Card (Water-Glass Reading Container - Eliminates Text Blur) */
+/* Hero Content Card (Water-Glass Reading Container - Eliminates Text Blur & Balanced Equal Height) */
 .hero-content-card {
   background: linear-gradient(135deg, rgba(186, 230, 253, 0.58) 0%, rgba(224, 242, 254, 0.42) 45%, rgba(125, 211, 252, 0.32) 100%);
   backdrop-filter: blur(32px) saturate(220%) contrast(106%);
   -webkit-backdrop-filter: blur(32px) saturate(220%) contrast(106%);
   border: 1px solid rgba(186, 230, 253, 0.82);
   border-radius: var(--radius-xl);
-  padding: 38px 36px;
+  padding: 28px 28px;
   box-shadow: 
     0 24px 60px -10px rgba(2, 132, 199, 0.22),
     inset 0 2px 3.5px 0 rgba(224, 242, 254, 0.95),
     inset 0 -1.5px 2px 0 rgba(14, 165, 233, 0.22);
   position: relative;
   overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -554,6 +558,19 @@ main.page-entering {
   pointer-events: none;
 }
 
+.hero-content-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
 .hero-pill-badge {
   display: inline-flex;
   align-items: center;
@@ -562,11 +579,11 @@ main.page-entering {
   backdrop-filter: blur(20px) saturate(220%);
   -webkit-backdrop-filter: blur(20px) saturate(220%);
   border: 1px solid rgba(186, 230, 253, 0.85);
-  padding: 6px 16px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   box-shadow: 0 4px 16px -2px rgba(2, 132, 199, 0.10), inset 0 1px 1px #ffffff;
-  margin-bottom: 24px;
-  font-size: 0.86rem;
+  margin-bottom: 0;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #0b192c;
 }
@@ -581,47 +598,52 @@ main.page-entering {
 }
 
 .hero-title {
-  font-size: 3.2rem;
-  line-height: 1.12;
+  font-size: clamp(2.15rem, 3.1vw, 2.7rem);
+  line-height: 1.15;
   font-weight: 900;
   color: #031525;
-  letter-spacing: -0.04em;
-  margin-bottom: 20px;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
+/* 100% Solid & High-Contrast - Eliminates Hollow/Unreadable Ghost Outlines */
 .hero-title .gradient-text {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #075985 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1.5px 2px rgba(255, 255, 255, 0.95));
+  color: #0284c7;
+  -webkit-text-fill-color: #0284c7;
+  font-weight: 900;
+  text-shadow: none;
+  filter: none;
+  display: inline;
 }
 
 .hero-subtitle {
-  font-size: 1.08rem;
-  line-height: 1.68;
+  font-size: 0.96rem;
+  line-height: 1.58;
   color: #041729;
   font-weight: 600;
-  margin-bottom: 30px;
-  max-width: 580px;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  margin-bottom: 20px;
+  max-width: 530px;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .hero-meta-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  gap: 18px;
+  font-size: 0.84rem;
+  color: #0a2540;
+  font-weight: 600;
+  padding-top: 14px;
+  border-top: 1px solid rgba(186, 230, 253, 0.55);
 }
 
 .hero-meta-item {
@@ -636,7 +658,7 @@ main.page-entering {
   color: var(--blue-vibrant);
 }
 
-/* Hero Interactive 3D Showcase Card (Translucent Water Acrylic) */
+/* Hero Interactive 3D Showcase Card (Translucent Water Acrylic - Perfectly Balanced Height) */
 .hero-stage-card {
   background: linear-gradient(135deg, rgba(186, 230, 253, 0.40) 0%, rgba(125, 211, 252, 0.18) 45%, rgba(6, 182, 212, 0.22) 75%, rgba(14, 165, 233, 0.30) 100%);
   backdrop-filter: blur(36px) saturate(220%);
@@ -650,9 +672,11 @@ main.page-entering {
     inset 0 -1.5px 2px 0 rgba(14, 165, 233, 0.25);
   padding: 26px;
   position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 16px;
   animation: floatSlow 8s ease-in-out infinite;
 }
 
@@ -711,7 +735,9 @@ main.page-entering {
 /* 3D WebGL Canvas Stage */
 .canvas-container {
   width: 100%;
-  height: 320px;
+  flex: 1;
+  min-height: 260px;
+  max-height: 310px;
   position: relative;
   border-radius: var(--radius-lg);
   background: radial-gradient(circle at 50% 50%, rgba(186, 230, 253, 0.45) 0%, rgba(125, 211, 252, 0.25) 60%, rgba(6, 182, 212, 0.20) 100%);
@@ -1724,13 +1750,32 @@ main.page-leaving {
     border-radius: 20px;
   }
   .hero-title {
-    font-size: 2.1rem;
-    line-height: 1.15;
+    font-size: 1.95rem;
+    line-height: 1.18;
+    margin-bottom: 14px;
   }
   .hero-subtitle {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     line-height: 1.55;
     color: #051a2e;
+    margin-bottom: 18px;
+  }
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+  .hero-meta-strip {
+    flex-direction: column;
+    gap: 8px;
   }
   .upcoming-grid {
     grid-template-columns: 1fr;
