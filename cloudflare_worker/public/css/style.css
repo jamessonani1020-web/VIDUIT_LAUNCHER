@@ -552,6 +552,7 @@ main.page-entering {
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: floatSlow 8s ease-in-out infinite;
 }
 
 .hero-content-card::before {
