@@ -654,7 +654,7 @@ function setupStageMiniControls() {
       const model = btn.getAttribute('data-skin-model');
       currentSkin = model === 'alex' ? '/assets/skins/alex.png' : '/assets/skins/steve.png';
       if (viewer) {
-        viewer.loadSkin(currentSkin, { model: model === 'alex' ? 'slim' : 'default' });
+        viewer.loadSkin(currentSkin, { model: 'auto-detect' });
       }
       showSiteToast(`Model switched to ${model === 'alex' ? 'Alex (Slim)' : 'Steve (Classic)'}`);
     });
