@@ -684,7 +684,7 @@ main.page-entering {
 .stage-top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .stage-window-controls {
