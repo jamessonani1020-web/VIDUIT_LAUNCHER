@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, nativeImage } = require('electron');
 
 const { AccountsManager } = require('./src/main/accounts');
 const { VersionManager } = require('./src/main/versions');
@@ -11,7 +11,7 @@ const { FileManager } = require('./src/main/file_manager');
 const { SettingsManager } = require('./src/main/settings');
 const { MinecraftLauncherEngine } = require('./src/main/launcher');
 const { getSystemMemoryInfo, FPS_PROFILES, optimizeMinecraftOptions } = require('./src/main/fps_optimizer');
-const { findInstalledJavas, pickBestJavaForMC } = require('./src/main/java_detector');
+const { findInstalledJavas, pickBestJavaForMC, ensureJavaRuntime } = require('./src/main/java_detector');
 const { UniversalSkinSync, CAPE_PRESETS } = require('./src/main/skin_sync');
 const { ClientManager } = require('./src/main/client_manager');
 const { ControlsManager } = require('./src/main/controls_manager');
@@ -34,7 +34,7 @@ let discordRpc = null;
 if (app) {
   app.commandLine.appendSwitch('enable-gpu-rasterization');
   app.commandLine.appendSwitch('enable-zero-copy');
-  app.setAppUserModelId('com.viduit.launcher');
+  app.setAppUserModelId('com.viduit.launcher.app');
 
   // Fix canonical persistent data directory to guarantee zero data loss across updates
   app.setName('VIDUIT_LAUNCHER');
@@ -49,20 +49,31 @@ if (app) {
 function createWindow() {
   const icoPath = path.join(__dirname, 'src', 'renderer', 'assets', 'icon.ico');
   const pngPath = path.join(__dirname, 'src', 'renderer', 'assets', 'icon.png');
-  const windowIcon = fs.existsSync(icoPath) ? icoPath : pngPath;
-  const isSimulateMobile = process.argv.includes('--simulate-mobile') || process.env.VIDUIT_SIMULATE_MOBILE === '1';
+  const logoPath = path.join(__dirname, 'src', 'renderer', 'assets', 'logo.png');
+
+  let appIcon = null;
+  for (const candidate of [icoPath, pngPath, logoPath]) {
+    if (fs.existsSync(candidate)) {
+      const img = nativeImage.createFromPath(candidate);
+      if (img && !img.isEmpty()) {
+        appIcon = img;
+        break;
+      }
+    }
+  }
+  const windowIcon = appIcon || (fs.existsSync(icoPath) ? icoPath : pngPath);
 
   mainWindow = new BrowserWindow({
     title: 'VIDUIT Launcher 1.1.0',
-    width: isSimulateMobile ? 390 : 1240,
-    height: isSimulateMobile ? 844 : 760,
-    minWidth: isSimulateMobile ? 320 : 1024,
-    minHeight: isSimulateMobile ? 480 : 640,
+    width: 1240,
+    height: 760,
+    minWidth: 1024,
+    minHeight: 640,
     frame: false, // Frameless custom Minecraft window
     titleBarStyle: 'hidden',
     backgroundColor: '#bbf2f6',
     icon: windowIcon,
-    show: !isSimulateMobile,
+    show: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -71,76 +82,15 @@ function createWindow() {
     }
   });
 
+  if (appIcon && typeof mainWindow.setIcon === 'function') {
+    try { mainWindow.setIcon(appIcon); } catch (_) {}
+  }
+
   mainWindow.loadFile(path.join(__dirname, 'src', 'renderer', 'index.html'));
 
   mainWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
     console.log(`[RENDERER-CONSOLE] ${message}`);
   });
-
-  if (isSimulateMobile) {
-    mainWindow.webContents.on('did-finish-load', async () => {
-      console.log('=== [SIMULATION] Mobile Screen Simulation (390x844) Active ===');
-      await new Promise(r => setTimeout(r, 1600));
-
-      try {
-        // 1. Verify FPS 144 is gone
-        const hasFps144 = await mainWindow.webContents.executeJavaScript(`
-          !!document.getElementById('fps-counter-badge') || document.body.innerHTML.includes('FPS 144')
-        `);
-        console.log('1. FPS 144 removed:', !hasFps144);
-
-        // 2. Verify JSplays1 placeholder is gone
-        const placeholder = await mainWindow.webContents.executeJavaScript(`
-          document.getElementById('input-new-offline-user')?.placeholder || ''
-        `);
-        console.log('2. Login placeholder clean (no JSplays1):', !placeholder.toLowerCase().includes('jsplays1'), '->', placeholder);
-
-        // 3. Verify mobile header & natural scroll
-        const mobileNav = await mainWindow.webContents.executeJavaScript(`
-          (() => {
-            const tb = document.querySelector('.titlebar');
-            const sb = document.querySelector('.sidebar');
-            const navList = document.querySelector('.sidebar-nav-list');
-            return {
-              titlebarDrag: window.getComputedStyle(tb).webkitAppRegion,
-              sidebarPosition: window.getComputedStyle(sb).position,
-              navFlexDirection: window.getComputedStyle(navList).flexDirection
-            };
-          })()
-        `);
-        console.log('3. Mobile header & nav styling:', JSON.stringify(mobileNav));
-
-        // 4. Test Mobile Login Flow
-        const loginTest = await mainWindow.webContents.executeJavaScript(`
-          (async () => {
-            const input = document.getElementById('input-new-offline-user');
-            const btn = document.getElementById('btn-confirm-add-account');
-            if (!input || !btn) return { error: 'elements not found' };
-            input.value = 'ApexPro';
-            btn.click();
-            await new Promise(r => setTimeout(r, 800));
-            const name = document.getElementById('sidebar-user-name')?.textContent;
-            const badge = document.getElementById('current-active-badge')?.textContent;
-            return { name, badge };
-          })()
-        `);
-        console.log('4. Mobile login test result:', JSON.stringify(loginTest));
-
-        // 5. Capture mobile screenshot
-        const img = await mainWindow.webContents.capturePage();
-        const distDir = path.join(__dirname, 'dist');
-        if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
-        const outPath = path.join(distDir, 'mobile_simulation_390x844.png');
-        fs.writeFileSync(outPath, img.toPNG());
-        console.log('5. Screenshot saved:', outPath);
-        console.log('=== [SIMULATION COMPLETED SUCCESSFULLY] ===');
-      } catch (err) {
-        console.error('Simulation error:', err);
-      } finally {
-        app.quit();
-      }
-    });
-  }
 
   mainWindow.on('closed', () => {
     mainWindow = null;
@@ -375,26 +325,28 @@ function registerIpcHandlers() {
     return updated;
   });
 
-  // Controls & Keybindings Management (Editable & Importable from other launchers)
+  // Controls & Keybindings Management (Desktop options.txt sync)
   ipcMain.handle('get-controls', async (e, gameDir) => {
-    return controlsManager.getAllControls(gameDir);
+    const resolvedDir = gameDir || settingsManager.get().gameDir;
+    return controlsManager.getAllControls(resolvedDir);
   });
 
   ipcMain.handle('save-controls', async (e, payload, gameDir) => {
-    const { keybinds, mobile } = payload || {};
-    if (keybinds) controlsManager.saveKeybinds(gameDir, keybinds);
-    if (mobile) controlsManager.saveMobileLayout(gameDir, mobile);
+    const resolvedDir = gameDir || settingsManager.get().gameDir;
+    const keybinds = payload?.keybinds || payload;
+    if (keybinds) controlsManager.saveKeybinds(resolvedDir, keybinds);
     return { success: true };
   });
 
   ipcMain.handle('import-controls-file', async (e, customFilePath, gameDir) => {
+    const resolvedDir = gameDir || settingsManager.get().gameDir;
     let filePath = customFilePath;
     if (!filePath && mainWindow) {
       const res = await dialog.showOpenDialog(mainWindow, {
-        title: 'Import Controls from Another Launcher (Lunar, Badlion, TLauncher, Pojav, FCL, Vanilla)',
+        title: 'Import Keybindings from Another Launcher (options.txt or VIDUIT JSON)',
         properties: ['openFile'],
         filters: [
-          { name: 'Controls Config (options.txt or Pojav/FCL JSON)', extensions: ['txt', 'json'] },
+          { name: 'Controls Config (options.txt or JSON)', extensions: ['txt', 'json'] },
           { name: 'All Files', extensions: ['*'] }
         ]
       });
@@ -409,10 +361,10 @@ function registerIpcHandlers() {
     try {
       const ext = path.extname(filePath).toLowerCase();
       if (ext === '.json') {
-        const res = controlsManager.importFromPojavOrFCL(filePath, gameDir);
-        return { success: true, type: 'pojav_fcl', ...res };
+        const res = controlsManager.importFromJson(filePath, resolvedDir);
+        return { success: true, type: 'json', ...res };
       } else {
-        const res = controlsManager.importFromOtherLauncherOptions(filePath, gameDir);
+        const res = controlsManager.importFromOtherLauncherOptions(filePath, resolvedDir);
         return { success: true, type: 'options_txt', ...res };
       }
     } catch (err) {
@@ -421,6 +373,7 @@ function registerIpcHandlers() {
   });
 
   ipcMain.handle('export-controls-file', async (e, targetPath, gameDir) => {
+    const resolvedDir = gameDir || settingsManager.get().gameDir;
     let destPath = targetPath;
     if (!destPath && mainWindow) {
       const res = await dialog.showSaveDialog(mainWindow, {
@@ -435,11 +388,12 @@ function registerIpcHandlers() {
     }
 
     if (!destPath) return { success: false, error: 'No path specified.' };
-    return controlsManager.exportControlsBackup(destPath, gameDir);
+    return controlsManager.exportControlsBackup(destPath, resolvedDir);
   });
 
   ipcMain.handle('reset-controls', async (e, gameDir) => {
-    return controlsManager.resetToDefault(gameDir);
+    const resolvedDir = gameDir || settingsManager.get().gameDir;
+    return controlsManager.resetToDefault(resolvedDir);
   });
 
 
@@ -460,6 +414,18 @@ function registerIpcHandlers() {
     return pickBestJavaForMC(version);
   });
 
+  ipcMain.handle('ensure-java-runtime', async (e, major = 21) => {
+    return ensureJavaRuntime(major, (prog) => {
+      emitEvent('launch-download', {
+        type: 'java',
+        name: `Adoptium OpenJDK ${major}`,
+        current: prog.current,
+        total: prog.total,
+        percent: prog.percent
+      });
+    });
+  });
+
   // Accounts
   ipcMain.handle('get-accounts', async () => {
     // Automatically ensure all remote skins are cached locally so WebGL 3D viewer never encounters CORS
@@ -478,7 +444,7 @@ function registerIpcHandlers() {
             }
           }
           if (fs.existsSync(dest)) {
-            acc.skinUrl = `file://${dest.replace(/\\/g, '/')}`;
+            acc.skinUrl = `file:///${dest.replace(/\\/g, '/')}`;
             accountsManager.updateSkin(acc.id, acc.skinUrl);
           }
         } catch (_) {}
@@ -498,7 +464,26 @@ function registerIpcHandlers() {
     return accountsManager.createCrackedAccount(username, skinUrl, capeUrl);
   });
 
-  ipcMain.handle('update-account-skin', async (e, id, skinUrl) => {
+  async function syncCosmeticsAcrossGameDirs(acc, extraGameDir = null) {
+    if (!skinSync || !acc) return false;
+    const defaultDir = settingsManager.get().gameDir;
+    const dirs = new Set([defaultDir]);
+    if (extraGameDir) dirs.add(extraGameDir);
+    const savedInsts = settingsManager.get().installations || [];
+    savedInsts.forEach((inst) => {
+      if (inst && inst.useSeparateDir && inst.gameDir) dirs.add(inst.gameDir);
+    });
+    for (const dir of dirs) {
+      if (dir && fs.existsSync(dir)) {
+        await skinSync.configureInGameSync(acc, dir);
+      } else if (dir === defaultDir || dir === extraGameDir) {
+        await skinSync.configureInGameSync(acc, dir);
+      }
+    }
+    return true;
+  }
+
+  ipcMain.handle('update-account-skin', async (e, id, skinUrl, extraGameDir = null) => {
     let finalSkinUrl = skinUrl;
     const acc = (accountsManager?.accounts || []).find((a) => a.id === id) || accountsManager?.getActiveAccount();
     const rawName = acc ? (acc.name || acc.username || 'player') : 'player';
@@ -513,33 +498,47 @@ function registerIpcHandlers() {
         const resp = await axios.get(skinUrl, { responseType: 'arraybuffer', timeout: 8000 });
         if (resp && resp.data) {
           fs.writeFileSync(dest, Buffer.from(resp.data));
-          finalSkinUrl = `file://${dest.replace(/\\/g, '/')}`;
+          finalSkinUrl = `file:///${dest.replace(/\\/g, '/')}?t=${Date.now()}`;
         }
       } catch (err) {
         console.warn('Could not cache remote skin locally:', err.message);
       }
     }
 
-    const res = accountsManager.updateSkin(id, finalSkinUrl);
-    if (skinSync) {
-      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
-    }
+    accountsManager.updateSkin(id, finalSkinUrl);
+    await syncCosmeticsAcrossGameDirs(accountsManager.getActiveAccount(), extraGameDir);
     return finalSkinUrl;
   });
 
-  ipcMain.handle('update-account-cape', async (e, id, capeUrl, capePreset) => {
-    const res = accountsManager.updateCape(id, capeUrl, capePreset);
-    if (skinSync) {
-      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+  ipcMain.handle('update-account-cape', async (e, id, capeUrl, capePreset, extraGameDir = null) => {
+    let finalCapeUrl = capeUrl;
+    const acc = (accountsManager?.accounts || []).find((a) => a.id === id) || accountsManager?.getActiveAccount();
+    const rawName = acc ? (acc.name || acc.username || 'player') : 'player';
+    const cleanName = rawName.toLowerCase();
+
+    if (capeUrl && (capeUrl.startsWith('http://') || capeUrl.startsWith('https://'))) {
+      try {
+        const axios = require('axios');
+        const dest = path.join(dataDir, 'capes', `${cleanName}_cape.png`);
+        if (!fs.existsSync(path.dirname(dest))) fs.mkdirSync(path.dirname(dest), { recursive: true });
+        const resp = await axios.get(capeUrl, { responseType: 'arraybuffer', timeout: 8000 });
+        if (resp && resp.data) {
+          fs.writeFileSync(dest, Buffer.from(resp.data));
+          finalCapeUrl = `file:///${dest.replace(/\\/g, '/')}?t=${Date.now()}`;
+        }
+      } catch (err) {
+        console.warn('Could not cache remote cape locally:', err.message);
+      }
     }
-    return res;
+
+    const res = accountsManager.updateCape(id, finalCapeUrl, capePreset);
+    await syncCosmeticsAcrossGameDirs(accountsManager.getActiveAccount(), extraGameDir);
+    return finalCapeUrl || res;
   });
 
-  ipcMain.handle('update-account-skin-type', async (e, id, skinType) => {
+  ipcMain.handle('update-account-skin-type', async (e, id, skinType, extraGameDir = null) => {
     const res = accountsManager.updateSkinType(id, skinType);
-    if (skinSync) {
-      await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
-    }
+    await syncCosmeticsAcrossGameDirs(accountsManager.getActiveAccount(), extraGameDir);
     return res;
   });
 
@@ -547,7 +546,7 @@ function registerIpcHandlers() {
     return CAPE_PRESETS;
   });
 
-  ipcMain.handle('upload-skin-file', async (e, id) => {
+  ipcMain.handle('upload-skin-file', async (e, id, extraGameDir = null) => {
     if (!mainWindow) return null;
     const result = await dialog.showOpenDialog(mainWindow, {
       title: 'Select Skin PNG (No Restrictions)',
@@ -556,15 +555,15 @@ function registerIpcHandlers() {
     });
     if (result.canceled || result.filePaths.length === 0) return null;
     const filePath = result.filePaths[0];
-    const acc = accountsManager.getActiveAccount();
+    const acc = (accountsManager.accounts || []).find(a => a.id === id) || accountsManager.getActiveAccount();
     const saved = skinSync.saveUploadedSkin(acc?.name || 'player', filePath);
-    const skinUrl = `file://${saved.replace(/\\/g, '/')}`;
+    const skinUrl = `file:///${saved.replace(/\\/g, '/')}?t=${Date.now()}`;
     accountsManager.updateSkin(id, skinUrl);
-    await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    await syncCosmeticsAcrossGameDirs(accountsManager.getActiveAccount(), extraGameDir);
     return skinUrl;
   });
 
-  ipcMain.handle('upload-cape-file', async (e, id) => {
+  ipcMain.handle('upload-cape-file', async (e, id, extraGameDir = null) => {
     if (!mainWindow) return null;
     const result = await dialog.showOpenDialog(mainWindow, {
       title: 'Select Custom Cape PNG (No Restrictions)',
@@ -573,17 +572,17 @@ function registerIpcHandlers() {
     });
     if (result.canceled || result.filePaths.length === 0) return null;
     const filePath = result.filePaths[0];
-    const acc = accountsManager.getActiveAccount();
+    const acc = (accountsManager.accounts || []).find(a => a.id === id) || accountsManager.getActiveAccount();
     const saved = skinSync.saveUploadedCape(acc?.name || 'player', filePath);
-    const capeUrl = `file://${saved.replace(/\\/g, '/')}`;
+    const capeUrl = `file:///${saved.replace(/\\/g, '/')}?t=${Date.now()}`;
     accountsManager.updateCape(id, capeUrl, 'custom');
-    await skinSync.configureInGameSync(accountsManager.getActiveAccount(), settingsManager.get().gameDir);
+    await syncCosmeticsAcrossGameDirs(accountsManager.getActiveAccount(), extraGameDir);
     return capeUrl;
   });
 
-  ipcMain.handle('sync-skin-and-cape-in-game', async (e, id) => {
+  ipcMain.handle('sync-skin-and-cape-in-game', async (e, id, extraGameDir = null) => {
     const acc = accountsManager.getActiveAccount();
-    return await skinSync.configureInGameSync(acc, settingsManager.get().gameDir);
+    return await syncCosmeticsAcrossGameDirs(acc, extraGameDir);
   });
 
   ipcMain.handle('delete-account', async (e, id) => {
@@ -630,12 +629,31 @@ function registerIpcHandlers() {
     };
   });
 
+  ipcMain.handle('install-vanilla', async (e, gameVersion) => {
+    return await versionManager.installVanillaProfile(gameVersion);
+  });
+
   ipcMain.handle('install-fabric', async (e, gameVersion, loaderVersion) => {
     return await versionManager.installFabricProfile(gameVersion, loaderVersion);
   });
 
   ipcMain.handle('install-quilt', async (e, gameVersion, loaderVersion) => {
     return await versionManager.installQuiltProfile(gameVersion, loaderVersion);
+  });
+
+  ipcMain.handle('install-forge', async (e, gameVersion, loaderVersion) => {
+    return await versionManager.installForgeProfile(gameVersion, loaderVersion);
+  });
+
+  ipcMain.handle('install-neoforge', async (e, gameVersion, loaderVersion) => {
+    return await versionManager.installNeoForgeProfile(gameVersion, loaderVersion);
+  });
+
+  ipcMain.handle('open-instance-folder', async (e, gameDir = null) => {
+    const target = gameDir || settingsManager.get().gameDir;
+    if (!fs.existsSync(target)) fs.mkdirSync(target, { recursive: true });
+    shell.openPath(target);
+    return true;
   });
 
   ipcMain.handle('get-loader-versions', async (e, loader, gameVersion) => {
@@ -646,6 +664,10 @@ function registerIpcHandlers() {
       } else if (loader === 'quilt') {
         const list = await versionManager.getQuiltLoaders(gameVersion);
         return list.map((item) => item.loaderVersion);
+      } else if (loader === 'forge') {
+        return await versionManager.getForgeLoaders(gameVersion);
+      } else if (loader === 'neoforge') {
+        return await versionManager.getNeoForgeLoaders(gameVersion);
       }
     } catch (err) {
       console.warn('Error fetching loader versions for ' + loader + ' ' + gameVersion + ':', err.message);
@@ -658,43 +680,77 @@ function registerIpcHandlers() {
     return await modManager.searchMods(options);
   });
 
-  ipcMain.handle('install-mod', async (e, slugOrId, gameVersion, loader, projectType = 'mod') => {
-    return await modManager.installMod(slugOrId, gameVersion, loader, (p) => {
+  ipcMain.handle('install-mod', async (e, slugOrId, gameVersion, loader, projectType = 'mod', gameDir = null) => {
+    const res = await modManager.installMod(slugOrId, gameVersion, loader, (p) => {
       emitEvent('mod-progress', p);
-    }, projectType);
+    }, projectType, gameDir || settingsManager.get().gameDir);
+
+    // If a modpack was extracted with a loader, auto-install its loader profile JSON
+    if (res?.installedInstance && res.installedInstance.loader === 'fabric') {
+      try {
+        const fab = await versionManager.installFabricProfile(res.installedInstance.version, res.installedInstance.loaderVersion);
+        if (fab?.versionId) res.installedInstance.displayName = fab.versionId;
+      } catch (_) {}
+    } else if (res?.installedInstance && res.installedInstance.loader === 'quilt') {
+      try {
+        const q = await versionManager.installQuiltProfile(res.installedInstance.version, res.installedInstance.loaderVersion);
+        if (q?.versionId) res.installedInstance.displayName = q.versionId;
+      } catch (_) {}
+    }
+    return res;
   });
 
-  ipcMain.handle('install-fps-pack', async (e, gameVersion, loader) => {
-    return await modManager.installFPSBoosterPack(gameVersion, loader, (p) => {
+  ipcMain.handle('import-modpack-file', async (e, filePath) => {
+    const inst = await modManager.installMrpackFile(filePath, (p) => {
       emitEvent('mod-progress', p);
     });
+    if (inst && inst.loader === 'fabric') {
+      try {
+        const fab = await versionManager.installFabricProfile(inst.version, inst.loaderVersion);
+        if (fab?.versionId) inst.displayName = fab.versionId;
+      } catch (_) {}
+    } else if (inst && inst.loader === 'quilt') {
+      try {
+        const q = await versionManager.installQuiltProfile(inst.version, inst.loaderVersion);
+        if (q?.versionId) inst.displayName = q.versionId;
+      } catch (_) {}
+    }
+    return inst;
   });
 
-  ipcMain.handle('get-installed-mods', async () => {
-    return modManager.getInstalledMods();
+  ipcMain.handle('install-fps-pack', async (e, gameVersion, loader, gameDir = null) => {
+    return await modManager.installFPSBoosterPack(gameVersion, loader, (p) => {
+      emitEvent('mod-progress', p);
+    }, gameDir || settingsManager.get().gameDir);
   });
 
-  ipcMain.handle('toggle-mod', async (e, filename) => {
-    return modManager.toggleMod(filename);
+  ipcMain.handle('get-installed-mods', async (e, gameDir = null) => {
+    return modManager.getInstalledMods(gameDir || settingsManager.get().gameDir);
   });
 
-  ipcMain.handle('delete-mod', async (e, filename) => {
-    return modManager.deleteMod(filename);
+  ipcMain.handle('toggle-mod', async (e, filename, gameDir = null) => {
+    return modManager.toggleMod(filename, gameDir || settingsManager.get().gameDir);
+  });
+
+  ipcMain.handle('delete-mod', async (e, filename, gameDir = null) => {
+    return modManager.deleteMod(filename, gameDir || settingsManager.get().gameDir);
   });
 
   ipcMain.handle('get-project-versions', async (e, slugOrId) => {
     return await modManager.getProjectVersions(slugOrId);
   });
 
-  ipcMain.handle('open-mods-folder', async () => {
-    const modsFolder = modManager.modsDir;
+  ipcMain.handle('open-mods-folder', async (e, gameDir = null) => {
+    const base = gameDir || settingsManager.get().gameDir;
+    const modsFolder = path.join(base, 'mods');
     if (!fs.existsSync(modsFolder)) fs.mkdirSync(modsFolder, { recursive: true });
     shell.openPath(modsFolder);
     return true;
   });
 
-  ipcMain.handle('open-config-folder', async () => {
-    const configFolder = path.join(settingsManager.get().gameDir, 'config');
+  ipcMain.handle('open-config-folder', async (e, gameDir = null) => {
+    const base = gameDir || settingsManager.get().gameDir;
+    const configFolder = path.join(base, 'config');
     if (!fs.existsSync(configFolder)) fs.mkdirSync(configFolder, { recursive: true });
     shell.openPath(configFolder);
     return true;
@@ -743,19 +799,20 @@ function registerIpcHandlers() {
         const base64Data = url.replace(/^data:image\/[a-z]+;base64,/, '');
         fs.writeFileSync(dest, Buffer.from(base64Data, 'base64'));
       } else if (url.startsWith('file://')) {
-        const localPath = url.replace('file://', '').replace(/^\/([A-Za-z]:)/, '$1');
-        fs.copyFileSync(localPath, dest);
+        const localPath = url.split('?')[0].replace(/^file:\/\/\/?/, '').replace(/^\/([A-Za-z]:)/, '$1');
+        fs.copyFileSync(decodeURIComponent(localPath), dest);
       } else if (url.startsWith('http://') || url.startsWith('https://')) {
         const axios = require('axios');
         const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 15000 });
         fs.writeFileSync(dest, Buffer.from(resp.data));
       } else {
+        const cleanUrl = url.split('?')[0];
         const candidates = [
-          url,
-          path.join(__dirname, 'src', 'renderer', url),
-          path.join(__dirname, url),
-          path.join(app.getAppPath(), 'src', 'renderer', url),
-          path.join(app.getAppPath(), url)
+          cleanUrl,
+          path.join(__dirname, 'src', 'renderer', cleanUrl),
+          path.join(__dirname, cleanUrl),
+          path.join(app.getAppPath(), 'src', 'renderer', cleanUrl),
+          path.join(app.getAppPath(), cleanUrl)
         ];
         let found = false;
         for (const cand of candidates) {
@@ -824,7 +881,9 @@ function registerIpcHandlers() {
       dnsOverride: currentSettings.dnsOverride !== false,
       allowXmx: currentSettings.allowXmx !== false,
       _latestRelease: latestRelease,
-      _latestSnapshot: latestSnapshot
+      _latestSnapshot: latestSnapshot,
+      _versionManager: versionManager,
+      _modManager: modManager
     };
 
     // Do NOT close here — let the emitEvent callback handle close

@@ -32,3 +32,4 @@ for root_folder in ['docs']:
                     print(f"Updated icon tags in {path}")
 
 print("All HTML icon tags updated successfully.")
+

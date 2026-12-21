@@ -15,10 +15,10 @@ class SettingsManager {
 
     this.defaults = {
       gameDir: this.defaultGameDir,
-      selectedVersion: '1.21.1',
+      selectedVersion: '1.21.11',
       versionFilter: 'release',
-      fpsProfile: 'zgc_generational',
-      minRam: 2048,
+      fpsProfile: memInfo.recommendedEngine || 'aikar_g1gc',
+      minRam: memInfo.recommendedMinRAM || 1024,
       maxRam: memInfo.recommendedRAM || 4096,
       customFlags: '',
       javaPath: '',

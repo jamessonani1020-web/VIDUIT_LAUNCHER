@@ -105,6 +105,32 @@ class AccountsManager {
     return true;
   }
 
+  normalizeUri(uri) {
+    if (!uri || typeof uri !== 'string') return uri;
+    if (uri.startsWith('file://') && !uri.startsWith('file:///')) {
+      return 'file:///' + uri.slice('file://'.length).replace(/^\/+/, '');
+    }
+    return uri;
+  }
+
+  createDefaultAccountSync(username = 'Player') {
+    const cleanName = (username || 'Player').trim().replace(/[^a-zA-Z0-9_]/g, '').slice(0, 16) || 'Player';
+    const uuid = generateOfflineUUID(cleanName);
+    const localSkin = path.join(this.skinsDir, `${cleanName.toLowerCase()}_skin.png`);
+    const skinUrl = fs.existsSync(localSkin) ? `file:///${localSkin.replace(/\\/g, '/')}` : 'assets/skins/steve.png';
+    return {
+      id: 'cracked_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      type: 'cracked',
+      name: cleanName,
+      uuid,
+      skinUrl,
+      capeUrl: null,
+      capePreset: null,
+      skinType: 'classic',
+      token: uuid.replace(/-/g, '')
+    };
+  }
+
   async fetchRealPlayerSkinAndCape(username) {
     const cleanName = (username || 'Player').trim().replace(/[^a-zA-Z0-9_]/g, '').slice(0, 16) || 'Player';
     if (!fs.existsSync(this.skinsDir)) fs.mkdirSync(this.skinsDir, { recursive: true });
@@ -114,24 +140,26 @@ class AccountsManager {
     let capeUrl = null;
     let capePreset = null;
 
-    // 1. Check Mojang Official session API for premium skin & cape
+    // 1. Check cached local skin first if previously saved
+    const localSkin = path.join(this.skinsDir, `${cleanName.toLowerCase()}_skin.png`);
+
+    // 2. Check Mojang Official session API for premium skin & cape (fast 1800ms timeout)
     try {
-      const pResp = await axios.get(`https://api.mojang.com/users/profiles/minecraft/${cleanName}`, { timeout: 3000 });
+      const pResp = await axios.get(`https://api.mojang.com/users/profiles/minecraft/${cleanName}`, { timeout: 1800 });
       if (pResp.data && pResp.data.id) {
-        const profResp = await axios.get(`https://sessionserver.mojang.com/session/minecraft/profile/${pResp.data.id}`, { timeout: 3000 });
+        const profResp = await axios.get(`https://sessionserver.mojang.com/session/minecraft/profile/${pResp.data.id}`, { timeout: 1800 });
         if (profResp.data && profResp.data.properties && profResp.data.properties[0]) {
           const val = JSON.parse(Buffer.from(profResp.data.properties[0].value, 'base64').toString('utf8'));
           if (val.textures && val.textures.SKIN && val.textures.SKIN.url) {
-            const sImg = await axios.get(val.textures.SKIN.url, { responseType: 'arraybuffer', timeout: 4000 });
-            const sPath = path.join(this.skinsDir, `${cleanName.toLowerCase()}_skin.png`);
-            fs.writeFileSync(sPath, Buffer.from(sImg.data));
-            skinUrl = `file://${sPath.replace(/\\/g, '/')}`;
+            const sImg = await axios.get(val.textures.SKIN.url, { responseType: 'arraybuffer', timeout: 2200 });
+            fs.writeFileSync(localSkin, Buffer.from(sImg.data));
+            skinUrl = `file:///${localSkin.replace(/\\/g, '/')}`;
           }
           if (val.textures && val.textures.CAPE && val.textures.CAPE.url) {
-            const cImg = await axios.get(val.textures.CAPE.url, { responseType: 'arraybuffer', timeout: 4000 });
+            const cImg = await axios.get(val.textures.CAPE.url, { responseType: 'arraybuffer', timeout: 2200 });
             const cPath = path.join(this.capesDir, `${cleanName.toLowerCase()}_cape.png`);
             fs.writeFileSync(cPath, Buffer.from(cImg.data));
-            capeUrl = `file://${cPath.replace(/\\/g, '/')}`;
+            capeUrl = `file:///${cPath.replace(/\\/g, '/')}`;
             capePreset = 'official';
           }
         }
@@ -140,24 +168,20 @@ class AccountsManager {
       // Non-premium or network timeout, proceed to Minotar skin archive
     }
 
-    // 2. Fallback to Minotar (real skin archive for all Minecraft player names)
+    // 3. Fallback to Minotar (real skin archive for all Minecraft player names)
     if (!skinUrl) {
       try {
-        const mResp = await axios.get(`https://minotar.net/skin/${cleanName}`, { responseType: 'arraybuffer', timeout: 3500 });
+        const mResp = await axios.get(`https://minotar.net/skin/${cleanName}`, { responseType: 'arraybuffer', timeout: 2000 });
         if (mResp.data && mResp.data.length > 100) {
-          const sPath = path.join(this.skinsDir, `${cleanName.toLowerCase()}_skin.png`);
-          fs.writeFileSync(sPath, Buffer.from(mResp.data));
-          skinUrl = `file://${sPath.replace(/\\/g, '/')}`;
+          fs.writeFileSync(localSkin, Buffer.from(mResp.data));
+          skinUrl = `file:///${localSkin.replace(/\\/g, '/')}`;
         }
       } catch (e) {}
     }
 
-    // 3. Fallback to local cached skin if previously downloaded
-    if (!skinUrl) {
-      const localSkin = path.join(this.skinsDir, `${cleanName.toLowerCase()}_skin.png`);
-      if (fs.existsSync(localSkin)) {
-        skinUrl = `file://${localSkin.replace(/\\/g, '/')}`;
-      }
+    // 4. Fallback to local cached skin if offline
+    if (!skinUrl && fs.existsSync(localSkin)) {
+      skinUrl = `file:///${localSkin.replace(/\\/g, '/')}`;
     }
 
     return {
@@ -168,12 +192,19 @@ class AccountsManager {
   }
 
   async createCrackedAccount(username, skinUrl = null, capeUrl = null) {
-    const cleanName = (username || 'Player').trim().replace(/[^a-zA-Z0-9_]/g, '').slice(0, 16) || 'Player';
+    const rawTrimmed = (username || '').toString().trim();
+    if (!rawTrimmed) {
+      throw new Error('Please enter a Minecraft nickname.');
+    }
+    if (!/^[a-zA-Z0-9_]{1,16}$/.test(rawTrimmed)) {
+      throw new Error('Minecraft usernames must be 1-16 characters using only letters, numbers, and underscores (_).');
+    }
+    const cleanName = rawTrimmed;
     const uuid = generateOfflineUUID(cleanName);
 
     // Auto-fetch real skin and cape if no custom skin specified or if set to default steve
-    let resolvedSkin = skinUrl;
-    let resolvedCape = capeUrl;
+    let resolvedSkin = this.normalizeUri(skinUrl);
+    let resolvedCape = this.normalizeUri(capeUrl);
     let resolvedPreset = null;
 
     if (!resolvedSkin || resolvedSkin === 'assets/skins/steve.png') {
@@ -188,12 +219,12 @@ class AccountsManager {
     // Check if account already exists with this name - NEVER erase user's custom skin or cape
     const existing = this.accounts.find((a) => a.type === 'cracked' && a.name.toLowerCase() === cleanName.toLowerCase());
     if (existing) {
-      if (skinUrl) existing.skinUrl = skinUrl;
+      if (skinUrl) existing.skinUrl = resolvedSkin;
       else if (!existing.skinUrl || existing.skinUrl === 'assets/skins/steve.png') {
         if (resolvedSkin) existing.skinUrl = resolvedSkin;
       }
       if (capeUrl) {
-        existing.capeUrl = capeUrl;
+        existing.capeUrl = resolvedCape;
         if (resolvedPreset) existing.capePreset = resolvedPreset;
       }
       this.activeAccountId = existing.id;
@@ -224,26 +255,52 @@ class AccountsManager {
       if (fs.existsSync(this.storagePath)) {
         const raw = fs.readFileSync(this.storagePath, 'utf8');
         const data = JSON.parse(raw);
-        this.accounts = data.accounts || [];
+        const rawList = Array.isArray(data.accounts) ? data.accounts : [];
+
+        // Deduplicate & repair any legacy 2-slash file:// URIs or broken entries
+        const seen = new Map();
+        const cleaned = [];
+        for (const item of rawList) {
+          if (!item || typeof item !== 'object' || !item.name || !item.id) continue;
+          item.skinUrl = this.normalizeUri(item.skinUrl);
+          item.capeUrl = this.normalizeUri(item.capeUrl);
+          const dedupKey = `${item.type || 'cracked'}:${String(item.name).toLowerCase()}`;
+          if (!seen.has(dedupKey)) {
+            seen.set(dedupKey, item);
+            cleaned.push(item);
+          } else {
+            const keeper = seen.get(dedupKey);
+            // Keep active selection pointing to surviving account if needed
+            if (item.id === data.activeAccountId && keeper.id !== data.activeAccountId) {
+              data.activeAccountId = keeper.id;
+            }
+            if (!keeper.capeUrl && item.capeUrl) {
+              keeper.capeUrl = item.capeUrl;
+              keeper.capePreset = item.capePreset;
+            }
+          }
+        }
+        this.accounts = cleaned;
         // Preserve activeAccountId even if explicitly null (logged out)
         if (data.activeAccountId !== undefined) {
-          this.activeAccountId = data.activeAccountId;
+          const validActive = this.accounts.find((a) => a.id === data.activeAccountId);
+          this.activeAccountId = data.activeAccountId === null ? null : (validActive ? validActive.id : (this.accounts[0]?.id || null));
         } else {
           this.activeAccountId = this.accounts[0]?.id || null;
         }
       } else {
-        // Create initial default cracked account
-        const defaultCracked = this.createCrackedAccount('Player');
+        // Create initial default cracked account synchronously (never store a Promise)
+        const defaultCracked = this.createDefaultAccountSync('Player');
         this.accounts = [defaultCracked];
         this.activeAccountId = defaultCracked.id;
         this.save();
       }
     } catch (err) {
       console.error('Error loading accounts:', err);
-      this.accounts = [];
-      const defaultCracked = this.createCrackedAccount('Player');
+      const defaultCracked = this.createDefaultAccountSync('Player');
       this.accounts = [defaultCracked];
       this.activeAccountId = defaultCracked.id;
+      this.save();
     }
   }
 
@@ -500,7 +557,7 @@ class AccountsManager {
   getLaunchAuth(account = null) {
     const acc = account || this.getActiveAccount();
     if (!acc) {
-      const fallback = this.createCrackedAccount('Player');
+      const fallback = this.createDefaultAccountSync('Player');
       return {
         access_token: fallback.token,
         client_token: fallback.token,

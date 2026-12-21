@@ -38,7 +38,7 @@
       <div class="nav-wrapper">
         <a href="/" class="brand-link">
           <div class="brand-emblem-tile">
-            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="24" height="18" loading="lazy" decoding="async">
+            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="32" height="24" loading="eager" decoding="async">
           </div>
           <div class="brand-text-lockup">
             <span class="brand-title-main">VIDUIT</span>
@@ -97,7 +97,7 @@
           <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--navy-dark);">Download the Official Windows Release</h2>
         </div>
         <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-          Choose either the <a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER_v1.1.0_Setup.exe" style="color: var(--blue-primary); font-weight: 600;">Setup.exe installer</a> or the <a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip" style="color: var(--blue-primary); font-weight: 600;">Portable .zip standalone</a>. Both packages are fully standalone by Viduit Labs.
+          Choose either the <a href="https://gofile.io/d/1D8JHEnF" target="_blank" rel="noopener" style="color: var(--blue-primary); font-weight: 600;">Setup.exe installer</a> or the <a href="https://gofile.io/d/QFUqxofw" target="_blank" rel="noopener" style="color: var(--blue-primary); font-weight: 600;">Portable .zip standalone</a>. Both packages are fully standalone by Viduit Labs.
         </p>
       </div>
 
@@ -134,6 +134,41 @@
         </p>
       </div>
     </div>
+
+    <!-- Interactive FAQ Accordion -->
+    <div class="faq-list">
+      <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--navy-dark); text-align: center; margin-bottom: 6px;">Frequently Asked Questions</h2>
+
+      <div class="faq-item open">
+        <button type="button" class="faq-question" aria-expanded="true">
+          <span>Will VIDUIT Launcher run smoothly on a 3–4 GB RAM laptop without overheating?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          Yes! Switch to <strong>3–4 GB RAM &amp; Cool Mode</strong> inside the launcher. It caps the Java heap safely (1280–1536 MB), avoids high-overhead ZGC flags, limits GC/JIT threads to keep CPU temperatures low, and applies smart 60–75 FPS limits.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+          <span>Do I need to install Java manually?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          No. The launcher automatically matches Java 8, 17, 21, or 25 based on the Minecraft version and loader you select, and can auto-install missing OpenJDK runtimes directly from Settings.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+          <span>Why didn't the GitHub direct download link open?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          All primary Download buttons on this site now route directly to our verified fast Gofile mirrors so you can download immediately while our GitHub public repository release mirror is synced.
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- Modern Light Footer -->
@@ -143,7 +178,7 @@
         <div class="footer-brand">
           <a href="/" class="brand-link" style="margin-bottom: 12px; display: inline-flex;">
           <div class="brand-emblem-tile">
-            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="24" height="18" loading="lazy" decoding="async">
+            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="32" height="24" loading="eager" decoding="async">
           </div>
           <div class="brand-text-lockup">
             <span class="brand-title-main">VIDUIT</span>
@@ -175,9 +210,9 @@
           <div>
             <h4 class="footer-col-title">Releases</h4>
             <ul class="footer-list">
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER_v1.1.0_Setup.exe">Setup.exe (Direct)</a></li>
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip">Portable.zip (Direct)</a></li>
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/tag/v1.1.0">Release Notes v1.1.0</a></li>
+              <li><a href="https://gofile.io/d/1D8JHEnF" target="_blank" rel="noopener">Setup.exe (Fast Mirror)</a></li>
+              <li><a href="https://gofile.io/d/QFUqxofw" target="_blank" rel="noopener">Portable.zip (Fast Mirror)</a></li>
+              <li><a href="/download">Download Hub v1.1.0</a></li>
             </ul>
           </div>
 
@@ -198,7 +233,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="/js/main.js"></script>
 </body>
 </html>

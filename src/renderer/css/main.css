@@ -1681,12 +1681,11 @@ select.form-input option {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
 .content-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .content-card-top {
@@ -4101,205 +4100,6 @@ select.form-input option {
   box-sizing: border-box !important;
 }
 
-/* =========================================================
-   ANDROID & MOBILE LAUNCHER RESPONSIVE STYLES
-   Optimized for 1.2GB-16GB phones (portrait & landscape)
-   Natural scrolling, zero header freeze, touch-optimized
-   ========================================================= */
-@media (max-width: 860px) {
-  html, body {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-y !important;
-  }
-
-  .app-container {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 100vh !important;
-    min-height: 100dvh !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-  }
-
-  /* Titlebar: natural scrolling mobile app bar without desktop drag lock */
-  .titlebar {
-    position: static !important;
-    height: 44px !important;
-    padding: 0 12px !important;
-    -webkit-app-region: no-drag !important;
-    touch-action: pan-y !important;
-    z-index: 10 !important;
-    background: #14171c !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  }
-
-  .titlebar-left {
-    gap: 8px !important;
-    -webkit-app-region: no-drag !important;
-  }
-
-  .titlebar-right {
-    -webkit-app-region: no-drag !important;
-  }
-
-  .win-controls {
-    display: none !important;
-  }
-
-  .titlebar-link {
-    display: none !important;
-  }
-
-  .fps-badge {
-    display: none !important;
-  }
-
-  .main-body {
-    flex-direction: column !important;
-    height: auto !important;
-    min-height: calc(100vh - 44px) !important;
-    overflow: visible !important;
-    width: 100% !important;
-  }
-
-  /* Sidebar: scrolls naturally with page (no static freeze blocking the screen) */
-  .sidebar {
-    width: 100% !important;
-    height: auto !important;
-    position: static !important;
-    border-right: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-    padding: 10px 12px !important;
-    z-index: 10 !important;
-    backdrop-filter: blur(28px) saturate(180%) !important;
-    background: rgba(15, 20, 30, 0.95) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-
-  .sidebar-top {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-    width: 100% !important;
-  }
-
-  .user-profile-card {
-    padding: 8px 12px !important;
-    border-radius: 12px !important;
-    width: 100% !important;
-  }
-
-  /* Horizontal swipeable navigation bar for mobile */
-  .sidebar-nav-list {
-    display: flex !important;
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    white-space: nowrap !important;
-    gap: 8px !important;
-    padding: 4px 2px !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-  }
-
-  .sidebar-nav-list::-webkit-scrollbar {
-    display: none !important;
-  }
-
-  .sidebar-item {
-    flex: 0 0 auto !important;
-    padding: 8px 14px !important;
-    border-radius: 999px !important;
-    font-size: 13px !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  }
-
-  .sidebar-item.active {
-    background: linear-gradient(135deg, #818cf8, #6366f1) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-  }
-
-  .sidebar-bottom {
-    display: none !important; /* Play button rendered in main stage on mobile */
-  }
-
-  .content-area {
-    width: 100% !important;
-    padding: 12px !important;
-    overflow-y: visible !important;
-    height: auto !important;
-  }
-
-  .view-screen {
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-
-  .bg-stage-overlay {
-    left: 0 !important;
-    top: 0 !important;
-  }
-
-  .skinview3d-stage {
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 16px !important;
-  }
-
-  .skin-controls-panel {
-    max-width: 100% !important;
-    width: 100% !important;
-    border-radius: 18px !important;
-    padding: 16px !important;
-  }
-
-  #skinview3d-canvas {
-    width: 240px !important;
-    height: 320px !important;
-  }
-
-  .content-cards-grid,
-  .inst-list-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
-    gap: 10px !important;
-  }
-}
-
-@media (max-width: 520px) {
-  .titlebar {
-    height: 42px !important;
-    padding: 0 10px !important;
-  }
-
-  .titlebar-title {
-    font-size: 12px !important;
-  }
-
-  .btn-play-rectangular {
-    border-radius: 14px !important;
-    padding: 14px !important;
-    width: 100% !important;
-  }
-
-  .play-main-text {
-    font-size: 16px !important;
-  }
-
-  .play-sub-text {
-    font-size: 11px !important;
-  }
-}
-
 /* ==========================================================================
    VIDUIT LAUNCHER - WEBSITE WATER-GLASS UI THEME & REFINEMENTS
    Palette: Translucent Aquatic Water Glass, Electric Sky Blue, Deep Navy
@@ -5734,6 +5534,619 @@ body, html {
   border-color: #0ea5e9 !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 6px 20px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(255, 255, 255, 1) !important;
+}
+
+/* ==========================================================================
+   17. STABILITY, SCROLLABLE SIDEBAR, ZERO-FLICKER CARDS & MODAL POLISH
+   ========================================================================== */
+
+/* 1. Rock-Solid Scrollable Sidebar Installations List (Never clips behind PLAY) */
+.sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.sidebar-top {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  gap: 10px !important;
+}
+
+.user-profile-card,
+.sidebar-nav-list,
+.sidebar-bottom {
+  flex-shrink: 0 !important;
+}
+
+.sidebar-installations-list,
+#sidebar-installations {
+  flex: 1 1 0 !important;
+  min-height: 80px !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-gutter: stable !important;
+  padding: 4px 6px 16px 2px !important;
+  margin-top: 4px !important;
+  scroll-behavior: smooth !important;
+}
+
+.sidebar-installations-list::-webkit-scrollbar,
+#sidebar-installations::-webkit-scrollbar,
+.content-browser-panel::-webkit-scrollbar,
+.cape-presets-grid::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.sidebar-installations-list::-webkit-scrollbar-thumb,
+#sidebar-installations::-webkit-scrollbar-thumb,
+.content-browser-panel::-webkit-scrollbar-thumb,
+.cape-presets-grid::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.45) !important;
+  border-radius: 9999px !important;
+}
+
+.sidebar-installations-list::-webkit-scrollbar-thumb:hover,
+#sidebar-installations::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.75) !important;
+}
+
+/* 2. Zero-Flicker Content Cards & Modals (Eliminates Electron Chromium GPU Blur Thrashing) */
+.content-browser-panel {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: calc(100% - 108px) !important;
+  padding-bottom: 24px !important;
+}
+
+.content-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 242, 254, 0.72) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.90) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.10) !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+.content-card:hover {
+  background: #ffffff !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.22) !important;
+  transform: none !important;
+}
+
+/* Zero-Flicker Tabs & Modals */
+.inst-tabs-nav .sliding-pill-indicator,
+.loader-pills .sliding-pill-indicator {
+  display: none !important;
+}
+
+.inst-tabs-nav .inst-tab-link,
+.content-tabs-track .inst-tab-link {
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+  white-space: nowrap !important;
+}
+
+.inst-tabs-nav .inst-tab-link.active,
+.content-tabs-track .inst-tab-link.active,
+.loader-pills .loader-pill.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28) !important;
+}
+
+/* Modal Sizing, Alignment & Scroll Safety (No clipped Confirm/Save buttons!) */
+.modal-overlay {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.modal-card,
+.edit-inst-modal {
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  border-radius: 18px !important;
+}
+
+#modal-download-compat .modal-card {
+  width: 540px !important;
+  max-width: 92vw !important;
+  background: #0f172a !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+  color: #f8fafc !important;
+}
+
+#modal-download-compat .modal-header {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 0 !important;
+}
+
+#modal-download-compat .modal-title,
+#modal-download-compat .form-label,
+#modal-custom-prompt .modal-title {
+  color: #f8fafc !important;
+}
+
+#modal-download-compat .btn-back-to-launcher,
+#modal-custom-prompt .btn-back-to-launcher {
+  margin-bottom: 0 !important;
+}
+
+/* 3. Skin & Cape Studio Full Visibility & Scrolling */
+.skin-controls-panel {
+  max-height: calc(100vh - 96px) !important;
+  overflow-y: auto !important;
+}
+
+.skin-options-card {
+  overflow-y: auto !important;
+}
+
+.skin-tab-content,
+#tab-content-cape,
+#tab-content-skin {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.cape-presets-grid {
+  min-height: 180px !important;
+  max-height: 260px !important;
+}
+
+/* ==========================================================================
+   18. EXACT WEBSITE ICE-GLASS TEXTURE (FROSTED CRYSTAL PANELS & CAPSULES)
+   ========================================================================== */
+
+/* 1. Titlebar & Sidebar: Translucent Ice-Water Frosted Rails */
+.titlebar {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, rgba(224, 247, 255, 0.48) 50%, rgba(255, 255, 255, 0.62) 100%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 4px 20px rgba(14, 116, 144, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.54) 0%, rgba(224, 247, 255, 0.36) 58%, rgba(207, 242, 255, 0.44) 100%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 6px 0 28px rgba(14, 116, 144, 0.10) !important;
+}
+
+/* 2. Main Frosted Ice-Glass Panels (Matches Website Left & Right Hero Cards) */
+.client-section-box,
+#view-client .client-section-box,
+.about-card,
+.about-header-card,
+.about-info-card,
+.about-purpose-card,
+.skin-controls-panel,
+.skin-avatar-card,
+.skin-options-card,
+.settings-card,
+.inst-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(232, 247, 255, 0.36) 55%, rgba(196, 238, 255, 0.28) 100%) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 42px rgba(2, 132, 199, 0.12), inset 0 1px 1.5px rgba(255, 255, 255, 0.90) !important;
+}
+
+/* 3. Inner Frosted Ice Subcards, Toggles, Keybind Rows & Telemetry Tiles
+   (Zero nested backdrop-filter inside scrolling containers -> eliminates Chromium flicker & saves GPU on 3-4GB laptops) */
+.user-profile-card,
+.installation-item,
+.sidebar .installation-item,
+#sidebar-custom-installations .installation-item,
+.inst-row-card,
+.engine-card,
+#view-client .engine-card,
+.module-toggle-item,
+#view-client .module-toggle-item,
+.hotkey-item,
+#view-client .hotkey-item,
+.ram-cleaner-action-box,
+#view-client .ram-cleaner-action-box,
+.about-highlight-item,
+.settings-row,
+#setting-java-row,
+.saved-account-card,
+.keybind-item-row,
+.cape-card,
+.accounts-add-form,
+.skin-tip-box,
+.about-email-row,
+.about-discord-card,
+.inst-tabs-nav,
+.content-tabs-track,
+.settings-tabs-header,
+.loader-pills {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.88) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.user-profile-card:hover,
+.installation-item:hover,
+.sidebar .installation-item:hover,
+.inst-row-card:hover,
+.engine-card:hover,
+#view-client .engine-card:hover,
+.module-toggle-item:hover,
+#view-client .module-toggle-item:hover,
+.cape-card:hover,
+.keybind-item-row:hover,
+.saved-account-card:hover,
+.content-card:hover,
+.btn-inst-action:hover,
+.btn-skin-action:hover {
+  transform: none !important;
+}
+
+.inst-row-card.active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(224, 242, 254, 0.75) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.16) !important;
+}
+
+.btn-card-equip.equipped {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
+}
+
+.user-profile-card:hover,
+.installation-item:hover,
+.sidebar .installation-item:hover,
+.inst-row-card:hover,
+.engine-card:hover,
+#view-client .engine-card:hover,
+.module-toggle-item:hover,
+#view-client .module-toggle-item:hover,
+.cape-card:hover,
+.keybind-item-row:hover,
+.saved-account-card:hover {
+  background: rgba(255, 255, 255, 0.58) !important;
+  border-color: rgba(14, 165, 233, 0.55) !important;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.14), inset 0 1px 1.5px rgba(255, 255, 255, 0.95) !important;
+}
+
+.installation-item.active,
+.sidebar .installation-item.active,
+#sidebar-custom-installations .installation-item.active,
+.engine-card.active,
+#view-client .engine-card.active,
+.cape-card.active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 254, 0.62) 100%) !important;
+  border: 1.5px solid #0284c7 !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.18), inset 0 1px 1.5px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Zero-flicker Modrinth grid cards (crisp ice-glass gradient without blur thrash) */
+.content-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(224, 247, 255, 0.62) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.09) !important;
+}
+
+.content-card:hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(224, 242, 254, 0.80) 100%) !important;
+  border-color: #0284c7 !important;
+}
+
+/* 4. Sidebar Navigation Items & Website-Style Telemetry Badges */
+.sidebar-item {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  color: #0284c7 !important;
+}
+
+.sidebar-item.active {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+}
+
+.sidebar-item .fps-tag,
+.fps-badge,
+.inst-version-badge,
+.badge-tag,
+.version-tag,
+.inst-row-sub {
+  background: rgba(224, 242, 254, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  border-radius: 9999px !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08) !important;
+}
+
+/* 5. Website Capsule Pills & Primary Action Buttons */
+.btn-inst-action,
+.btn-skin-action,
+.btn-skin-tool,
+.btn-equip-toggle,
+.btn-back-to-launcher,
+.btn-back-to-home,
+.btn-upload-action,
+.btn-email-action,
+.btn-vault-equip,
+.inst-tab-link,
+.settings-tab-btn,
+.loader-pill {
+  background: rgba(255, 255, 255, 0.50) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 9999px !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.92) !important;
+}
+
+.btn-inst-action:hover,
+.btn-skin-action:hover,
+.btn-skin-tool:hover,
+.btn-equip-toggle:hover,
+.btn-back-to-launcher:hover,
+.btn-back-to-home:hover,
+.btn-upload-action:hover,
+.btn-email-action:hover,
+.btn-vault-equip:hover,
+.inst-tab-link:hover,
+.settings-tab-btn:hover,
+.loader-pill:hover {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+}
+
+.btn-keybind-bind {
+  min-width: 96px !important;
+  padding: 5px 14px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  color: #0369a1 !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08) !important;
+}
+
+.btn-keybind-bind:hover {
+  background: rgba(224, 242, 254, 0.90) !important;
+  border-color: #0284c7 !important;
+}
+
+.btn-keybind-bind.listening {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Primary Buttons Matching Website "Download Setup (.exe)" & "Home" & "Migrator" */
+.btn-play-rectangular {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+.btn-play-rectangular .play-main-text,
+.btn-play-rectangular .play-sub-text {
+  color: #ffffff !important;
+}
+
+.btn-save-modal,
+#btn-save-controls,
+.btn-account-play-small,
+.btn-apex-action,
+.btn-ram-flush,
+.btn-confirm-add-acc,
+.btn-apply-small {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Dark Slate Active Pills (Exact Website "Home" / "200+ Capes" / "Migrator" Pill) */
+.inst-tabs-nav .inst-tab-link.active,
+.content-tabs-track .inst-tab-link.active,
+.loader-pills .loader-pill.active,
+.settings-tabs-header .settings-tab-btn.active,
+.skin-tabs-header .skin-tab-btn.active {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  padding: 6px 16px !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22) !important;
+}
+
+.hotkey-key {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+}
+
+.settings-tabs-header .sliding-pill-indicator,
+.has-sliding-indicator .sliding-pill-indicator {
+  display: none !important;
+}
+
+.btn-account-logout,
+#btn-reset-controls,
+.btn-delete-mod,
+.btn-vault-del {
+  background: rgba(254, 226, 226, 0.65) !important;
+  border: 1px solid rgba(248, 113, 113, 0.55) !important;
+  border-radius: 9999px !important;
+  color: #b91c1c !important;
+}
+
+.keybind-item-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 8px 14px !important;
+  border-radius: 14px !important;
+}
+
+#badge-java-status {
+  background: rgba(220, 252, 231, 0.85) !important;
+  border: 1px solid rgba(34, 197, 94, 0.40) !important;
+  border-radius: 9999px !important;
+  color: #15803d !important;
+}
+
+/* 6. Modals: Frosted Ice-Glass Dialogs */
+.modal-overlay.active,
+.modal-overlay[style*="flex"] {
+  background: rgba(15, 23, 42, 0.28) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.modal-card,
+.edit-inst-modal,
+.discord-modal,
+.logs-modal-card,
+#modal-download-compat .modal-card,
+#modal-custom-prompt .modal-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(224, 247, 255, 0.84) 100%) !important;
+  backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 22px !important;
+  color: #0f172a !important;
+}
+
+/* 7. Readable Website Typography */
+h1, h2, h3, h4, h5, h6,
+.modal-title,
+.client-section-title,
+.about-card-title,
+.about-card-value,
+.about-app-title,
+.controls-heading,
+.skin-controls-title,
+.settings-section-title,
+.content-card-title,
+.card-title,
+.inst-card-title,
+.inst-name,
+.user-name,
+#sidebar-user-name,
+.user-nickname,
+.engine-title,
+.ram-clean-title,
+.accounts-section-label,
+.brand-bold,
+#modal-download-compat .modal-title,
+#modal-download-compat .form-label,
+#modal-custom-prompt .modal-title,
+#modal-custom-prompt .form-label {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+body,
+p,
+.about-purpose-text,
+.about-app-subtitle,
+.about-highlight-item,
+.about-highlight-item span,
+.about-highlight-item strong,
+.engine-desc,
+.card-desc,
+.settings-row-label,
+.checkbox-label-text,
+.module-toggle-label,
+#view-client .module-toggle-label,
+.keybind-label-text,
+.hotkey-label,
+.form-label,
+.user-subtext,
+.titlebar-title,
+.skin-tip-box span,
+.skin-tip-box strong {
+  color: #1e293b !important;
+}
+
+.controls-hint,
+.settings-row-desc,
+.client-section-hint,
+.ram-clean-desc,
+.card-author,
+.brand-light,
+.about-email-text,
+.titlebar-link,
+.win-btn {
+  color: #0369a1 !important;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+select,
+.form-input,
+.settings-select {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  border-radius: 12px !important;
+  color: #0f172a !important;
+}
+
+input::placeholder {
+  color: #475569 !important;
+  opacity: 0.8 !important;
+}
+
+select option {
+  background: #f0f9ff !important;
+  color: #0f172a !important;
+}
+
+#btn-copy-skin-cmd,
+#btn-copy-cape-cmd {
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.3 !important;
+  height: auto !important;
 }
 
 

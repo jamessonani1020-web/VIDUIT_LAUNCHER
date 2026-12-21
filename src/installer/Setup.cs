@@ -29,6 +29,7 @@ namespace ViduitLauncherInstaller
             this.MaximizeBox = false;
             this.BackColor = Color.FromArgb(20, 24, 34);
             this.ForeColor = Color.White;
+            try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch {}
 
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             installDir = Path.Combine(localAppData, "Programs", "VIDUIT_LAUNCHER");
@@ -211,6 +212,7 @@ namespace ViduitLauncherInstaller
                 dynamic shortcut = shell.CreateShortcut(shortcutPath);
                 shortcut.TargetPath = targetPath;
                 shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
+                shortcut.IconLocation = targetPath + ",0";
                 shortcut.Description = "VIDUIT Launcher - Ultimate High-FPS Minecraft Launcher";
                 shortcut.Save();
             }

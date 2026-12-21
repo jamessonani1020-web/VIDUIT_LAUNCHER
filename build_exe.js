@@ -10,7 +10,7 @@ const APP_DIR = path.join(OUT_DIR, 'resources', 'app');
 const ICON_ICO = path.join(ROOT_DIR, 'src', 'renderer', 'assets', 'icon.ico');
 
 async function build() {
-  console.log('Building VIDUIT_LAUNCHER 1.0.0 standalone Windows executable...');
+  console.log('Building VIDUIT_LAUNCHER 1.1.0 standalone Windows executable...');
 
   // 1. Ensure output and app directories
   if (!fs.existsSync(OUT_DIR)) {
@@ -59,16 +59,25 @@ async function build() {
         icon: ICON_ICO,
         'version-string': {
           CompanyName: 'James Sonani',
-          FileDescription: 'VIDUIT Launcher 1.0.0 - Highest FPS Cracked Minecraft Launcher',
+          FileDescription: 'VIDUIT Launcher 1.1.0 - Highest FPS Cracked Minecraft Launcher',
           ProductName: 'VIDUIT_LAUNCHER',
-          ProductVersion: '1.0.0',
-          FileVersion: '1.0.0',
+          ProductVersion: '1.1.0',
+          FileVersion: '1.1.0',
           LegalCopyright: 'Copyright 2026 James Sonani'
         }
       });
       console.log('[SUCCESS] Embedded modern icon.ico into VIDUIT_LAUNCHER.exe');
     } catch (err) {
       console.warn('rcedit warning:', err.message);
+    }
+
+    // Stamp local dev electron.exe so "npm start" also shows VIDUIT logo in Taskbar / Alt-Tab
+    const devElectronExe = path.join(ELECTRON_DIST, 'electron.exe');
+    if (fs.existsSync(devElectronExe)) {
+      try {
+        await rcedit(devElectronExe, { icon: ICON_ICO });
+        console.log('[SUCCESS] Embedded modern icon.ico into dev electron.exe');
+      } catch (_) {}
     }
   }
 
@@ -100,13 +109,30 @@ async function build() {
   }
 
   // Also sync to legacy dist folder if present so any existing shortcuts run updated code
-  const legacyDir = path.join(ROOT_DIR, 'dist', 'VIDUIT_LAUUUUNCHER-win32-x64', 'resources', 'app');
+  const legacyExeDir = path.join(ROOT_DIR, 'dist', 'VIDUIT_LAUUUUNCHER-win32-x64');
+  const legacyDir = path.join(legacyExeDir, 'resources', 'app');
   if (fs.existsSync(path.dirname(legacyDir))) {
-    console.log('Syncing updated codebase to legacy distribution directory...');
+    console.log('Syncing updated codebase and icon to legacy distribution directory...');
     fs.copyFileSync(path.join(ROOT_DIR, 'package.json'), path.join(legacyDir, 'package.json'));
     fs.copyFileSync(path.join(ROOT_DIR, 'main.js'), path.join(legacyDir, 'main.js'));
     fs.copyFileSync(path.join(ROOT_DIR, 'preload.js'), path.join(legacyDir, 'preload.js'));
     copyFolderRecursiveSync(path.join(ROOT_DIR, 'src'), path.join(legacyDir, 'src'));
+
+    const legacyExe = path.join(legacyExeDir, 'VIDUIT_LAUUUUNCHER.exe');
+    if (fs.existsSync(legacyExe) && fs.existsSync(ICON_ICO)) {
+      try {
+        await rcedit(legacyExe, {
+          icon: ICON_ICO,
+          'version-string': {
+            CompanyName: 'James Sonani',
+            FileDescription: 'VIDUIT Launcher 1.1.0 - Highest FPS Cracked Minecraft Launcher',
+            ProductName: 'VIDUIT_LAUNCHER',
+            ProductVersion: '1.1.0',
+            FileVersion: '1.1.0'
+          }
+        });
+      } catch (_) {}
+    }
   }
 
   // Also create a launcher batch file inside the dist folder
@@ -114,7 +140,7 @@ async function build() {
   fs.writeFileSync(path.join(OUT_DIR, 'Play_VIDUIT_Launcher.bat'), playBat, 'utf8');
 
   console.log('====================================================');
-  console.log('SUCCESS: VIDUIT_LAUNCHER 1.0.0 built at:');
+  console.log('SUCCESS: VIDUIT_LAUNCHER 1.1.0 built at:');
   console.log(targetExe);
   console.log('====================================================');
 }

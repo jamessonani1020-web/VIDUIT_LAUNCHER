@@ -10,6 +10,13 @@ const appSourceDir = path.join(distDir, 'VIDUIT_LAUNCHER-win32-x64');
 const payloadZip = path.join(distDir, 'app_payload.zip');
 const setupExe = path.join(distDir, 'VIDUIT_LAUNCHER_v1.1.0_Setup.exe');
 
+console.log('--- 0. Syncing fresh app files to packaged directory ---');
+const appTargetDir = path.join(appSourceDir, 'resources', 'app');
+fs.copyFileSync(path.join(rootDir, 'main.js'), path.join(appTargetDir, 'main.js'));
+fs.copyFileSync(path.join(rootDir, 'preload.js'), path.join(appTargetDir, 'preload.js'));
+fs.cpSync(path.join(rootDir, 'src'), path.join(appTargetDir, 'src'), { recursive: true, force: true });
+console.log('Source files synced to packaged app!');
+
 console.log('--- 1. Packaging App Payload into ZIP ---');
 if (fs.existsSync(payloadZip)) fs.unlinkSync(payloadZip);
 
@@ -17,6 +24,10 @@ const zip = new AdmZip();
 zip.addLocalFolder(appSourceDir);
 zip.writeZip(payloadZip);
 console.log(`Payload created: ${payloadZip} (${(fs.statSync(payloadZip).size / 1024 / 1024).toFixed(2)} MB)`);
+
+const portableZip = path.join(distDir, 'VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip');
+fs.copyFileSync(payloadZip, portableZip);
+console.log(`Portable release updated: ${portableZip}`);
 
 console.log('--- 2. Generating Standalone C# Installer Source ---');
 const installerDir = path.join(rootDir, 'src', 'installer');
@@ -54,6 +65,7 @@ namespace ViduitLauncherInstaller
             this.MaximizeBox = false;
             this.BackColor = Color.FromArgb(20, 24, 34);
             this.ForeColor = Color.White;
+            try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch {}
 
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             installDir = Path.Combine(localAppData, "Programs", "VIDUIT_LAUNCHER");
@@ -236,6 +248,7 @@ namespace ViduitLauncherInstaller
                 dynamic shortcut = shell.CreateShortcut(shortcutPath);
                 shortcut.TargetPath = targetPath;
                 shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
+                shortcut.IconLocation = targetPath + ",0";
                 shortcut.Description = "VIDUIT Launcher - Ultimate High-FPS Minecraft Launcher";
                 shortcut.Save();
             }

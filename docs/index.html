@@ -42,7 +42,7 @@
       <div class="nav-wrapper">
         <a href="/" class="brand-link">
           <div class="brand-emblem-tile">
-            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="24" height="18" loading="lazy" decoding="async">
+            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="32" height="24" loading="eager" decoding="async">
           </div>
           <div class="brand-text-lockup">
             <span class="brand-title-main">VIDUIT</span>
@@ -112,12 +112,12 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="https://gofile.io/d/AurvTJCf" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+            <a href="https://gofile.io/d/1D8JHEnF" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
               <span>Download Setup (.exe)</span>
             </a>
 
-            <a href="https://gofile.io/d/512mjPhS" class="btn btn-navy btn-lg" target="_blank" rel="noopener">
+            <a href="https://gofile.io/d/QFUqxofw" class="btn btn-navy btn-lg" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
               <span>Portable Standalone (.zip)</span>
             </a>
@@ -171,18 +171,25 @@
           </div>
         </div>
 
-        <!-- Interactive Cape Quick-Picker -->
+        <!-- Interactive Cape Quick-Picker & Model Toolbar -->
         <div>
-          <div style="font-size: 0.78rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;">
-            Try Live Capes in Realtime:
+          <div class="stage-mini-controls" style="margin-bottom: 6px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--navy-dark); text-transform: uppercase; letter-spacing: 0.04em;">
+              Try Live Capes in Realtime:
+            </span>
+            <div class="stage-mini-group">
+              <button type="button" class="stage-mini-btn active" data-skin-model="steve">Steve</button>
+              <button type="button" class="stage-mini-btn" data-skin-model="alex">Alex</button>
+              <button type="button" class="stage-mini-btn" id="btn-reset-3d-view" title="Reset 3D camera">Reset</button>
+            </div>
           </div>
           <div class="skin-cape-strip">
-            <button class="cape-pill-thumb active" data-cape="assets/capes/migrator.png">Migrator</button>
-            <button class="cape-pill-thumb" data-cape="assets/capes/minecon_2011.png">Minecon 2011</button>
-            <button class="cape-pill-thumb" data-cape="assets/capes/anniversary_15.png">15th Anniversary</button>
-            <button class="cape-pill-thumb" data-cape="assets/capes/cherry_blossom.png">Cherry Blossom</button>
-            <button class="cape-pill-thumb" data-cape="assets/capes/badlion_wings_onyx.png">Badlion Onyx</button>
-            <button class="cape-pill-thumb" data-cape="assets/capes/starry_night_galaxy.png">Starry Galaxy</button>
+            <button type="button" class="cape-pill-thumb active" data-cape="/assets/capes/migrator.png">Migrator</button>
+            <button type="button" class="cape-pill-thumb" data-cape="/assets/capes/minecon_2011.png">Minecon 2011</button>
+            <button type="button" class="cape-pill-thumb" data-cape="/assets/capes/anniversary_15.png">15th Anniversary</button>
+            <button type="button" class="cape-pill-thumb" data-cape="/assets/capes/cherry_blossom.png">Cherry Blossom</button>
+            <button type="button" class="cape-pill-thumb" data-cape="/assets/capes/badlion_wings_onyx.png">Badlion Onyx</button>
+            <button type="button" class="cape-pill-thumb" data-cape="/assets/capes/starry_night_galaxy.png">Starry Galaxy</button>
           </div>
         </div>
 
@@ -191,7 +198,7 @@
           <div class="metric-card-box">
             <div class="metric-box-header">
               <span class="metric-box-title">JVM Garbage Collection</span>
-              <span class="percent-bubble">82% ↻</span>
+              <span class="percent-bubble">78% ↻</span>
             </div>
             <div class="metric-box-val"><span data-target="780">780</span> <span>/ 1000 MB</span></div>
             <div class="capsule-meter">
@@ -213,7 +220,7 @@
               <span class="metric-box-title">Chunk Throughput</span>
               <span class="percent-bubble">68% ↻</span>
             </div>
-            <div class="metric-box-val"><span data-target="163">163</span> <span>/ 512.0 MB</span></div>
+            <div class="metric-box-val"><span data-target="348">348</span> <span>/ 512.0 MB</span></div>
             <div class="capsule-meter">
               <div class="capsule-pill filled-lime"></div>
               <div class="capsule-pill filled-lime"></div>
@@ -251,18 +258,23 @@
             VIDUIT Launcher enforces a strict hardware flag that binds Minecraft directly to your high-performance discrete GPU 
             with optimized Z-buffer caching and Shenandoah GC.
           </p>
+          <div class="fps-estimator-bar" role="group" aria-label="Choose your PC tier">
+            <button type="button" class="fps-tier-btn" data-tier="low">3–4 GB Laptop (Cool Mode)</button>
+            <button type="button" class="fps-tier-btn" data-tier="mid">8 GB Standard PC</button>
+            <button type="button" class="fps-tier-btn active" data-tier="high">16+ GB Gaming RTX</button>
+          </div>
           <div style="display: flex; gap: 14px; flex-wrap: wrap;">
             <div class="glass-subcard" style="padding: 12px 18px;">
               <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">VIDUIT Average FPS</div>
-              <div style="font-size: 1.6rem; font-weight: 800; color: var(--blue-primary);">620+ FPS</div>
+              <div id="est-fps-value" style="font-size: 1.6rem; font-weight: 800; color: var(--blue-primary);">620+ FPS</div>
             </div>
             <div class="glass-subcard" style="padding: 12px 18px;">
               <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">RAM Footprint</div>
-              <div style="font-size: 1.6rem; font-weight: 800; color: var(--navy-dark);">84 MB</div>
+              <div id="est-ram-value" style="font-size: 1.6rem; font-weight: 800; color: var(--navy-dark);">84 MB</div>
             </div>
             <div class="glass-subcard" style="padding: 12px 18px;">
-              <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Launch Overhead</div>
-              <div style="font-size: 1.6rem; font-weight: 800; color: #10b981;">1.2 Seconds</div>
+              <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Launch Profile</div>
+              <div id="est-launch-value" style="font-size: 1.6rem; font-weight: 800; color: #10b981;">1.2 Seconds</div>
             </div>
           </div>
           <div style="margin-top: 16px; font-size: 0.78rem; color: #0c2b45; font-weight: 600; display: flex; align-items: center; gap: 6px;">
@@ -284,8 +296,8 @@
           </div>
 
           <div class="chart-bar-group">
-            <div class="chart-capsule-bar highlight" style="height: 190px;">
-              <span class="chart-badge-tag">87% Peak</span>
+            <div id="bar-viduit" class="chart-capsule-bar highlight" style="height: 190px;">
+              <span id="bar-viduit-tag" class="chart-badge-tag">87% Peak</span>
             </div>
             <span class="chart-label" style="color: var(--blue-primary); font-weight: 700;">VIDUIT</span>
           </div>
@@ -402,12 +414,12 @@
         </div>
 
         <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER_v1.1.0_Setup.exe" class="btn btn-primary btn-lg" download>
+          <a href="https://gofile.io/d/1D8JHEnF" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
             <span>Installer (.exe)</span>
           </a>
 
-          <a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip" class="btn btn-outline btn-lg" download>
+          <a href="https://gofile.io/d/QFUqxofw" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
             <span>Portable (.zip)</span>
           </a>
@@ -423,7 +435,7 @@
         <div class="footer-brand">
           <a href="/" class="brand-link" style="margin-bottom: 12px; display: inline-flex;">
           <div class="brand-emblem-tile">
-            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="24" height="18" loading="lazy" decoding="async">
+            <img src="/assets/viduit_launcher_logo.png" alt="VIDUIT Launcher Logo" class="brand-logo" width="32" height="24" loading="eager" decoding="async">
           </div>
           <div class="brand-text-lockup">
             <span class="brand-title-main">VIDUIT</span>
@@ -455,9 +467,9 @@
           <div>
             <h4 class="footer-col-title">Releases</h4>
             <ul class="footer-list">
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER_v1.1.0_Setup.exe">Setup.exe (Direct)</a></li>
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/download/v1.1.0/VIDUIT_LAUNCHER-v1.1.0-Windows-x64.zip">Portable.zip (Direct)</a></li>
-              <li><a href="https://github.com/viduitlabsin-futurelabs/VIDUIT_LAUNCHER/releases/tag/v1.1.0">Release Notes v1.1.0</a></li>
+              <li><a href="https://gofile.io/d/1D8JHEnF" target="_blank" rel="noopener">Setup.exe (Fast Mirror)</a></li>
+              <li><a href="https://gofile.io/d/QFUqxofw" target="_blank" rel="noopener">Portable.zip (Fast Mirror)</a></li>
+              <li><a href="/download">Download Hub v1.1.0</a></li>
             </ul>
           </div>
 

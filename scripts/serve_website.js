@@ -84,8 +84,19 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    const nextPort = Number(PORT) + 1;
+    console.log(`Port ${PORT} in use, trying ${nextPort}...`);
+    server.listen(nextPort);
+  } else {
+    console.error(err);
+  }
+});
+
 server.listen(PORT, () => {
-  console.log(`[VIDUIT_LAUNCHER] Localhost website server running at http://localhost:${PORT}`);
+  const actualPort = server.address().port;
+  console.log(`[VIDUIT_LAUNCHER] Localhost website server running at http://localhost:${actualPort}`);
   console.log(`Clean URLs Active: Automatic 301 redirection from .html to clean routes.`);
   console.log(`Serving files from: ${DOCS_DIR}`);
 });

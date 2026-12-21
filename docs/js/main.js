@@ -21,6 +21,8 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.__viduitSiteInit) return;
+  window.__viduitSiteInit = true;
   initNetworkMonitor();
   initSlidingNavbar();
   initPageTransitions();
@@ -29,7 +31,30 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DViewer();
   initMetricAnimations();
   initMobileMenu();
+  initBackToTop();
+  initFpsEstimator();
+  initFaqAccordion();
+  initFeatureFilter();
+  initCopyButtons();
+  initDownloadToasts();
 });
+
+/* Lightweight Site Toast Notification */
+let toastTimer = null;
+function showSiteToast(msg) {
+  let el = document.querySelector('.site-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'site-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('visible'), 2600);
+}
 
 /* ==========================================================================
    1. Sliding Navbar Capsule Engine
@@ -79,10 +104,16 @@ function initSlidingNavbar() {
     indicator.style.opacity = '1';
   }
 
-  // Initial positioning after DOM layout settles
+  // Initial positioning after DOM layout and fonts settle
   requestAnimationFrame(() => {
     moveIndicatorTo(activeLink);
   });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const currentActive = menu.querySelector('.nav-link.active') || activeLink;
+      moveIndicatorTo(currentActive);
+    });
+  }
 
   // Window resize observer (keeps active indicator perfectly aligned)
   if (window.ResizeObserver) {
@@ -269,6 +300,16 @@ async function navigateToRoute(route, pushState = true) {
       window.history.pushState(null, '', route.pushUrl);
     }
 
+    // Close mobile menu if open & update canonical/og:url
+    const mobileMenu = document.querySelector('.nav-menu');
+    const mobileBtn = document.querySelector('.mobile-toggle');
+    if (mobileMenu) mobileMenu.classList.remove('mobile-open');
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', `https://viduit.in${route.pushUrl}`);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', `https://viduit.in${route.pushUrl}`);
+
     // Scroll to top smoothly
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -276,6 +317,10 @@ async function navigateToRoute(route, pushState = true) {
     init3DViewer();
     initMetricAnimations();
     initScrollAnimations();
+    initFpsEstimator();
+    initFaqAccordion();
+    initFeatureFilter();
+    initCopyButtons();
 
   } catch (err) {
     console.warn('Network issue or offline navigation error:', err);
@@ -370,7 +415,7 @@ function initNetworkMonitor() {
    2b. Scroll Reveal & Navbar State Engine
    ========================================================================== */
 function initScrollAnimations() {
-  const elements = document.querySelectorAll('.feature-card, .spec-card, .guide-step-card, .faq-item, .hero-content, .download-card, .metric-box, .stat-item, .reveal-on-scroll, .upcoming-card, .upcoming-section');
+  const elements = document.querySelectorAll('.modern-card, .glass-card, .benchmark-panel, .cta-glass-card, .feature-card, .spec-card, .guide-step-card, .faq-item, .download-option-card, .download-card, .upcoming-card, .upcoming-section');
   
   if (!('IntersectionObserver' in window)) {
     elements.forEach(el => el.classList.add('is-revealed'));
@@ -385,13 +430,13 @@ function initScrollAnimations() {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   elements.forEach((el, index) => {
-    el.classList.add('reveal-on-scroll');
-    el.style.setProperty('--stagger-delay', `${(index % 4) * 0.08}s`);
+    el.classList.add('reveal-on-scroll', 'js-ready');
+    el.style.setProperty('--stagger-delay', `${(index % 4) * 0.06}s`);
     observer.observe(el);
   });
 }
@@ -416,7 +461,9 @@ function initNavbarScrollState() {
    3. 3D Skinview3d Character Canvas Controller (High-Performance Lazy Loading)
    ========================================================================== */
 let viewer = null;
-let currentCape = 'assets/capes/migrator.png';
+let viewerResizeObserver = null;
+let currentCape = '/assets/capes/migrator.png';
+let currentSkin = '/assets/skins/steve.png';
 let currentEquipment = 'cape';
 let isSkinviewScriptLoaded = false;
 let isSkinviewScriptLoading = false;
@@ -435,7 +482,7 @@ function loadSkinview3dScript(onLoaded) {
 
   isSkinviewScriptLoading = true;
   const script = document.createElement('script');
-  script.src = 'js/skinview3d.bundle.js';
+  script.src = '/js/skinview3d.bundle.js';
   script.async = true;
   script.onload = () => {
     isSkinviewScriptLoaded = true;
@@ -457,6 +504,7 @@ function init3DViewer() {
   // 1. Immediately bind UI buttons so they respond instantly to user clicks
   setupStageTabs();
   setupCapePills();
+  setupStageMiniControls();
 
   // 2. Defer heavy WebGL / Three.js 478KB engine loading until main thread is idle or canvas is visible
   const startViewer = () => {
@@ -480,15 +528,35 @@ function init3DViewer() {
   }
 }
 
+function applyViewerMode(mode) {
+  if (!viewer || typeof skinview3d === 'undefined') return;
+  if (mode === 'skin') {
+    currentEquipment = 'none';
+    viewer.loadCape(null);
+    viewer.animation = new skinview3d.WalkingAnimation();
+  } else if (mode === 'cape') {
+    currentEquipment = 'cape';
+    viewer.loadCape(currentCape, { backEquipment: 'cape' });
+    viewer.animation = new skinview3d.IdleAnimation();
+  } else if (mode === 'elytra') {
+    currentEquipment = 'elytra';
+    viewer.loadCape(currentCape, { backEquipment: 'elytra' });
+    viewer.animation = new skinview3d.FlyingAnimation();
+  }
+}
+
 function createSkinViewer(canvas) {
   if (!canvas || typeof skinview3d === 'undefined') return;
 
   try {
     const container = canvas.parentElement;
     const width = container.clientWidth || 300;
-    const height = container.clientHeight || 320;
+    const height = container.clientHeight || 300;
 
-    // Destroy existing viewer instance if navigating back
+    if (viewerResizeObserver) {
+      viewerResizeObserver.disconnect();
+      viewerResizeObserver = null;
+    }
     if (viewer && typeof viewer.dispose === 'function') {
       try { viewer.dispose(); } catch (e) {}
     }
@@ -497,7 +565,7 @@ function createSkinViewer(canvas) {
       canvas: canvas,
       width: width,
       height: height,
-      skin: 'assets/skins/steve.png',
+      skin: currentSkin,
       cape: currentEquipment === 'none' ? null : currentCape,
       backEquipment: currentEquipment === 'elytra' ? 'elytra' : 'cape'
     });
@@ -509,14 +577,16 @@ function createSkinViewer(canvas) {
       viewer.controls.enablePan = false;
     }
 
-    viewer.animation = new skinview3d.IdleAnimation();
+    viewer.animation = currentEquipment === 'elytra'
+      ? new skinview3d.FlyingAnimation()
+      : (currentEquipment === 'none' ? new skinview3d.WalkingAnimation() : new skinview3d.IdleAnimation());
     viewer.animation.speed = 0.85;
 
     viewer.autoRotate = true;
     viewer.autoRotateSpeed = 0.6;
 
     canvas.addEventListener('pointerdown', () => {
-      viewer.autoRotate = false;
+      if (viewer) viewer.autoRotate = false;
     });
 
     let rotateTimeout;
@@ -527,6 +597,16 @@ function createSkinViewer(canvas) {
       }, 4000);
     });
 
+    // Keep WebGL canvas crisp on resize / mobile rotation
+    if (window.ResizeObserver && container) {
+      viewerResizeObserver = new ResizeObserver(() => {
+        if (!viewer || !container) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0 && h > 0) viewer.setSize(w, h);
+      });
+      viewerResizeObserver.observe(container);
+    }
   } catch (err) {
     console.error('Failed to initialize 3D skin viewer:', err);
   }
@@ -538,28 +618,9 @@ function setupStageTabs() {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
       const mode = tab.getAttribute('data-mode');
-
-      if (mode === 'skin') {
-        currentEquipment = 'none';
-        if (viewer) {
-          viewer.loadCape(null);
-          if (viewer.animation) viewer.animation = new skinview3d.WalkingAnimation();
-        }
-      } else if (mode === 'cape') {
-        currentEquipment = 'cape';
-        if (viewer) {
-          viewer.loadCape(currentCape, { backEquipment: 'cape' });
-          if (viewer.animation) viewer.animation = new skinview3d.IdleAnimation();
-        }
-      } else if (mode === 'elytra') {
-        currentEquipment = 'elytra';
-        if (viewer) {
-          viewer.loadCape(currentCape, { backEquipment: 'elytra' });
-          if (viewer.animation) viewer.animation = new skinview3d.FlyingAnimation();
-        }
-      }
+      currentEquipment = mode === 'skin' ? 'none' : mode;
+      applyViewerMode(mode);
     });
   });
 }
@@ -571,17 +632,44 @@ function setupCapePills() {
       pills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
 
-      const capePath = pill.getAttribute('data-cape');
-      if (capePath) {
-        currentCape = capePath;
+      const rawCape = pill.getAttribute('data-cape');
+      if (rawCape) {
+        currentCape = rawCape.startsWith('/') ? rawCape : '/' + rawCape;
         if (viewer) {
           viewer.loadCape(currentCape, {
             backEquipment: currentEquipment === 'elytra' ? 'elytra' : 'cape'
           });
         }
+        showSiteToast(`Previewing cape: ${pill.textContent.trim()}`);
       }
     });
   });
+}
+
+function setupStageMiniControls() {
+  document.querySelectorAll('[data-skin-model]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-skin-model]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const model = btn.getAttribute('data-skin-model');
+      currentSkin = model === 'alex' ? '/assets/skins/alex.png' : '/assets/skins/steve.png';
+      if (viewer) {
+        viewer.loadSkin(currentSkin, { model: model === 'alex' ? 'slim' : 'default' });
+      }
+      showSiteToast(`Model switched to ${model === 'alex' ? 'Alex (Slim)' : 'Steve (Classic)'}`);
+    });
+  });
+
+  const resetBtn = document.getElementById('btn-reset-3d-view');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (viewer) {
+        viewer.camera.position.set(0, 5, 55);
+        viewer.autoRotate = true;
+      }
+      showSiteToast('3D camera reset');
+    });
+  }
 }
 
 function initMetricAnimations() {
@@ -606,21 +694,134 @@ function initMetricAnimations() {
 function initMobileMenu() {
   const toggle = document.querySelector('.mobile-toggle');
   const navMenu = document.querySelector('.nav-menu');
-  if (toggle && navMenu) {
-    toggle.addEventListener('click', () => {
-      const isVisible = navMenu.style.display === 'flex';
-      navMenu.style.display = isVisible ? 'none' : 'flex';
-      navMenu.style.flexDirection = 'column';
-      navMenu.style.position = 'absolute';
-      navMenu.style.top = '100%';
-      navMenu.style.left = '20px';
-      navMenu.style.right = '20px';
-      navMenu.style.marginTop = '10px';
-      navMenu.style.background = '#ffffff';
-      navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
-      navMenu.style.borderRadius = '16px';
-      navMenu.style.padding = '12px';
-      navMenu.style.zIndex = '999';
-    });
+  if (!toggle || !navMenu) return;
+
+  toggle.setAttribute('aria-expanded', 'false');
+
+  const closeMenu = () => {
+    navMenu.classList.remove('mobile-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navMenu.classList.toggle('mobile-open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navMenu.classList.contains('mobile-open') && !navMenu.contains(e.target) && !toggle.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMenu();
+  });
+}
+
+function initBackToTop() {
+  let btn = document.querySelector('.back-to-top-btn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.className = 'back-to-top-btn';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.title = 'Back to top';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 4l-7 7h4v9h6v-9h4z"/></svg>';
+    document.body.appendChild(btn);
   }
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const onScroll = () => {
+    btn.classList.toggle('visible', window.scrollY > 360);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+function initFpsEstimator() {
+  const buttons = document.querySelectorAll('.fps-tier-btn');
+  const fpsVal = document.getElementById('est-fps-value');
+  const ramVal = document.getElementById('est-ram-value');
+  const timeVal = document.getElementById('est-launch-value');
+  const barViduit = document.getElementById('bar-viduit');
+  const barViduitTag = document.getElementById('bar-viduit-tag');
+  if (!buttons.length || !fpsVal) return;
+
+  const tiers = {
+    low: { fps: '65–85 FPS', ram: '1.25–1.5 GB', time: 'Cool Mode', h: '148px', tag: 'Zero Lag' },
+    mid: { fps: '240–360 FPS', ram: '84 MB idle', time: '1.4 Seconds', h: '172px', tag: 'Smooth' },
+    high: { fps: '620+ FPS', ram: '84 MB idle', time: '1.2 Seconds', h: '190px', tag: '87% Peak' }
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = tiers[btn.getAttribute('data-tier')] || tiers.high;
+      fpsVal.textContent = data.fps;
+      if (ramVal) ramVal.textContent = data.ram;
+      if (timeVal) timeVal.textContent = data.time;
+      if (barViduit) barViduit.style.height = data.h;
+      if (barViduitTag) barViduitTag.textContent = data.tag;
+    });
+  });
+}
+
+function initFaqAccordion() {
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const qBtn = item.querySelector('.faq-question');
+    if (!qBtn) return;
+    qBtn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      item.classList.toggle('open', willOpen);
+      qBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+}
+
+function initFeatureFilter() {
+  const buttons = document.querySelectorAll('.filter-pill-btn');
+  const cards = document.querySelectorAll('[data-feature-cat]');
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-filter');
+      cards.forEach(card => {
+        const match = cat === 'all' || card.getAttribute('data-feature-cat') === cat;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+}
+
+function initCopyButtons() {
+  document.querySelectorAll('[data-copy-text]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const txt = btn.getAttribute('data-copy-text') || '';
+      try {
+        await navigator.clipboard.writeText(txt);
+        showSiteToast(`Copied: ${txt}`);
+      } catch (e) {
+        showSiteToast(txt);
+      }
+    });
+  });
+}
+
+function initDownloadToasts() {
+  document.addEventListener('click', (e) => {
+    const dl = e.target.closest('a[href*="gofile.io"]');
+    if (dl) {
+      showSiteToast('Opening verified fast mirror download...');
+    }
+  });
 }

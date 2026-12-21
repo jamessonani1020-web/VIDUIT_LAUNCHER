@@ -71,22 +71,80 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     if (viewElement) viewElement.classList.add('active');
     requestAnimationFrame(() => updateAllSlidingIndicators(false));
-    setTimeout(() => updateAllSlidingIndicators(false), 40);
-    setTimeout(() => updateAllSlidingIndicators(false), 120);
-    setTimeout(() => updateAllSlidingIndicators(false), 300);
+  }
+
+  // Electron-safe custom modal prompt (replaces unsupported window.prompt)
+  function showCustomPrompt(title = 'Enter Value', label = 'Value:', placeholder = 'Type here...', defaultValue = '') {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('modal-custom-prompt');
+      const titleEl = document.getElementById('modal-prompt-title');
+      const labelEl = document.getElementById('modal-prompt-label');
+      const inputEl = document.getElementById('modal-prompt-input');
+      const btnConfirm = document.getElementById('btn-prompt-confirm');
+      const btnCancel = document.getElementById('btn-prompt-cancel');
+      const btnClose = document.getElementById('btn-prompt-close');
+      if (!modal || !inputEl) {
+        resolve(null);
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = title;
+      if (labelEl) labelEl.textContent = label;
+      inputEl.placeholder = placeholder;
+      inputEl.value = defaultValue || '';
+      modal.style.display = 'flex';
+      modal.classList.add('active');
+      setTimeout(() => inputEl.focus(), 40);
+
+      const cleanup = (val) => {
+        modal.classList.remove('active');
+        modal.style.display = 'none';
+        btnConfirm?.removeEventListener('click', onOk);
+        btnCancel?.removeEventListener('click', onCancel);
+        btnClose?.removeEventListener('click', onCancel);
+        inputEl.removeEventListener('keydown', onKey);
+        modal.removeEventListener('click', onBackdrop);
+        resolve(val);
+      };
+      const onOk = () => cleanup(inputEl.value.trim());
+      const onCancel = () => cleanup(null);
+      const onKey = (e) => {
+        if (e.key === 'Enter') onOk();
+        else if (e.key === 'Escape') onCancel();
+      };
+      const onBackdrop = (e) => {
+        if (e.target === modal) onCancel();
+      };
+
+      btnConfirm?.addEventListener('click', onOk);
+      btnCancel?.addEventListener('click', onCancel);
+      btnClose?.addEventListener('click', onCancel);
+      inputEl.addEventListener('keydown', onKey);
+      modal.addEventListener('click', onBackdrop);
+    });
+  }
+
+  // Register a single global Modrinth download progress listener (prevents duplicate handler leaks)
+  if (api.onModProgress) {
+    api.onModProgress((p) => {
+      const dlPercent = document.getElementById('dl-percent-text');
+      const dlBar = document.getElementById('dl-progress-bar');
+      const dlTitle = document.getElementById('dl-title-text');
+      if (dlPercent && p.percent !== undefined) dlPercent.textContent = `${p.percent}%`;
+      if (dlBar && p.percent !== undefined) dlBar.style.width = `${p.percent}%`;
+      if (dlTitle && p.filename) dlTitle.textContent = `Downloading ${p.filename}...`;
+    });
   }
 
   // =========================================================
   // SEGMENTED TRACK SLIDING GLIDER PILL ANIMATION ENGINE
-  // Automatically attaches smooth gliding indicator pills to all segmented controls
+  // Zero-flicker: skips scrollable tabs & dynamic modal pills
   // =========================================================
   function initSlidingSegmentedControls() {
     const trackSelectors = [
       '.skin-tabs-header',
       '.equipment-toggle-row',
-      '.settings-tabs-header',
-      '.inst-tabs-nav',
-      '.loader-pills'
+      '.settings-tabs-header'
     ];
 
     document.querySelectorAll(trackSelectors.join(',')).forEach((track) => {
@@ -218,9 +276,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       e.stopPropagation();
     }
     window.soundEngine?.playClick();
-    // 1. Immediately switch view on the exact frame of the click (Zero delay!)
     showView(viewAccounts);
-    // 2. Render and refresh account data across animation frames
     requestAnimationFrame(() => {
       try {
         renderAccountsView();
@@ -230,14 +286,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.warn('renderAccountsView error:', err);
       }
     });
-    setTimeout(() => {
-      initStudioSkinViewer();
-      refreshStudioSkinViewer();
-    }, 50);
-    setTimeout(() => {
-      initStudioSkinViewer();
-      refreshStudioSkinViewer();
-    }, 150);
   };
 
   sidebarUserCard?.addEventListener('click', openAccountsViewDirect);
@@ -345,20 +393,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     accounts = accData.accounts || [];
     activeAccount = accData.activeAccount || null;
 
-    // Auto-upgrade any account stuck on Steve to their authentic fetched skin & cape
-    if (activeAccount && activeAccount.name) {
-      const isSteve = !activeAccount.skinUrl || activeAccount.skinUrl.includes('steve.png') || activeAccount.skinUrl.includes('minotar.net/skin/Player');
-      if (isSteve) {
-        try {
-          const upgraded = await api.createCrackedAccount(activeAccount.name);
-          if (upgraded) {
-            activeAccount = upgraded;
-            const ref = await api.getAccounts();
-            accounts = ref.accounts || accounts;
-          }
-        } catch (e) {
-          console.warn('Could not auto-fetch authentic skin on startup:', e);
+    // Only auto-fetch authentic skin on startup for named accounts lacking any skinUrl
+    if (activeAccount && activeAccount.name && activeAccount.name !== 'Player' && !activeAccount.skinUrl) {
+      try {
+        const upgraded = await api.createCrackedAccount(activeAccount.name);
+        if (upgraded) {
+          activeAccount = upgraded;
+          const ref = await api.getAccounts();
+          accounts = ref.accounts || accounts;
         }
+      } catch (e) {
+        console.warn('Could not auto-fetch authentic skin on startup:', e);
       }
     }
 
@@ -583,7 +628,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    // Populate dropdown
+      // Populate dropdown
     if (selectBox) {
       selectBox.innerHTML = '';
       if (!activeAccount) {
@@ -592,7 +637,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       accounts.forEach((acc) => {
         const opt = document.createElement('option');
         opt.value = acc.id;
-        opt.textContent = `${acc.name} (${acc.id === activeAccount?.id ? 'Active' : 'Offline'})`;
+        const badgeType = acc.type === 'microsoft' ? 'Microsoft' : 'Offline';
+        opt.textContent = `${acc.name} (${acc.id === activeAccount?.id ? 'Active' : badgeType})`;
         if (acc.id === activeAccount?.id) {
           opt.selected = true;
         }
@@ -606,33 +652,111 @@ document.addEventListener('DOMContentLoaded', async () => {
         const refreshed = await api.getAccounts();
         accounts = refreshed.accounts;
         activeAccount = refreshed.activeAccount;
+        if (activeAccount) {
+          await api.syncSkinAndCapeInGame(activeAccount.id, activeGameDir);
+        }
         updateUserDisplay();
         renderAccountsView();
-        window.toast?.success('Account Switched', `Switched to ${activeAccount.name}`);
+        window.toast?.success('Account Switched', `Switched to ${activeAccount?.name || 'account'}`);
       };
     }
 
-    // Confirm Add Account
-    if (btnConfirmAdd) {
-      btnConfirmAdd.onclick = async () => {
-        const name = inputNewUser?.value?.trim();
-        if (!name) {
-          window.toast?.error('Invalid Nickname', 'Please enter a valid player name.');
-          return;
+    // Confirm Add Offline Account (supports button click AND Enter key)
+    const submitNewOfflineAccount = async () => {
+      const name = inputNewUser?.value?.trim();
+      if (!name) {
+        window.toast?.error('Invalid Nickname', 'Please enter a valid player nickname (1-16 chars).');
+        inputNewUser?.focus();
+        return;
+      }
+      if (!/^[a-zA-Z0-9_]{1,16}$/.test(name)) {
+        window.toast?.error('Invalid Nickname', 'Use 1-16 characters with only letters, numbers, and underscore (_).');
+        inputNewUser?.focus();
+        return;
+      }
+      window.soundEngine?.playClick();
+      if (btnConfirmAdd) {
+        btnConfirmAdd.disabled = true;
+        btnConfirmAdd.textContent = 'Creating Account...';
+      }
+      try {
+        const created = await api.createCrackedAccount(name);
+        const refreshed = await api.getAccounts();
+        accounts = refreshed.accounts;
+        activeAccount = refreshed.activeAccount || created;
+        if (activeAccount) {
+          await api.syncSkinAndCapeInGame(activeAccount.id, activeGameDir);
         }
+        updateUserDisplay();
+        renderAccountsView();
+        if (inputNewUser) inputNewUser.value = '';
+        window.toast?.success('Account Ready!', `Created & logged in as ${activeAccount?.name || name}`);
+      } catch (err) {
+        window.toast?.error('Account Error', err.message);
+      } finally {
+        if (btnConfirmAdd) {
+          btnConfirmAdd.disabled = false;
+          btnConfirmAdd.textContent = 'Create & Login Offline';
+        }
+      }
+    };
+
+    if (btnConfirmAdd) {
+      btnConfirmAdd.onclick = submitNewOfflineAccount;
+    }
+    if (inputNewUser) {
+      inputNewUser.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitNewOfflineAccount();
+        }
+      };
+    }
+
+    // Microsoft Device-Code Login UI
+    const btnStartMs = document.getElementById('btn-start-ms-login');
+    const msBox = document.getElementById('ms-login-box');
+    const msStatus = document.getElementById('ms-login-status');
+    const msCode = document.getElementById('ms-login-code');
+    if (btnStartMs && api.startMicrosoftLogin && api.pollMicrosoftLogin) {
+      btnStartMs.onclick = async () => {
         window.soundEngine?.playClick();
+        btnStartMs.disabled = true;
         try {
-          const created = await api.createCrackedAccount(name);
-          const refreshed = await api.getAccounts();
-          accounts = refreshed.accounts;
-          activeAccount = refreshed.activeAccount || created;
-          updateUserDisplay();
-          renderAccountsView();
-          if (inputNewUser) inputNewUser.value = '';
-          window.toast?.success('Welcome!', `Logged in as player: ${name}`);
-          showView(viewHome);
+          const flow = await api.startMicrosoftLogin();
+          if (msBox) msBox.style.display = 'block';
+          if (msStatus) msStatus.textContent = 'Enter code on microsoft.com/link (opened in browser):';
+          if (msCode) msCode.textContent = flow.userCode || '';
+          if (flow.verificationUri) api.openExternal(flow.verificationUri);
+
+          const intervalMs = Math.max(3000, (flow.interval || 5) * 1000);
+          const pollLoop = async () => {
+            try {
+              const res = await api.pollMicrosoftLogin();
+              if (res?.success) {
+                const refreshed = await api.getAccounts();
+                accounts = refreshed.accounts;
+                activeAccount = refreshed.activeAccount || res.account;
+                if (msBox) msBox.style.display = 'none';
+                btnStartMs.disabled = false;
+                updateUserDisplay();
+                renderAccountsView();
+                window.toast?.success('Microsoft Login Success', `Logged in as ${activeAccount?.name}!`);
+              } else if (res?.status === 'expired') {
+                if (msStatus) msStatus.textContent = 'Code expired. Click Login with Microsoft to retry.';
+                btnStartMs.disabled = false;
+              } else {
+                setTimeout(pollLoop, intervalMs);
+              }
+            } catch (pollErr) {
+              if (msStatus) msStatus.textContent = `Microsoft login error: ${pollErr.message}`;
+              btnStartMs.disabled = false;
+            }
+          };
+          setTimeout(pollLoop, intervalMs);
         } catch (err) {
-          window.toast?.error('Error', err.message);
+          btnStartMs.disabled = false;
+          window.toast?.error('Microsoft Login Error', err.message);
         }
       };
     }
@@ -806,8 +930,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Jump to Cape Library from Studio
     document.getElementById('btn-browse-capes-vault')?.addEventListener('click', () => {
       window.soundEngine?.playClick();
-      const tabInstallations = document.querySelector('.sidebar-item[data-tab="installations"]');
-      tabInstallations?.click();
+      showView(viewInstallations);
       const tabCapes = document.querySelector('.installations-header-tabs .inst-tab-link[data-tab="capes"]');
       tabCapes?.click();
     });
@@ -819,12 +942,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         window.toast?.error('No Account', 'Please select or create an account first.');
         return;
       }
-      const newSkinUrl = await api.uploadSkinFile(activeAccount.id);
+      const newSkinUrl = await api.uploadSkinFile(activeAccount.id, activeGameDir);
       if (newSkinUrl) {
         activeAccount.skinUrl = newSkinUrl;
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) accounts[idx].skinUrl = newSkinUrl;
         updateUserDisplay();
+        refreshStudioSkinViewer();
         refreshSkinViewerTextures();
-        window.toast?.success('Skin Uploaded', 'Custom skin equipped with 0 restrictions!');
+        window.toast?.success('Skin Uploaded', 'Custom skin equipped & synced to Minecraft!');
       }
     });
 
@@ -836,9 +962,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       window.soundEngine?.playClick();
 
-      if (window.api && typeof window.api.downloadAssetFile === 'function') {
+      if (api && typeof api.downloadAssetFile === 'function') {
         try {
-          const res = await window.api.downloadAssetFile({ url, defaultFilename, title });
+          const res = await api.downloadAssetFile({ url, defaultFilename, title });
           if (res && res.success) {
             window.toast?.success('Downloaded', `Saved successfully to:\n${res.savedPath}`);
             return;
@@ -879,22 +1005,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('btn-skin-download-file')?.addEventListener('click', handleDownloadEquippedSkin);
     document.getElementById('btn-download-equipped-skin')?.addEventListener('click', handleDownloadEquippedSkin);
 
-    // Enter Skin URL
+    // Enter Skin URL (Electron-safe custom modal)
     const btnSkinByUrl = document.getElementById('btn-skin-by-url');
     btnSkinByUrl?.addEventListener('click', async () => {
       if (!activeAccount) {
         window.toast?.error('No Account', 'Please select or create an account first.');
         return;
       }
-      const val = prompt('Enter a Minecraft player name (e.g. Notch, Technoblade) or skin image URL:');
-      if (!val || !val.trim()) return;
-      const cleanVal = val.trim();
-      const finalUrl = cleanVal.startsWith('http') ? cleanVal : `https://minotar.net/skin/${cleanVal}`;
-      await api.updateAccountSkin(activeAccount.id, finalUrl);
-      activeAccount.skinUrl = finalUrl;
+      const val = await showCustomPrompt(
+        'Apply Skin by Username or URL',
+        'Enter a Minecraft username (e.g. Notch, Technoblade) or direct skin PNG URL:',
+        'Username or https://...skin.png'
+      );
+      if (!val) return;
+      const finalUrl = val.startsWith('http') ? val : `https://minotar.net/skin/${encodeURIComponent(val)}`;
+      const savedUrl = await api.updateAccountSkin(activeAccount.id, finalUrl, activeGameDir);
+      activeAccount.skinUrl = savedUrl || finalUrl;
+      const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+      if (idx >= 0) accounts[idx].skinUrl = activeAccount.skinUrl;
       updateUserDisplay();
+      refreshStudioSkinViewer();
       refreshSkinViewerTextures();
-      window.toast?.success('Skin Applied', `Skin for "${cleanVal}" equipped successfully!`);
+      window.toast?.success('Skin Applied', `Skin for "${val}" equipped & synced in-game!`);
     });
 
     // Populate Cape Vault Dropdown
@@ -907,12 +1039,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         window.toast?.error('No Account', 'Please select or create an account first.');
         return;
       }
-      const newCapeUrl = await api.uploadCapeFile(activeAccount.id);
+      const newCapeUrl = await api.uploadCapeFile(activeAccount.id, activeGameDir);
       if (newCapeUrl) {
         activeAccount.capeUrl = newCapeUrl;
         activeAccount.capePreset = 'custom';
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) {
+          accounts[idx].capeUrl = newCapeUrl;
+          accounts[idx].capePreset = 'custom';
+        }
+        refreshStudioSkinViewer();
         refreshSkinViewerTextures();
-        window.toast?.success('Cape Uploaded', 'Custom cape equipped and synchronized with Elytra wings!');
+        window.toast?.success('Cape Uploaded', 'Custom cape equipped and synced to Minecraft & Elytra!');
       }
     });
 
@@ -933,16 +1071,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     const handleRemoveCape = async () => {
       window.soundEngine?.playClick();
       if (!activeAccount) return;
-      await api.updateAccountCape(activeAccount.id, null, null);
+      await api.updateAccountCape(activeAccount.id, null, null, activeGameDir);
       activeAccount.capeUrl = null;
       activeAccount.capePreset = null;
-      if (skinViewer) {
-        skinViewer.resetCape();
+      const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+      if (idx >= 0) {
+        accounts[idx].capeUrl = null;
+        accounts[idx].capePreset = null;
       }
+      if (skinViewer) skinViewer.resetCape();
+      if (studioSkinViewer) studioSkinViewer.resetCape();
       const capeSelect = document.getElementById('select-cape-vault');
       if (capeSelect) capeSelect.value = '';
       document.querySelectorAll('#cape-presets-grid .cape-card').forEach((i) => i.classList.remove('active'));
-      window.toast?.info('Cape Removed', 'Cape unequipped.');
+      if (currentContentTab === 'capes') fetchAndRenderContent();
+      window.toast?.info('Cape Removed', 'Cape unequipped from launcher & game.');
     };
 
     document.getElementById('btn-remove-cape')?.addEventListener('click', handleRemoveCape);
@@ -955,7 +1098,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     // Populate Capes on initial studio load
-    populateCapeVaultDropdown();
     renderCapePresetsGrid();
 
     // Universal Sync
@@ -967,10 +1109,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       btnSyncAll.disabled = true;
       try {
-        await api.syncSkinAndCapeInGame(activeAccount.id);
+        await api.syncSkinAndCapeInGame(activeAccount.id, activeGameDir);
         window.toast?.success(
           'Universal Sync Active',
-          'Skins & capes synchronized! Real and cracked players will both see your custom avatar in multiplayer.'
+          'Skins & capes synchronized across CustomSkinLoader & resource packs!'
         );
       } catch (err) {
         window.toast?.error('Sync Notice', err.message);
@@ -1058,9 +1200,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         studioSkinViewer.renderer.setSize(240, 310);
       }
 
-      const skin = (activeAccount?.skinUrl && !activeAccount.skinUrl.startsWith('http')) 
-        ? activeAccount.skinUrl 
-        : 'assets/skins/steve.png';
+      const skin = activeAccount?.skinUrl || 'assets/skins/steve.png';
       const model = activeAccount?.skinType === 'slim' ? 'slim' : 'default';
       const pSkin = studioSkinViewer.loadSkin(skin, { model });
       if (pSkin && typeof pSkin.catch === 'function') {
@@ -1153,15 +1293,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       try {
-        const newSkinUrl = await api.uploadSkinFile(activeAccount.id);
+        const newSkinUrl = await api.uploadSkinFile(activeAccount.id, activeGameDir);
         if (newSkinUrl) {
           activeAccount.skinUrl = newSkinUrl;
+          const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+          if (idx >= 0) accounts[idx].skinUrl = newSkinUrl;
           updateUserDisplay();
           refreshStudioSkinViewer();
-          refreshStudioSkinViewer();
           refreshSkinViewerTextures();
-          renderAccountsView();
-          window.toast?.success('Skin Uploaded', 'Custom skin equipped with 0 restrictions!');
+          window.toast?.success('Skin Uploaded', 'Custom skin equipped & synced with 0 restrictions!');
         }
       } catch (e) {
         window.toast?.error('Upload Failed', e.message);
@@ -1183,14 +1323,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       const finalUrl = val.startsWith('http') ? val : `https://minotar.net/skin/${encodeURIComponent(val)}`;
       try {
-        await api.updateAccountSkin(activeAccount.id, finalUrl);
-        activeAccount.skinUrl = finalUrl;
+        const savedUrl = await api.updateAccountSkin(activeAccount.id, finalUrl, activeGameDir);
+        activeAccount.skinUrl = savedUrl || finalUrl;
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) accounts[idx].skinUrl = activeAccount.skinUrl;
         if (input) input.value = '';
         updateUserDisplay();
         refreshStudioSkinViewer();
         refreshSkinViewerTextures();
-        renderAccountsView();
-        window.toast?.success('Skin Applied', `Skin for "${val}" equipped successfully!`);
+        window.toast?.success('Skin Applied', `Skin for "${val}" equipped & synced in-game!`);
       } catch (e) {
         window.toast?.error('Error', e.message);
       }
@@ -1198,6 +1339,41 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('btn-apply-skin-url')?.addEventListener('click', handleApplySkinUrl);
     document.getElementById('input-skin-url')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleApplySkinUrl();
+    });
+
+    // 3b. Apply Custom Cape URL directly in Accounts Studio
+    const handleApplyCapeUrl = async () => {
+      const input = document.getElementById('input-cape-url');
+      const val = input?.value?.trim();
+      if (!val) {
+        window.toast?.error('Empty URL', 'Paste a direct PNG image URL for your custom cape.');
+        return;
+      }
+      window.soundEngine?.playClick();
+      if (!activeAccount) {
+        window.toast?.error('No Account', 'Please select or create an account first.');
+        return;
+      }
+      try {
+        const savedCape = await api.updateAccountCape(activeAccount.id, val, 'custom', activeGameDir);
+        activeAccount.capeUrl = (typeof savedCape === 'string') ? savedCape : val;
+        activeAccount.capePreset = 'custom';
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) {
+          accounts[idx].capeUrl = activeAccount.capeUrl;
+          accounts[idx].capePreset = 'custom';
+        }
+        if (input) input.value = '';
+        refreshStudioSkinViewer();
+        refreshSkinViewerTextures();
+        window.toast?.success('Custom Cape Applied', 'Custom cape equipped & synced to 3D viewer, Elytra, and Minecraft!');
+      } catch (e) {
+        window.toast?.error('Cape Error', e.message);
+      }
+    };
+    document.getElementById('btn-apply-cape-url')?.addEventListener('click', handleApplyCapeUrl);
+    document.getElementById('input-cape-url')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleApplyCapeUrl();
     });
 
     // 4. Flip 3D View (180 degrees)
@@ -1216,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!activeAccount) return;
       activeAccount.skinType = activeAccount.skinType === 'slim' ? 'classic' : 'slim';
       try {
-        await api.updateAccountSkinType(activeAccount.id, activeAccount.skinType);
+        await api.updateAccountSkinType(activeAccount.id, activeAccount.skinType, activeGameDir);
       } catch (ignored) {}
       refreshStudioSkinViewer();
       refreshSkinViewerTextures();
@@ -1255,24 +1431,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       try {
-        const newCapeUrl = await api.uploadCapeFile(activeAccount.id);
+        const newCapeUrl = await api.uploadCapeFile(activeAccount.id, activeGameDir);
         if (newCapeUrl) {
           activeAccount.capeUrl = newCapeUrl;
           activeAccount.capePreset = 'custom';
-          refreshStudioSkinViewer();
+          const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+          if (idx >= 0) {
+            accounts[idx].capeUrl = newCapeUrl;
+            accounts[idx].capePreset = 'custom';
+          }
           refreshStudioSkinViewer();
           refreshSkinViewerTextures();
+          document.querySelectorAll('#cape-presets-grid .cape-card').forEach((i) => i.classList.remove('active'));
+          const select = document.getElementById('select-cape-vault');
+          if (select) select.value = '';
           renderAccountsView();
-          window.toast?.success('Cape Uploaded', 'Custom cape equipped and synchronized with Elytra wings!');
+          window.toast?.success('Cape Uploaded', 'Custom cape equipped and synced to Minecraft & Elytra!');
         }
       } catch (e) {
         window.toast?.error('Upload Failed', e.message);
       }
     });
 
-    // 8. Download Equipped Skin & Cape
-    document.getElementById('btn-download-equipped-skin')?.addEventListener('click', handleDownloadEquippedSkin);
-    document.getElementById('btn-download-equipped-cape')?.addEventListener('click', handleDownloadEquippedCape);
+    // 8. Download Equipped Skin & Cape handled cleanly above
 
     // Multiplayer Server Command Sync (/skin url & /skin)
     document.getElementById('btn-copy-skin-cmd')?.addEventListener('click', async () => {
@@ -1293,7 +1474,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         await navigator.clipboard.writeText(cmd);
         window.toast?.success('Multiplayer Command Copied!', `Copied "${cmd}". Paste in multiplayer chat (T -> Ctrl+V) so ALL players see your skin!`);
       } catch (_) {
-        prompt('Copy this multiplayer command for server chat:', cmd);
+        await showCustomPrompt('Multiplayer Skin Command', 'Copy this command for server chat:', cmd);
       }
     });
 
@@ -1312,27 +1493,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         await navigator.clipboard.writeText(capeCmd);
         window.toast?.success('Multiplayer Command Copied!', `Copied "${capeCmd}". Paste in server chat so other players see your cape & elytra!`);
       } catch (_) {
-        prompt('Copy this cape command for server chat:', capeCmd);
+        await showCustomPrompt('Multiplayer Cape Command', 'Copy this command for server chat:', capeCmd);
       }
     });
 
-    // 9. Remove Cape
-    document.getElementById('btn-remove-cape')?.addEventListener('click', async () => {
-      window.soundEngine?.playClick();
-      if (!activeAccount) return;
-      await api.updateAccountCape(activeAccount.id, null, null);
-      activeAccount.capeUrl = null;
-      activeAccount.capePreset = null;
-      if (studioSkinViewer) studioSkinViewer.resetCape();
-      if (skinViewer) skinViewer.resetCape();
-      document.querySelectorAll('#cape-presets-grid .cape-card').forEach((i) => i.classList.remove('active'));
-      window.toast?.info('Cape Removed', 'Cape unequipped.');
-    });
-
-    // 10. Cape Vault Search
-    document.getElementById('cape-vault-search-input')?.addEventListener('input', (e) => {
-      renderCapePresetsGrid(e.target.value);
-    });
+    // 9. Remove Cape handled cleanly via handleRemoveCape above
+    // 10. Cape Vault Search handled cleanly above
   }
 
   let activeVaultTab = 'skins';
@@ -1380,8 +1546,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const card = document.createElement('div');
         card.className = 'vault-item-card';
         card.style.cssText = `
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: transparent;
+          border: 1.5px solid rgba(2, 132, 199, 0.45);
           border-radius: 12px;
           padding: 8px;
           display: flex;
@@ -1389,20 +1555,19 @@ document.addEventListener('DOMContentLoaded', async () => {
           align-items: center;
           gap: 6px;
           transition: all 0.2s ease;
-          backdrop-filter: blur(12px);
         `;
 
         const isSkin = activeVaultTab === 'skins';
         const imgStyle = isSkin 
-          ? 'width: 32px; height: 32px; object-fit: cover; image-rendering: pixelated; border-radius: 6px; background: rgba(0,0,0,0.25);'
-          : 'width: 44px; height: 28px; object-fit: contain; image-rendering: pixelated; border-radius: 6px; background: rgba(0,0,0,0.25);';
+          ? 'width: 32px; height: 32px; object-fit: cover; image-rendering: pixelated; border-radius: 6px;'
+          : 'width: 44px; height: 28px; object-fit: contain; image-rendering: pixelated; border-radius: 6px;';
 
         card.innerHTML = `
           <img src="${item.url}" alt="${item.name}" style="${imgStyle}" onerror="this.src='${isSkin ? 'assets/skins/steve.png' : 'assets/capes/migrator.png'}'" />
-          <span style="font-size: 10px; font-weight: 500; color: #e2e8f0; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</span>
+          <span style="font-size: 10px; font-weight: 700; color: #044e69; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</span>
           <div style="display: flex; gap: 4px; width: 100%;">
-            <button class="btn-vault-equip" style="flex: 1; padding: 4px 0; font-size: 10px; font-weight: 600; border-radius: 8px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(124, 58, 237, 0.4)); border: 1px solid rgba(129, 140, 248, 0.4); color: #e0e7ff; cursor: pointer;">Equip</button>
-            <button class="btn-vault-del" style="padding: 4px 8px; font-size: 10px; border-radius: 8px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer;" title="Delete from vault">✕</button>
+            <button class="btn-vault-equip" style="flex: 1; padding: 4px 0; font-size: 10px; font-weight: 700; border-radius: 8px; background: transparent; border: 1.5px solid rgba(2, 132, 199, 0.55); color: #026aa7; cursor: pointer;">Equip</button>
+            <button class="btn-vault-del" style="padding: 4px 8px; font-size: 10px; border-radius: 8px; background: transparent; border: 1.5px solid rgba(220, 38, 38, 0.55); color: #dc2626; cursor: pointer;" title="Delete from vault">✕</button>
           </div>
         `;
 
@@ -1413,19 +1578,26 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
           }
           if (isSkin) {
-            await api.updateAccountSkin(activeAccount.id, item.url);
-            activeAccount.skinUrl = item.url;
+            const savedUrl = await api.updateAccountSkin(activeAccount.id, item.url, activeGameDir);
+            activeAccount.skinUrl = savedUrl || item.url;
+            const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+            if (idx >= 0) accounts[idx].skinUrl = activeAccount.skinUrl;
             updateUserDisplay();
             refreshStudioSkinViewer();
-          refreshSkinViewerTextures();
-            window.toast?.success('Skin Equipped', `Equipped saved skin "${item.name}"!`);
+            refreshSkinViewerTextures();
+            window.toast?.success('Skin Equipped', `Equipped saved skin "${item.name}" & synced in-game!`);
           } else {
-            await api.updateAccountCape(activeAccount.id, item.url, item.presetId || 'custom');
-            activeAccount.capeUrl = item.url;
+            const savedCape = await api.updateAccountCape(activeAccount.id, item.url, item.presetId || 'custom', activeGameDir);
+            activeAccount.capeUrl = (typeof savedCape === 'string' && savedCape) ? savedCape : item.url;
             activeAccount.capePreset = item.presetId || 'custom';
+            const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+            if (idx >= 0) {
+              accounts[idx].capeUrl = activeAccount.capeUrl;
+              accounts[idx].capePreset = activeAccount.capePreset;
+            }
             refreshStudioSkinViewer();
-          refreshSkinViewerTextures();
-            window.toast?.success('Cape Equipped', `Equipped saved cape "${item.name}"!`);
+            refreshSkinViewerTextures();
+            window.toast?.success('Cape Equipped', `Equipped saved cape "${item.name}" & synced in-game!`);
           }
         });
 
@@ -1465,12 +1637,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       const defaultName = activeAccount.name ? `${activeAccount.name}'s Skin` : 'Custom Skin';
-      let name = defaultName;
-      try {
-        const userInput = prompt('Enter a name for this saved skin:', defaultName);
-        if (userInput && userInput.trim()) name = userInput.trim();
-        else if (userInput === '') return;
-      } catch (_) {}
+      const userInput = await showCustomPrompt('Save Skin to Vault', 'Enter a name for this saved skin:', defaultName);
+      if (userInput === null) return;
+      const name = (userInput && userInput.trim()) ? userInput.trim() : defaultName;
 
       await api.addSavedSkin(name, activeAccount.skinUrl);
       window.toast?.success('Skin Saved', `"${name}" saved to your custom vault!`);
@@ -1484,12 +1653,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       const defaultName = activeAccount.name ? `${activeAccount.name}'s Cape` : 'Custom Cape';
-      let name = defaultName;
-      try {
-        const userInput = prompt('Enter a name for this saved cape:', defaultName);
-        if (userInput && userInput.trim()) name = userInput.trim();
-        else if (userInput === '') return;
-      } catch (_) {}
+      const userInput = await showCustomPrompt('Save Cape to Vault', 'Enter a name for this saved cape:', defaultName);
+      if (userInput === null) return;
+      const name = (userInput && userInput.trim()) ? userInput.trim() : defaultName;
 
       await api.addSavedCape(name, activeAccount.capeUrl, activeAccount.capePreset || 'custom');
       window.toast?.success('Cape Saved', `"${name}" saved to your custom vault!`);
@@ -1583,20 +1749,31 @@ document.addEventListener('DOMContentLoaded', async () => {
           return;
         }
         if (!chosenUrl) {
-          await api.updateAccountCape(activeAccount.id, null, null);
+          await api.updateAccountCape(activeAccount.id, null, null, activeGameDir);
           activeAccount.capeUrl = null;
           activeAccount.capePreset = null;
           if (skinViewer) skinViewer.resetCape();
+          if (studioSkinViewer) studioSkinViewer.resetCape();
+          document.querySelectorAll('#cape-presets-grid .cape-card').forEach((i) => i.classList.remove('active'));
           window.toast?.info('Cape Removed', 'Cape unequipped.');
           return;
         }
         const selectedOpt = select.options[select.selectedIndex];
         const presetId = selectedOpt?.dataset.presetId || null;
-        await api.updateAccountCape(activeAccount.id, chosenUrl, presetId);
+        await api.updateAccountCape(activeAccount.id, chosenUrl, presetId, activeGameDir);
         activeAccount.capeUrl = chosenUrl;
         activeAccount.capePreset = presetId;
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) {
+          accounts[idx].capeUrl = chosenUrl;
+          accounts[idx].capePreset = presetId;
+        }
         refreshSkinViewerTextures();
-        window.toast?.success('Cape Equipped', `${selectedOpt.textContent} equipped! Cape is also rendered on Elytra wings.`);
+        refreshStudioSkinViewer();
+        document.querySelectorAll('#cape-presets-grid .cape-card').forEach((card) => {
+          card.classList.toggle('active', card.dataset.presetId === presetId);
+        });
+        window.toast?.success('Cape Equipped', `${selectedOpt.textContent} equipped & synced in-game!`);
       };
     } catch (e) {
       console.warn('Failed to populate cape presets dropdown:', e);
@@ -1623,7 +1800,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       grid.innerHTML = '';
       filtered.forEach((cape) => {
         const item = document.createElement('div');
-        item.className = `cape-card ${activeAccount?.capeUrl === cape.url ? 'active' : ''}`;
+        item.dataset.presetId = cape.id;
+        const isEquipped = activeAccount && (activeAccount.capeUrl === cape.url || activeAccount.capePreset === cape.id);
+        item.className = `cape-card ${isEquipped ? 'active' : ''}`;
         item.title = `${cape.name} (${cape.category || 'Cape'})`;
         item.innerHTML = `
           <img src="${cape.url}" style="width: 22px; height: 16px; object-fit: contain; border-radius: 2px; flex-shrink: 0;" onerror="this.src='assets/capes/migrator.png'"/>
@@ -1635,16 +1814,21 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.toast?.error('No Account', 'Please select an account first.');
             return;
           }
-          await api.updateAccountCape(activeAccount.id, cape.url, cape.id);
+          await api.updateAccountCape(activeAccount.id, cape.url, cape.id, activeGameDir);
           activeAccount.capeUrl = cape.url;
           activeAccount.capePreset = cape.id;
+          const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+          if (idx >= 0) {
+            accounts[idx].capeUrl = cape.url;
+            accounts[idx].capePreset = cape.id;
+          }
           document.querySelectorAll('#cape-presets-grid .cape-card').forEach((i) => i.classList.remove('active'));
           item.classList.add('active');
           const sel = document.getElementById('select-cape-vault');
           if (sel) sel.value = cape.url;
           refreshStudioSkinViewer();
           refreshSkinViewerTextures();
-          window.toast?.success('Cape Equipped', `"${cape.name}" equipped! Renders in 3D studio and on Elytra wings.`);
+          window.toast?.success('Cape Equipped', `"${cape.name}" equipped & synced in-game!`);
         });
         grid.appendChild(item);
       });
@@ -1746,6 +1930,78 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Helper: Format clean human-readable version text instead of cryptic raw loader IDs
+  function formatFriendlyVersionLabel(instOrId, rawVerFallback = '') {
+    if (!instOrId) return rawVerFallback || 'Vanilla';
+    if (typeof instOrId === 'string') {
+      const fab = instOrId.match(/^fabric-loader-([0-9.]+)-(.+)$/i);
+      if (fab) return `MC ${fab[2]} • Fabric ${fab[1]}`;
+      const qlt = instOrId.match(/^quilt-loader-([0-9.]+)-(.+)$/i);
+      if (qlt) return `MC ${qlt[2]} • Quilt ${qlt[1]}`;
+      const nf = instOrId.match(/^neoforge-(.+)$/i);
+      if (nf) return `NeoForge ${nf[1]}`;
+      return instOrId;
+    }
+    const ver = instOrId.version || rawVerFallback || '1.21.11';
+    const ldr = (instOrId.loader || 'vanilla').toLowerCase();
+    if (ldr === 'vanilla') return `Minecraft ${ver} • Vanilla`;
+    const lVer = instOrId.loaderVersion && instOrId.loaderVersion !== 'latest' ? ` ${instOrId.loaderVersion}` : '';
+    return `MC ${ver} • ${ldr.charAt(0).toUpperCase() + ldr.slice(1)}${lVer}`;
+  }
+
+  function isProfileLocallyInstalled(instOrId) {
+    const locals = versionsData?.localVersions || [];
+    if (!instOrId) return false;
+    const targetId = typeof instOrId === 'string' ? instOrId : (instOrId.displayName || instOrId.version);
+    const targetBase = typeof instOrId === 'string' ? instOrId : instOrId.version;
+    return locals.some((v) => v.id === targetId || (typeof instOrId === 'object' && instOrId.loader === 'vanilla' && v.id === targetBase));
+  }
+
+  function populateInstallationMcVersionSelect(includeSnapshots = false) {
+    const mcVerSelect = document.getElementById('modal-inst-mcver-select');
+    if (!mcVerSelect) return;
+    const prevSelected = mcVerSelect.value;
+    mcVerSelect.innerHTML = '';
+
+    const latestRel = versionsData.latest?.release || '1.21.11';
+    const latestSnap = versionsData.latest?.snapshot || latestRel;
+    const localIds = new Set((versionsData.localVersions || []).map((v) => v.id));
+    const added = new Set();
+
+    const appendOpt = (val, label) => {
+      if (added.has(val)) return;
+      added.add(val);
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = localIds.has(val) ? `${label} [Installed]` : label;
+      mcVerSelect.appendChild(opt);
+    };
+
+    appendOpt(latestRel, `${latestRel} (Latest Release)`);
+    if (includeSnapshots && latestSnap && latestSnap !== latestRel) {
+      appendOpt(latestSnap, `${latestSnap} (Latest Snapshot)`);
+    }
+
+    const list = (versionsData.versions || []).filter((v) => includeSnapshots ? (v.type === 'release' || v.type === 'snapshot') : v.type === 'release');
+    list.forEach((v) => {
+      let label = v.id;
+      if (v.id === '1.21.11') label += ' (Recommended Modern)';
+      else if (v.id === '1.21.4') label += ' (Recommended 1.21)';
+      else if (v.id === '1.20.1') label += ' (Popular Modpacks)';
+      else if (v.id === '1.16.5') label += ' (Classic Modding)';
+      else if (v.id === '1.12.2') label += ' (Classic Forge)';
+      else if (v.id === '1.8.9') label += ' (Competitive PvP)';
+      else if (v.type === 'snapshot') label += ' (Snapshot)';
+      appendOpt(v.id, label);
+    });
+
+    if (prevSelected && Array.from(mcVerSelect.options).some((o) => o.value === prevSelected)) {
+      mcVerSelect.value = prevSelected;
+    } else {
+      mcVerSelect.value = latestRel;
+    }
+  }
+
   // 6. Load Versions & Sidebar Installation Items
   async function loadVersions() {
     const sidebarSkeleton = document.getElementById('sidebar-skeleton');
@@ -1753,161 +2009,41 @@ document.addEventListener('DOMContentLoaded', async () => {
     const instSkeleton = document.getElementById('inst-skeleton');
     const instReal = document.getElementById('inst-real-container');
 
-    // Instant UI Response: Immediately show real interactive items with zero freezing
     if (sidebarSkeleton) sidebarSkeleton.style.display = 'none';
     if (sidebarReal) sidebarReal.style.display = 'flex';
     if (instSkeleton) instSkeleton.style.display = 'none';
     if (instReal) instReal.style.display = 'block';
 
     try {
-      renderSidebarInstallations();
-      renderInstallationsManagerList();
-    } catch (_) {}
-
-    try {
       versionsData = await api.getVersions(false);
 
-      const mcVerSelect = document.getElementById('modal-inst-mcver-select');
-      if (mcVerSelect && versionsData.versions && versionsData.versions.length > 0) {
-        const prevSelected = mcVerSelect.value;
-        mcVerSelect.innerHTML = '';
+      const showSnaps = document.getElementById('modal-inst-show-snapshots')?.checked || false;
+      populateInstallationMcVersionSelect(showSnaps);
 
-        const latestRel = versionsData.latest?.release || '26.3';
-        const latestSnap = versionsData.latest?.snapshot || '26.4-snapshot-5';
-        const added = new Set();
-
-        // 1. Latest Release at top
-        const optRel = document.createElement('option');
-        optRel.value = latestRel;
-        optRel.textContent = `${latestRel} (Latest Release)`;
-        mcVerSelect.appendChild(optRel);
-        added.add(latestRel);
-
-        // 2. Latest Snapshot
-        if (latestSnap && latestSnap !== latestRel) {
-          const optSnap = document.createElement('option');
-          optSnap.value = latestSnap;
-          optSnap.textContent = `${latestSnap} (Latest Snapshot)`;
-          mcVerSelect.appendChild(optSnap);
-          added.add(latestSnap);
-        }
-
-        // 3. ALL releases in pure descending order (NO SKIPPED VERSIONS)
-        const allReleases = versionsData.versions.filter((v) => v.type === 'release');
-        allReleases.forEach((v) => {
-          if (!added.has(v.id)) {
-            added.add(v.id);
-            const opt = document.createElement('option');
-            opt.value = v.id;
-            let label = v.id;
-            if (v.id === '1.21.11') label += ' (Official 1.21.11 Release)';
-            else if (v.id === '1.21.4') label += ' (Recommended 1.21)';
-            else if (v.id === '1.20.1') label += ' (Popular Modpacks)';
-            else if (v.id === '1.16.5') label += ' (Classic Modding)';
-            else if (v.id === '1.12.2') label += ' (Classic Forge)';
-            else if (v.id === '1.8.9') label += ' (Competitive PvP)';
-            opt.textContent = label;
-            mcVerSelect.appendChild(opt);
-          }
-        });
-
-        if (prevSelected && Array.from(mcVerSelect.options).some((o) => o.value === prevSelected)) {
-          mcVerSelect.value = prevSelected;
-        } else {
-          mcVerSelect.value = latestRel;
-        }
+      // Build installations list strictly from user's saved installations or actually installed local loader profiles (never inject fake non-installed versions!)
+      let list = Array.isArray(settings.installations) ? [...settings.installations] : [];
+      if (list.length === 0) {
+        const localLoaders = (versionsData.localVersions || []).filter((v) => v.loader && v.loader !== 'vanilla');
+        list = localLoaders.slice(0, 12).map((lv) => ({
+          id: `local_${lv.id.replace(/[^a-zA-Z0-9_]/g, '_')}`,
+          name: `${lv.baseVersion || lv.id} (${(lv.loader || 'custom').toUpperCase()})`,
+          version: lv.baseVersion || lv.id,
+          loader: lv.loader || 'vanilla',
+          loaderVersion: lv.loaderVersion || 'latest',
+          displayName: lv.id,
+          useSeparateDir: false,
+          gameDir: null
+        }));
       }
 
-      // Load saved installations directly without modifying genuine version strings
-      const rawInst = settings.installations && settings.installations.length > 0 ? settings.installations : [
-        {
-          id: 'release-1-21-11-fabric',
-          name: 'Release 1.21.11 (Fabric)',
-          version: '1.21.11',
-          loader: 'fabric',
-          loaderVersion: '0.20.1',
-          displayName: 'fabric-loader-0.20.1-1.21.11',
-          useSeparateDir: false,
-          gameDir: null
-        },
-        {
-          id: 'release-1-21-4-fabric',
-          name: 'Release 1.21.4 (Fabric)',
-          version: '1.21.4',
-          loader: 'fabric',
-          loaderVersion: '0.16.10',
-          displayName: 'fabric-loader-0.16.10-1.21.4',
-          useSeparateDir: false,
-          gameDir: null
-        },
-        {
-          id: 'release-1-21-1-fabric',
-          name: 'Release 1.21.1 (Fabric)',
-          version: '1.21.1',
-          loader: 'fabric',
-          loaderVersion: '0.16.9',
-          displayName: 'fabric-loader-0.16.9-1.21.1',
-          useSeparateDir: false,
-          gameDir: null
-        }
-      ];
-
-      customInstallations = rawInst;
-
-      // Wire Reset & Reload All Versions Button
-      document.getElementById('btn-reset-reload-versions')?.addEventListener('click', async () => {
-        window.soundEngine?.playClick();
-        window.toast?.info('Refreshing Manifest', 'Re-fetching full live version manifest from Mojang and reloading...');
-        try {
-          versionsData = await api.getVersions(true);
-          settings.installations = [
-            {
-              id: 'release-1-21-11-fabric',
-              name: 'Release 1.21.11 (Fabric)',
-              version: '1.21.11',
-              loader: 'fabric',
-              loaderVersion: '0.20.1',
-              displayName: 'fabric-loader-0.20.1-1.21.11',
-              useSeparateDir: false,
-              gameDir: null
-            },
-            {
-              id: 'release-1-21-4-fabric',
-              name: 'Release 1.21.4 (Fabric)',
-              version: '1.21.4',
-              loader: 'fabric',
-              loaderVersion: '0.16.10',
-              displayName: 'fabric-loader-0.16.10-1.21.4',
-              useSeparateDir: false,
-              gameDir: null
-            },
-            {
-              id: 'release-1-21-1-fabric',
-              name: 'Release 1.21.1 (Fabric)',
-              version: '1.21.1',
-              loader: 'fabric',
-              loaderVersion: '0.16.9',
-              displayName: 'fabric-loader-0.16.9-1.21.1',
-              useSeparateDir: false,
-              gameDir: null
-            }
-          ];
-          customInstallations = settings.installations;
-          await api.saveSettings(settings);
-          await loadVersions();
-          window.toast?.success('Versions Reloaded', 'All versions cleanly reloaded from Mojang & Fabric!');
-        } catch (err) {
-          window.toast?.error('Reload Error', err.message);
-        }
-      });
-
+      customInstallations = list;
       renderSidebarInstallations();
       renderInstallationsManagerList();
     } catch (e) {
       console.warn('Failed to fetch version manifest, applying resilient fallback:', e);
       if (!versionsData || !versionsData.latest) {
         versionsData = {
-          latest: { release: '1.21.11', snapshot: '26.4-snapshot-7' },
+          latest: { release: '1.21.11', snapshot: '1.21.11' },
           versions: [
             { id: '1.21.11', type: 'release' },
             { id: '1.21.4', type: 'release' },
@@ -1916,44 +2052,58 @@ document.addEventListener('DOMContentLoaded', async () => {
             { id: '1.20.1', type: 'release' },
             { id: '1.16.5', type: 'release' },
             { id: '1.8.9', type: 'release' }
-          ]
+          ],
+          localVersions: []
         };
       }
       try { renderSidebarInstallations(); } catch (_) {}
       try { renderInstallationsManagerList(); } catch (_) {}
     } finally {
       if (sidebarSkeleton) sidebarSkeleton.style.display = 'none';
-      if (sidebarReal) sidebarReal.style.display = 'block';
+      if (sidebarReal) sidebarReal.style.display = 'flex';
       if (instSkeleton) instSkeleton.style.display = 'none';
       if (instReal) instReal.style.display = 'block';
     }
   }
 
+  function getSortedCustomInstallations() {
+    const arr = [...(customInstallations || [])];
+    if (settings.instSorting === 'played') {
+      arr.sort((a, b) => (b.lastPlayed || 0) - (a.lastPlayed || 0));
+    } else {
+      arr.sort((a, b) => (a.name || a.id || '').localeCompare(b.name || b.id || ''));
+    }
+    return arr;
+  }
+
   function renderSidebarInstallations() {
-    const latestRel = versionsData.latest?.release || '26.3';
-    const latestSnap = versionsData.latest?.snapshot || '26.4-snapshot-5';
+    const latestRel = versionsData.latest?.release || '1.21.11';
+    const latestSnap = versionsData.latest?.snapshot || latestRel;
+    const hideDefaults = Boolean(settings.hideDefault);
 
     // 1. Latest Release item with Version Badge
     const relItem = document.querySelector('.sidebar .installation-item[data-id="latest-release"]');
     if (relItem) {
+      relItem.style.display = hideDefaults ? 'none' : 'flex';
       relItem.innerHTML = `
         <div class="installation-left">
           <img class="inst-icon" src="assets/grass.svg" alt="Release"/>
           <div class="inst-text-block">
             <span class="inst-name">Latest Release</span>
-            <span class="inst-version-badge">${latestRel} • RELEASE</span>
+            <span class="inst-version-badge">${latestRel} • VANILLA</span>
           </div>
         </div>
       `;
       relItem.onclick = () => {
         window.soundEngine?.playClick();
-        setActiveInstallation('latest-release', latestRel, 'Latest Release (' + latestRel + ')', null);
+        setActiveInstallation('latest-release', latestRel, `Minecraft ${latestRel} • Vanilla`, null, true);
       };
     }
 
     // 2. Latest Snapshot item with Version Badge
     const snapItem = document.querySelector('.sidebar .installation-item[data-id="latest-snapshot"]');
     if (snapItem) {
+      snapItem.style.display = hideDefaults ? 'none' : 'flex';
       snapItem.innerHTML = `
         <div class="installation-left">
           <img class="inst-icon" src="assets/dirt.svg" alt="Snapshot"/>
@@ -1965,22 +2115,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
       snapItem.onclick = () => {
         window.soundEngine?.playClick();
-        setActiveInstallation('latest-snapshot', latestSnap, 'Latest Snapshot (' + latestSnap + ')', null);
+        setActiveInstallation('latest-snapshot', latestSnap, `Minecraft ${latestSnap} • Snapshot`, null, true);
       };
     }
 
-    // 3. Custom Installed Profiles with Version Badges
+    // 3. Custom Installed Profiles with clean Version Badges
+    const sorted = getSortedCustomInstallations();
     if (sidebarCustomInst) {
       sidebarCustomInst.innerHTML = '';
 
-      customInstallations.forEach((p) => {
+      sorted.forEach((p) => {
         const item = document.createElement('div');
         item.className = 'installation-item';
         item.dataset.id = p.id;
 
-        const verStr = p.version || '26.3';
+        const verStr = p.version || latestRel;
         const loaderStr = p.loader && p.loader !== 'vanilla' ? p.loader.toUpperCase() : 'VANILLA';
-        const badge = `${verStr} • ${loaderStr}`;
+        const isLocal = isProfileLocallyInstalled(p);
+        const badge = `${verStr} • ${loaderStr}${isLocal ? ' • ✓' : ''}`;
 
         item.innerHTML = `
           <div class="installation-left">
@@ -2002,7 +2154,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             openEditInstallationModal(p);
             return;
           }
-          setActiveInstallation(p.id, p.displayName || verStr || p.id, p.name || p.id, p.gameDir, true);
+          setActiveInstallation(p.id, p.displayName || verStr || p.id, formatFriendlyVersionLabel(p, latestRel), p.gameDir, true);
         });
 
         sidebarCustomInst.appendChild(item);
@@ -2012,34 +2164,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Set active default respecting user's saved selection
     let activeItem = null;
     if (settings.selectedInstallation) {
-      if (settings.selectedInstallation === 'latest-release') {
-        activeItem = { id: 'latest-release', verString: latestRel, name: 'Latest Release (' + latestRel + ')', gameDir: null };
-      } else if (settings.selectedInstallation === 'latest-snapshot') {
-        activeItem = { id: 'latest-snapshot', verString: latestSnap, name: 'Latest Snapshot (' + latestSnap + ')', gameDir: null };
+      if (settings.selectedInstallation === 'latest-release' && !hideDefaults) {
+        activeItem = { id: 'latest-release', verString: latestRel, name: `Minecraft ${latestRel} • Vanilla`, gameDir: null };
+      } else if (settings.selectedInstallation === 'latest-snapshot' && !hideDefaults) {
+        activeItem = { id: 'latest-snapshot', verString: latestSnap, name: `Minecraft ${latestSnap} • Snapshot`, gameDir: null };
       } else {
-        const found = customInstallations.find((i) => i.id === settings.selectedInstallation);
+        const found = sorted.find((i) => i.id === settings.selectedInstallation);
         if (found) {
-          activeItem = { id: found.id, verString: found.displayName || found.version, name: found.name || found.id, gameDir: found.gameDir };
+          activeItem = { id: found.id, verString: found.displayName || found.version, name: formatFriendlyVersionLabel(found, latestRel), gameDir: found.gameDir };
         }
       }
     }
 
-    if (!activeItem && customInstallations.length > 0) {
-      const firstCustom = customInstallations[0];
+    if (!activeItem && sorted.length > 0) {
+      const firstCustom = sorted[0];
       activeItem = {
         id: firstCustom.id,
-        verString: firstCustom.displayName || firstCustom.version || '1.21.4',
-        name: firstCustom.name || 'Release (Fabric)',
+        verString: firstCustom.displayName || firstCustom.version || latestRel,
+        name: formatFriendlyVersionLabel(firstCustom, latestRel),
         gameDir: firstCustom.gameDir
       };
     } else if (!activeItem) {
-      activeItem = { id: 'latest-release', verString: latestRel, name: 'Latest Release (' + latestRel + ')', gameDir: null };
+      activeItem = { id: 'latest-release', verString: latestRel, name: `Minecraft ${latestRel} • Vanilla`, gameDir: null };
     }
 
     setActiveInstallation(activeItem.id, activeItem.verString, activeItem.name, activeItem.gameDir, false);
   }
 
-  function setActiveInstallation(instId, verString, displayName, gameDir, persist = true) {
+  function setActiveInstallation(instId, verString, displayLabel, gameDir, persist = true) {
     activeInstallationId = instId;
     activeVersionString = verString;
     activeGameDir = gameDir || null;
@@ -2050,18 +2202,38 @@ document.addEventListener('DOMContentLoaded', async () => {
       const customInst = customInstallations.find((i) => i.id === instId);
       if (customInst) {
         settings.selectedLoader = customInst.loader;
+      } else if (instId === 'latest-release' || instId === 'latest-snapshot') {
+        settings.selectedLoader = 'vanilla';
       }
       api.saveSettings(settings).catch(() => {});
     }
 
-    // Highlight sidebar active item
+    // Highlight sidebar active item & installations row
     document.querySelectorAll('.sidebar .installation-item').forEach((item) => {
       item.classList.toggle('active', item.dataset.id === instId);
     });
+    document.querySelectorAll('#inst-real-container .inst-row-card').forEach((row) => {
+      const rId = row.dataset.instId || row.dataset.ver;
+      row.classList.toggle('active', rId === instId);
+    });
 
-    // Update bottom PLAY button text matching Screenshot 1
+    // Update bottom PLAY button with clean human-readable version text (never cryptic raw ID)
     if (playSelectedVersionText) {
-      playSelectedVersionText.textContent = verString;
+      playSelectedVersionText.textContent = displayLabel || formatFriendlyVersionLabel(verString);
+    }
+
+    // Sync active account's skins & capes to the selected instance directory cleanly
+    if (activeAccount && api.syncSkinAndCapeInGame) {
+      api.syncSkinAndCapeInGame(activeAccount.id, activeGameDir).catch(() => {});
+    }
+
+    // Refresh active instance client module config & keybinds
+    if (typeof loadAndRenderClientView === 'function') {
+      loadAndRenderClientView();
+    }
+    const panelControls = document.getElementById('panel-settings-controls');
+    if (panelControls && panelControls.style.display !== 'none' && typeof loadAndRenderControls === 'function') {
+      loadAndRenderControls();
     }
   }
 
@@ -2283,16 +2455,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       const { hit, targetType, triggerButton } = pendingCompatDownload;
       closeDownloadCompatModal();
 
-      let finalVersion, finalLoader, finalDestName;
+      let finalVersion, finalLoader, finalDestName, finalGameDir;
+      const active = getActiveInstallationInfo();
       if (chkAuto?.checked) {
-        const active = getActiveInstallationInfo();
         finalVersion = active.version;
         finalLoader = active.loader;
         finalDestName = active.name;
+        finalGameDir = active.gameDir || activeGameDir || null;
       } else {
         finalVersion = selectGameVer?.value || '1.21.1';
         finalLoader = selectLoader?.value || 'fabric';
+        const destId = selectDest?.value;
         finalDestName = selectDest?.options[selectDest.selectedIndex]?.textContent || 'Custom Profile';
+        const matchedDest = customInstallations.find((i) => i.id === destId);
+        finalGameDir = matchedDest ? (matchedDest.gameDir || null) : (destId === active.id ? (active.gameDir || activeGameDir || null) : null);
       }
 
       if (triggerButton) {
@@ -2307,19 +2483,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (dlBanner) dlBanner.style.display = 'flex';
       if (dlTitle) dlTitle.textContent = `Downloading ${hit.title || hit.name} (MC ${finalVersion} • ${finalLoader})...`;
-
-      api.onModProgress((p) => {
-        if (dlPercent) dlPercent.textContent = `${p.percent}%`;
-        if (dlBar) dlBar.style.width = `${p.percent}%`;
-      });
+      if (dlPercent) dlPercent.textContent = '0%';
+      if (dlBar) dlBar.style.width = '0%';
 
       try {
-        await api.installMod(
+        const res = await api.installMod(
           hit.id || hit.slug,
           finalVersion,
           finalLoader === 'vanilla' ? 'fabric' : finalLoader,
-          targetType
+          targetType,
+          finalGameDir
         );
+
+        if (res?.installedInstance) {
+          const instObj = res.installedInstance;
+          const idx = customInstallations.findIndex((i) => i.id === instObj.id);
+          if (idx >= 0) customInstallations[idx] = instObj;
+          else customInstallations.push(instObj);
+          settings.installations = customInstallations;
+          await api.saveSettings(settings);
+          renderSidebarInstallations();
+          renderInstallationsManagerList();
+        }
+
         if (triggerButton) {
           triggerButton.classList.add('installed');
           triggerButton.innerHTML = `<span><svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor; vertical-align: -2px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Installed (${finalLoader})</span>`;
@@ -2373,7 +2559,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (selectDest) {
         selectDest.innerHTML = '';
         const defOpt = document.createElement('option');
-        defOpt.value = 'latest-release';
+        defOpt.value = active.id || 'latest-release';
         defOpt.textContent = `Active Profile: ${active.name || 'Latest Release'} (MC ${active.version || '1.21.1'})`;
         selectDest.appendChild(defOpt);
 
@@ -2544,6 +2730,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1-Click ApexFPS Suite Buttons
     const runInstallFpsSuite = async () => {
       const target = getResolvedDownloadTarget();
+      const targetDir = activeGameDir || null;
       window.toast?.info('Installing ApexFPS Suite & In-Game HUD', `Downloading Sodium, FerriteCore, Lithium & EvergreenHUD for MC ${target.version} (${target.loader})...`);
       const dlBanner = document.getElementById('content-download-progress');
       const dlTitle = document.getElementById('dl-title-text');
@@ -2551,11 +2738,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const dlBar = document.getElementById('dl-progress-bar');
       if (dlBanner) dlBanner.style.display = 'flex';
       if (dlTitle) dlTitle.textContent = `Installing ApexFPS Engine & In-Game HUD...`;
-
-      api.onModProgress((p) => {
-        if (dlPercent) dlPercent.textContent = `${p.percent}%`;
-        if (dlBar) dlBar.style.width = `${p.percent}%`;
-      });
+      if (dlPercent) dlPercent.textContent = '0%';
+      if (dlBar) dlBar.style.width = '0%';
 
       try {
         if (target.loader === 'vanilla') {
@@ -2565,7 +2749,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             console.warn('Fabric auto-install notice:', fabErr);
           }
         }
-        await api.installFPSPack(target.version, target.loader === 'vanilla' ? 'fabric' : target.loader);
+        await api.installFPSPack(target.version, target.loader === 'vanilla' ? 'fabric' : target.loader, targetDir);
         window.toast?.success('ApexFPS Engine & In-Game HUD Active', 'Sodium + FerriteCore + EvergreenHUD installed! Expected framerates: 600-800+ FPS with live in-game HUD.');
       } catch (err) {
         window.toast?.error('ApexFPS Install Notice', err.message);
@@ -2581,12 +2765,55 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('btn-toggle-lowspec-mode')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
+      const safeCap = systemInfo?.totalGB <= 3.5 ? 1280 : (systemInfo?.totalGB <= 4.5 ? 1536 : 2048);
       await api.switchClientEngine('potato_2gb', activeGameDir);
       await api.optimizeOptions('lowspec', activeGameDir);
       settings.fpsProfile = 'potato_2gb';
-      settings.maxRam = 2560;
+      settings.maxRam = safeCap;
+      settings.minRam = Math.min(1024, safeCap);
       await api.saveSettings(settings);
-      window.toast?.success('2-3GB Low-Spec Mode Active', 'Heap restricted to 2.5GB with memory compaction & 0-mipmap footprint. Solid 60 FPS guaranteed on budget PCs!');
+      const selectFps = document.getElementById('setting-fps-profile');
+      const sliderRam = document.getElementById('setting-ram-slider');
+      const textRam = document.getElementById('setting-ram-text');
+      if (selectFps) selectFps.value = 'potato_2gb';
+      if (sliderRam) sliderRam.value = String(safeCap);
+      if (textRam) textRam.textContent = `${safeCap} MB`;
+      window.toast?.success('3-4GB Cool Mode Active', `Heap tuned to ${safeCap} MB, GPU/CPU thermal cap active (75 FPS). Zero lag & zero overheating!`);
+    });
+
+    // Wire Reset & Reload All Versions Button ONCE
+    document.getElementById('btn-reset-reload-versions')?.addEventListener('click', async () => {
+      window.soundEngine?.playClick();
+      window.toast?.info('Refreshing Versions', 'Fetching live Mojang manifest & scanning locally installed versions...');
+      try {
+        versionsData = await api.getVersions(true);
+        const showSnaps = document.getElementById('modal-inst-show-snapshots')?.checked || false;
+        populateInstallationMcVersionSelect(showSnaps);
+        // Merge newly detected local loader profiles cleanly without losing saved ones
+        const existingDisplay = new Set((customInstallations || []).map((i) => i.displayName || i.version));
+        (versionsData.localVersions || []).forEach((lv) => {
+          if (lv.loader && lv.loader !== 'vanilla' && !existingDisplay.has(lv.id)) {
+            customInstallations.push({
+              id: `local_${lv.id.replace(/[^a-zA-Z0-9_]/g, '_')}`,
+              name: `${lv.baseVersion || lv.id} (${lv.loader.toUpperCase()})`,
+              version: lv.baseVersion || lv.id,
+              loader: lv.loader,
+              loaderVersion: lv.loaderVersion || 'latest',
+              displayName: lv.id,
+              useSeparateDir: false,
+              gameDir: null
+            });
+            existingDisplay.add(lv.id);
+          }
+        });
+        settings.installations = customInstallations;
+        await api.saveSettings(settings);
+        renderSidebarInstallations();
+        renderInstallationsManagerList();
+        window.toast?.success('Versions Updated', 'All remote & locally installed versions synced cleanly!');
+      } catch (err) {
+        window.toast?.error('Reload Error', err.message);
+      }
     });
 
     // Tab Switching
@@ -2648,26 +2875,126 @@ document.addEventListener('DOMContentLoaded', async () => {
       const filePath = await api.selectFileDialog([
         { name: 'Minecraft Modpack', extensions: ['mrpack', 'zip'] }
       ]);
-      if (filePath) {
-        window.toast?.info('Importing Modpack', `Processing modpack: ${filePath}`);
-        const modpackName = filePath.split(/[\\/]/).pop().replace(/\.(mrpack|zip)$/i, '');
-        const newInst = {
-          id: `modpack_${Date.now()}`,
-          name: modpackName,
-          version: '1.21.1',
-          loader: 'fabric',
-          loaderVersion: '0.16.9',
-          displayName: `${modpackName} (Fabric 1.21.1)`,
-          useSeparateDir: true,
-          gameDir: null
-        };
-        customInstallations.push(newInst);
-        settings.installations = customInstallations;
-        await api.saveSettings(settings);
-        renderSidebarInstallations();
-        renderInstallationsManagerList();
-        window.toast?.success('Modpack Imported', `New installation "${modpackName}" created and ready to play!`);
+      if (!filePath) return;
+
+      const dlBanner = document.getElementById('content-download-progress');
+      const dlTitle = document.getElementById('dl-title-text');
+      if (dlBanner) dlBanner.style.display = 'flex';
+      if (dlTitle) dlTitle.textContent = `Extracting Modpack...`;
+      window.toast?.info('Importing Modpack', `Extracting & downloading dependencies from ${filePath.split(/[\\/]/).pop()}...`);
+
+      try {
+        let newInst;
+        if (filePath.toLowerCase().endsWith('.mrpack') && api.importModpackFile) {
+          newInst = await api.importModpackFile(filePath);
+        } else {
+          const modpackName = filePath.split(/[\\/]/).pop().replace(/\.(mrpack|zip)$/i, '');
+          newInst = {
+            id: `modpack_${Date.now()}`,
+            name: modpackName,
+            version: '1.21.4',
+            loader: 'fabric',
+            loaderVersion: 'latest',
+            displayName: '1.21.4',
+            useSeparateDir: true,
+            gameDir: `${settings.gameDir}\\instances\\${modpackName.replace(/[^a-zA-Z0-9_\-]/g, '_')}`
+          };
+        }
+
+        if (newInst) {
+          const idx = customInstallations.findIndex((i) => i.id === newInst.id);
+          if (idx >= 0) customInstallations[idx] = newInst;
+          else customInstallations.push(newInst);
+          settings.installations = customInstallations;
+          await api.saveSettings(settings);
+          renderSidebarInstallations();
+          renderInstallationsManagerList();
+          window.toast?.success('Modpack Imported', `Instance "${newInst.name}" (${newInst.loader} ${newInst.version}) installed & ready!`);
+        }
+      } catch (err) {
+        window.toast?.error('Modpack Import Failed', err.message);
+      } finally {
+        if (dlBanner) {
+          setTimeout(() => { dlBanner.style.display = 'none'; }, 1200);
+        }
       }
+    });
+
+    // View & Manage Installed Mods for Active Instance
+    async function renderInstalledModsView() {
+      const container = document.getElementById('content-cards-container');
+      if (!container) return;
+      if (fullInstList) fullInstList.style.display = 'none';
+      if (instActionsRow) instActionsRow.style.display = 'none';
+      if (contentPanel) contentPanel.style.display = 'flex';
+
+      const active = getActiveInstallationInfo();
+      const targetDir = active.gameDir || activeGameDir || null;
+      const installedMods = (await api.getInstalledMods(targetDir)) || [];
+
+      container.innerHTML = '';
+      const header = document.createElement('div');
+      header.style.cssText = 'grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: transparent; border: 1.5px solid rgba(2, 132, 199, 0.45); border-radius: 10px; margin-bottom: 6px;';
+      header.innerHTML = `
+        <div>
+          <strong style="color:#013a52; font-size:13px;">Installed Mods (${installedMods.length})</strong>
+          <div style="font-size:11px; color:#044e69;">Profile: ${active.name || 'Active'} • Folder: ${targetDir ? targetDir + '\\mods' : 'Default .minecraft\\mods'}</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-open-active-mods-dir" class="btn-inst-action" style="padding:6px 12px; font-size:12px;">Open Folder</button>
+          <button id="btn-back-to-mod-browser" class="btn-inst-action" style="padding:6px 12px; font-size:12px; background:transparent; border-color:rgba(4,120,87,0.65); color:#047857;">Browse Online Mods</button>
+        </div>
+      `;
+      container.appendChild(header);
+
+      header.querySelector('#btn-open-active-mods-dir')?.addEventListener('click', () => {
+        api.openModsFolder(targetDir);
+      });
+      header.querySelector('#btn-back-to-mod-browser')?.addEventListener('click', () => {
+        fetchAndRenderContent();
+      });
+
+      if (installedMods.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'grid-column: 1/-1; padding: 48px 20px; text-align: center; color: #044e69; font-size: 13px;';
+        empty.textContent = 'No .jar mods found in this instance yet. Click "Browse Online Mods" to install mods.';
+        container.appendChild(empty);
+        return;
+      }
+
+      installedMods.forEach((mod) => {
+        const card = document.createElement('div');
+        card.className = 'content-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <img class="card-icon" src="assets/cube.svg" alt="mod" />
+            <div class="card-info">
+              <div class="card-title" title="${mod.filename}">${mod.filename.replace(/\.jar(\.disabled)?$/i, '')}</div>
+              <div class="card-author">${mod.enabled ? 'Enabled' : 'Disabled'}</div>
+            </div>
+          </div>
+          <div class="card-desc">${mod.filename}</div>
+          <div class="card-bottom">
+            <button class="btn-card-install btn-toggle-mod" style="background:transparent; color:${mod.enabled ? '#b45309' : '#047857'}; border:1.5px solid ${mod.enabled ? 'rgba(180,83,9,0.65)' : 'rgba(4,120,87,0.65)'};">${mod.enabled ? 'Disable' : 'Enable'}</button>
+            <button class="btn-card-install btn-delete-mod" style="background:transparent; color:#b91c1c; border:1.5px solid rgba(185,28,28,0.65);">Delete</button>
+          </div>
+        `;
+        card.querySelector('.btn-toggle-mod')?.addEventListener('click', async () => {
+          await api.toggleMod(mod.filename, targetDir);
+          renderInstalledModsView();
+        });
+        card.querySelector('.btn-delete-mod')?.addEventListener('click', async () => {
+          await api.deleteMod(mod.filename, targetDir);
+          window.toast?.info('Mod Removed', `Deleted ${mod.filename}`);
+          renderInstalledModsView();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-view-installed-mods')?.addEventListener('click', () => {
+      window.soundEngine?.playClick();
+      renderInstalledModsView();
     });
 
     // Modal Triggers
@@ -2698,14 +3025,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     const checkSeparateDir = document.getElementById('modal-separate-dir');
     const inputGameDir = document.getElementById('modal-game-dir');
     const btnBrowseDir = document.getElementById('btn-modal-browse-dir');
+    const modalInstNameInput = document.getElementById('modal-inst-name');
 
-    checkSeparateDir?.addEventListener('change', () => {
+    const updateAutoSeparatePath = () => {
+      if (!checkSeparateDir || !inputGameDir) return;
       if (checkSeparateDir.checked) {
-        const instName = document.getElementById('modal-inst-name')?.value?.trim() || 'Custom';
+        if (inputGameDir.dataset.customBrowsed === '1') return;
+        const instName = modalInstNameInput?.value?.trim() || 'Custom';
         const cleanDirName = instName.replace(/[^a-zA-Z0-9_\-]/g, '_');
         inputGameDir.value = `${settings.gameDir}\\instances\\${cleanDirName}`;
       } else {
+        inputGameDir.dataset.customBrowsed = '0';
         inputGameDir.value = 'Use default minecraft folder';
+      }
+    };
+
+    checkSeparateDir?.addEventListener('change', () => {
+      if (inputGameDir && !checkSeparateDir.checked) inputGameDir.dataset.customBrowsed = '0';
+      updateAutoSeparatePath();
+    });
+
+    modalInstNameInput?.addEventListener('input', () => {
+      if (checkSeparateDir?.checked && inputGameDir && inputGameDir.dataset.customBrowsed !== '1') {
+        updateAutoSeparatePath();
       }
     });
 
@@ -2713,6 +3055,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       window.soundEngine?.playClick();
       const chosen = await api.selectDirectoryDialog();
       if (chosen && inputGameDir) {
+        inputGameDir.dataset.customBrowsed = '1';
         inputGameDir.value = chosen;
         if (checkSeparateDir) checkSeparateDir.checked = true;
       }
@@ -2721,34 +3064,55 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Save Installation Modal
     document.getElementById('btn-save-installation')?.addEventListener('click', async () => {
       const btnSave = document.getElementById('btn-save-installation');
-      const name = document.getElementById('modal-inst-name').value || 'Custom Installation';
-      const mcVer = document.getElementById('modal-inst-mcver-select')?.value || '1.21.1';
+      const name = (document.getElementById('modal-inst-name')?.value || '').trim() || 'Custom Installation';
+      const mcVer = document.getElementById('modal-inst-mcver-select')?.value || versionsData.latest?.release || '1.21.11';
       const loader = document.querySelector('.loader-pills .loader-pill.active')?.dataset.loader || 'fabric';
       const loaderVer = document.getElementById('modal-inst-loaderver')?.value?.trim() || 'latest';
       const useSeparate = checkSeparateDir?.checked || false;
-      const customDir = useSeparate && inputGameDir?.value !== 'Use default minecraft folder' ? inputGameDir.value : null;
+      const customDir = useSeparate && inputGameDir?.value && inputGameDir.value !== 'Use default minecraft folder' ? inputGameDir.value : null;
+      const instRamVal = parseInt(document.getElementById('modal-inst-ram')?.value || '0', 10);
+      const instFpsProfile = document.getElementById('modal-inst-jvm-profile')?.value || '';
 
       btnSave.disabled = true;
       btnSave.textContent = 'Installing Profile...';
 
       let installedProfileId = loader === 'vanilla' ? mcVer : `${loader}-loader-${loaderVer}-${mcVer}`;
+      let resolvedLoaderVer = loaderVer;
 
       try {
-        if (loader === 'fabric') {
-          window.toast?.info('Installing Loader', `Downloading Fabric loader profile for MC ${mcVer}...`);
+        if (loader === 'vanilla' && api.installVanilla) {
+          const vRes = await api.installVanilla(mcVer);
+          if (vRes?.versionId) installedProfileId = vRes.versionId;
+        } else if (loader === 'fabric') {
+          window.toast?.info('Installing Loader', `Installing Fabric profile for MC ${mcVer}...`);
           const fabRes = await api.installFabric(mcVer, loaderVer === 'latest' ? null : loaderVer);
           if (fabRes?.versionId) installedProfileId = fabRes.versionId;
+          if (fabRes?.loaderVersion) resolvedLoaderVer = fabRes.loaderVersion;
         } else if (loader === 'quilt') {
-          window.toast?.info('Installing Loader', `Downloading Quilt loader profile for MC ${mcVer}...`);
+          window.toast?.info('Installing Loader', `Installing Quilt profile for MC ${mcVer}...`);
           const qRes = await api.installQuilt(mcVer, loaderVer === 'latest' ? null : loaderVer);
           if (qRes?.versionId) installedProfileId = qRes.versionId;
+          if (qRes?.loaderVersion) resolvedLoaderVer = qRes.loaderVersion;
+        } else if (loader === 'forge' && api.installForge) {
+          window.toast?.info('Installing Loader', `Preparing Forge for MC ${mcVer}...`);
+          const fRes = await api.installForge(mcVer, loaderVer === 'latest' ? null : loaderVer);
+          if (fRes?.versionId) installedProfileId = fRes.versionId;
+          if (fRes?.loaderVersion) resolvedLoaderVer = fRes.loaderVersion;
+        } else if (loader === 'neoforge' && api.installNeoForge) {
+          window.toast?.info('Installing Loader', `Installing NeoForge for MC ${mcVer}...`);
+          const nfRes = await api.installNeoForge(mcVer, loaderVer === 'latest' ? null : loaderVer);
+          if (nfRes?.versionId) installedProfileId = nfRes.versionId;
+          if (nfRes?.loaderVersion) resolvedLoaderVer = nfRes.loaderVersion;
         }
       } catch (err) {
-        console.warn('Loader profile installation notice:', err);
-      } finally {
         btnSave.disabled = false;
         btnSave.textContent = 'Save';
+        window.toast?.error('Installation Failed', err.message);
+        return;
       }
+
+      btnSave.disabled = false;
+      btnSave.textContent = 'Save';
 
       const instId = currentEditingInstId || `inst_${name.toLowerCase().replace(/[^a-z0-9_]/g, '_')}_${Date.now()}`;
       const displayName = installedProfileId;
@@ -2762,14 +3126,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         name,
         version: mcVer,
         loader,
-        loaderVersion: loaderVer,
+        loaderVersion: resolvedLoaderVer,
         displayName,
         useSeparateDir: useSeparate,
-        gameDir: customDir
+        gameDir: customDir,
+        ...(instRamVal >= 1024 ? { ram: instRamVal } : {}),
+        ...(instFpsProfile ? { fpsProfile: instFpsProfile } : {})
       };
 
       if (existingIdx >= 0) {
-        customInstallations[existingIdx] = newObj;
+        customInstallations[existingIdx] = { ...customInstallations[existingIdx], ...newObj };
       } else {
         customInstallations.push(newObj);
       }
@@ -2780,18 +3146,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       settings.selectedLoader = loader;
       await api.saveSettings(settings);
 
+      // Refresh local versions scan so Installed badge updates immediately
+      try { versionsData = await api.getVersions(false); } catch (_) {}
+
       renderSidebarInstallations();
       renderInstallationsManagerList();
 
-      setActiveInstallation(instId, displayName, name, customDir, true);
+      setActiveInstallation(instId, displayName, formatFriendlyVersionLabel(newObj), customDir, true);
 
-      window.toast?.success('Installation Ready', `${name} (${loader} ${mcVer} • ${loaderVer}) installed & ready to play!`);
+      window.toast?.success('Installation Ready', `${name} (${formatFriendlyVersionLabel(newObj)}) saved & ready to play!`);
       if (modalEditInst) modalEditInst.style.display = 'none';
     });
   }
 
-  // Fetch content for Content Browser (Modpacks, Mods, Resource Packs, Shaders, Skins, Capes, Maps, Data Packs)
+  // Fetch content for Content Browser (zero-flicker async guard + live equipped states)
+  let contentSearchSeq = 0;
+
   async function fetchAndRenderContent() {
+    const reqId = ++contentSearchSeq;
     const container = document.getElementById('content-cards-container');
     const searchInput = document.getElementById('content-search-input');
     const sortSelect = document.getElementById('content-sort-select');
@@ -2807,7 +3179,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 1. SKINS TAB
     if (currentContentTab === 'skins') {
-      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
       const query = searchInput?.value?.trim()?.toLowerCase() || '';
 
       let list = CURATED_SKINS;
@@ -2830,16 +3202,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       list.forEach((skin) => {
         const card = document.createElement('div');
         card.className = 'content-card';
+        const isEquipped = activeAccount && (activeAccount.skinUrl === skin.url || activeAccount.skinUrl?.includes(`/${skin.id}_`));
         card.innerHTML = `
           <div>
             <div class="content-card-top">
-              <img class="content-card-thumb-skin" src="${skin.thumb}" onerror="this.src='https://minotar.net/avatar/Player/64'" alt="${skin.name}"/>
+              <img class="content-card-thumb-skin" src="${skin.thumb}" onerror="this.src='assets/skins/steve.png'" alt="${skin.name}"/>
               <div style="flex: 1; overflow: hidden;">
                 <div class="content-card-title">${skin.name}</div>
                 <div class="content-card-author">${skin.category} • HD Skin</div>
               </div>
             </div>
-            <p class="content-card-desc">High-definition skin compatible with Minecraft 1.8 through 1.21+. Universal Sync ensures all players see it.</p>
+            <p class="content-card-desc">High-definition skin synced directly to CustomSkinLoader &amp; Minecraft client.</p>
           </div>
           <div class="content-card-footer">
             <span class="content-downloads-count">
@@ -2847,9 +3220,9 @@ document.addEventListener('DOMContentLoaded', async () => {
               ${skin.downloads}
             </span>
             <div style="display: flex; gap: 6px;">
-              <button class="btn-card-equip btn-equip-skin" data-url="${skin.url}" data-name="${skin.name}">
-                <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M12 2l4 4-2 2-2-2-2 2-2-2 4-4zm-6 8l4-4 2 2-4 4H6zm12 0h-2l-4-4 2-2 4 4v2z"/></svg>
-                <span>Equip</span>
+              <button class="btn-card-equip btn-equip-skin ${isEquipped ? 'equipped' : ''}" data-url="${skin.url}" data-name="${skin.name}">
+                <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>${isEquipped ? 'Equipped' : 'Equip'}</span>
               </button>
               <button class="btn-card-download btn-dl-skin" data-url="${skin.url}" data-name="${skin.name}">
                 <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -2860,16 +3233,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
 
         card.querySelector('.btn-equip-skin')?.addEventListener('click', async () => {
+          window.soundEngine?.playClick();
           if (!activeAccount) {
             window.toast?.error('No Account', 'Please select an account first.');
             return;
           }
-          const savedUrl = await api.updateAccountSkin(activeAccount.id, skin.url);
-          activeAccount.skinUrl = (typeof savedUrl === 'string' && savedUrl) ? savedUrl : skin.url;
-          updateUserDisplay();
-          refreshStudioSkinViewer();
-          refreshSkinViewerTextures();
-          window.toast?.success('Skin Equipped', `"${skin.name}" equipped with 0 restrictions!`);
+          const btn = card.querySelector('.btn-equip-skin');
+          btn.disabled = true;
+          btn.querySelector('span').textContent = 'Syncing...';
+          try {
+            const savedUrl = await api.updateAccountSkin(activeAccount.id, skin.url, activeGameDir);
+            activeAccount.skinUrl = (typeof savedUrl === 'string' && savedUrl) ? savedUrl : skin.url;
+            const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+            if (idx >= 0) accounts[idx].skinUrl = activeAccount.skinUrl;
+            updateUserDisplay();
+            refreshStudioSkinViewer();
+            refreshSkinViewerTextures();
+            container.querySelectorAll('.btn-equip-skin').forEach((b) => {
+              b.classList.remove('equipped');
+              const s = b.querySelector('span');
+              if (s) s.textContent = 'Equip';
+            });
+            btn.classList.add('equipped');
+            btn.querySelector('span').textContent = 'Equipped';
+            window.toast?.success('Skin Equipped', `"${skin.name}" equipped & synced into Minecraft!`);
+          } catch (err) {
+            btn.querySelector('span').textContent = 'Equip';
+            window.toast?.error('Skin Equip Failed', err.message);
+          } finally {
+            btn.disabled = false;
+          }
         });
 
         card.querySelector('.btn-dl-skin')?.addEventListener('click', async () => {
@@ -2880,15 +3273,16 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
         });
 
-        container.appendChild(card);
+        frag.appendChild(card);
       });
+      container.replaceChildren(frag);
       return;
     }
 
     // 2. CAPES TAB
     if (currentContentTab === 'capes') {
-      container.innerHTML = '';
-      const presets = (await api.getCapePresets()) || [];
+      const presets = inMemoryCapePresets || (inMemoryCapePresets = (await api.getCapePresets()) || []);
+      if (reqId !== contentSearchSeq) return;
       const query = searchInput?.value?.trim()?.toLowerCase() || '';
 
       let list = presets;
@@ -2904,13 +3298,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       if (list.length === 0) {
-        container.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #94a3b8;">No capes found matching "${query}" in category "${activeCapeCategory}".</div>`;
+        container.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #0369a1;">No capes found matching "${query}" in category "${activeCapeCategory}".</div>`;
         return;
       }
 
+      const frag = document.createDocumentFragment();
       list.forEach((cape) => {
         const card = document.createElement('div');
         card.className = 'content-card';
+        const isEquipped = activeAccount && (activeAccount.capeUrl === cape.url || activeAccount.capePreset === cape.id);
         card.innerHTML = `
           <div>
             <div class="content-card-top">
@@ -2920,14 +3316,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="content-card-author">${cape.category || 'Cape'} • Official Texture</div>
               </div>
             </div>
-            <p class="content-card-desc">Authentic Minecraft cape texture. Automatically rendered in-game and applied to Elytra wings!</p>
+            <p class="content-card-desc">Authentic Minecraft cape texture. Synced to CustomSkinLoader &amp; Elytra wings!</p>
           </div>
           <div class="content-card-footer">
-            <span class="content-downloads-count" style="color: #38bdf8;">${cape.category || 'Legendary'}</span>
+            <span class="content-downloads-count" style="color: #0284c7;">${cape.category || 'Legendary'}</span>
             <div style="display: flex; gap: 6px;">
-              <button class="btn-card-equip btn-equip-cape" data-url="${cape.url}" data-id="${cape.id}">
-                <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M12 2l4 4-2 2-2-2-2 2-2-2 4-4zm-6 8l4-4 2 2-4 4H6zm12 0h-2l-4-4 2-2 4 4v2z"/></svg>
-                <span>Equip</span>
+              <button class="btn-card-equip btn-equip-cape ${isEquipped ? 'equipped' : ''}" data-url="${cape.url}" data-id="${cape.id}">
+                <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>${isEquipped ? 'Equipped' : 'Equip'}</span>
               </button>
               <button class="btn-card-download btn-dl-cape" data-url="${cape.url}" data-name="${cape.name}">
                 <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -2938,16 +3334,44 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
 
         card.querySelector('.btn-equip-cape')?.addEventListener('click', async () => {
+          window.soundEngine?.playClick();
           if (!activeAccount) {
             window.toast?.error('No Account', 'Please select an account first.');
             return;
           }
-          await api.updateAccountCape(activeAccount.id, cape.url, cape.id);
-          activeAccount.capeUrl = cape.url;
-          activeAccount.capePreset = cape.id;
-          refreshStudioSkinViewer();
-          refreshSkinViewerTextures();
-          window.toast?.success('Cape Equipped', `"${cape.name}" equipped! Renders on 3D character and Elytra wings.`);
+          const btn = card.querySelector('.btn-equip-cape');
+          btn.disabled = true;
+          btn.querySelector('span').textContent = 'Syncing...';
+          try {
+            await api.updateAccountCape(activeAccount.id, cape.url, cape.id, activeGameDir);
+            activeAccount.capeUrl = cape.url;
+            activeAccount.capePreset = cape.id;
+            const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+            if (idx >= 0) {
+              accounts[idx].capeUrl = cape.url;
+              accounts[idx].capePreset = cape.id;
+            }
+            const sel = document.getElementById('select-cape-vault');
+            if (sel) sel.value = cape.url;
+            document.querySelectorAll('#cape-presets-grid .cape-card').forEach((c) => {
+              c.classList.toggle('active', c.dataset.presetId === cape.id);
+            });
+            refreshStudioSkinViewer();
+            refreshSkinViewerTextures();
+            container.querySelectorAll('.btn-equip-cape').forEach((b) => {
+              b.classList.remove('equipped');
+              const s = b.querySelector('span');
+              if (s) s.textContent = 'Equip';
+            });
+            btn.classList.add('equipped');
+            btn.querySelector('span').textContent = 'Equipped';
+            window.toast?.success('Cape Equipped', `"${cape.name}" equipped & synced into Minecraft + 3D Elytra!`);
+          } catch (err) {
+            btn.querySelector('span').textContent = 'Equip';
+            window.toast?.error('Cape Equip Failed', err.message);
+          } finally {
+            btn.disabled = false;
+          }
         });
 
         card.querySelector('.btn-dl-cape')?.addEventListener('click', async () => {
@@ -2958,8 +3382,9 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
         });
 
-        container.appendChild(card);
+        frag.appendChild(card);
       });
+      container.replaceChildren(frag);
       return;
     }
 
@@ -2967,12 +3392,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const resolved = getResolvedDownloadTarget();
     updateAutoCompatText();
 
-    container.innerHTML = `
-      <div style="grid-column: 1/-1; padding: 40px 0; text-align: center; color: #94a3b8;">
-        <div class="skeleton skeleton-title" style="width: 200px; margin: 0 auto 12px auto;"></div>
-        <span>Searching Modrinth for ${currentContentTab} compatible with Minecraft ${resolved.version} (${resolved.loader})...</span>
-      </div>
-    `;
+    // Only show loading indicator if container is empty or query takes > 180ms (prevents flash/flicker)
+    let loadingTimer = null;
+    if (!container.children.length) {
+      container.innerHTML = `<div style="grid-column: 1/-1; padding: 36px 0; text-align: center; color: #0369a1; font-weight: 600;">Loading ${currentContentTab} from Modrinth...</div>`;
+    } else {
+      loadingTimer = setTimeout(() => {
+        if (reqId === contentSearchSeq) {
+          container.style.opacity = '0.7';
+        }
+      }, 180);
+    }
 
     const projectTypeMap = {
       modpacks: 'modpack',
@@ -2984,7 +3414,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     const targetType = projectTypeMap[currentContentTab] || 'mod';
-    const query = searchInput?.value?.trim() || (currentContentTab === 'maps' ? 'map' : '');
+    const query = searchInput?.value?.trim() || (currentContentTab === 'maps' ? 'adventure world map' : '');
     const sortBy = sortSelect?.value || 'downloads';
     const verFilter = document.getElementById('content-version-filter')?.value;
     const filterVersion = (verFilter && verFilter !== 'all') ? verFilter : (verFilter === 'all' ? null : (resolved.version || '1.21.11'));
@@ -2999,7 +3429,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         limit: 60
       });
 
-      // If strict filter yielded 0 hits, fallback to broader search
+      if (reqId !== contentSearchSeq) { clearTimeout(loadingTimer); container.style.opacity = '1'; return; }
+
       if (!results?.hits || results.hits.length === 0) {
         results = await api.searchMods({
           query,
@@ -3010,6 +3441,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
       }
 
+      if (reqId !== contentSearchSeq) { clearTimeout(loadingTimer); container.style.opacity = '1'; return; }
+
       if (!results?.hits || results.hits.length === 0) {
         results = await api.searchMods({
           query,
@@ -3019,17 +3452,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
       }
 
-      container.innerHTML = '';
+      clearTimeout(loadingTimer);
+      container.style.opacity = '1';
+      if (reqId !== contentSearchSeq) return;
 
       if (!results?.hits || results.hits.length === 0) {
         container.innerHTML = `
-          <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #94a3b8;">
+          <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #0369a1;">
             No items found matching "${query}". Try searching another term like "Sodium", "Shaders", or "HUD"!
           </div>
         `;
         return;
       }
 
+      const frag = document.createDocumentFragment();
       results.hits.forEach((hit) => {
         const card = document.createElement('div');
         card.className = 'content-card';
@@ -3047,7 +3483,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <img class="content-card-thumb" src="${iconUrl}" onerror="this.src='assets/cube.svg'" alt="${hit.title}"/>
               <div style="flex: 1; overflow: hidden;">
                 <div class="content-card-title">${hit.title}</div>
-                <div class="content-card-author">by ${hit.author || 'Author'} • <span style="color: #38bdf8;">MC ${resolved.version}</span></div>
+                <div class="content-card-author">by ${hit.author || 'Author'} • <span style="color: #0284c7; font-weight: 700;">MC ${resolved.version}</span></div>
               </div>
             </div>
             <p class="content-card-desc">${hit.description || 'No description provided.'}</p>
@@ -3070,12 +3506,16 @@ document.addEventListener('DOMContentLoaded', async () => {
           openDownloadCompatModal(hit, targetType, btnInstall);
         });
 
-        container.appendChild(card);
+        frag.appendChild(card);
       });
+      container.replaceChildren(frag);
 
     } catch (err) {
+      clearTimeout(loadingTimer);
+      container.style.opacity = '1';
+      if (reqId !== contentSearchSeq) return;
       container.innerHTML = `
-        <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #ef4444;">
+        <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: #dc2626;">
           Failed to fetch content from Modrinth: ${err.message}
         </div>
       `;
@@ -3111,7 +3551,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (badge) {
         const names = {
           apex_hyperspeed: 'Active: Apex HyperSpeed (600+ FPS)',
-          potato_2gb: 'Active: Potato 2-3GB Mode (60 FPS)',
+          potato_2gb: 'Active: 3-4GB RAM & Cool Mode (60-75 FPS)',
           pvp_competitive: 'Active: Competitive PvP (Zero-Latency)',
           cinematic_shaders: 'Active: Cinematic Shaders (Iris)'
         };
@@ -3120,7 +3560,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const mockFps = document.getElementById('mock-fps-text');
       if (mockFps) {
         if (engineId === 'apex_hyperspeed') mockFps.innerHTML = '642 FPS <span style="font-size: 9px; opacity: 0.8;">[Apex]</span>';
-        else if (engineId === 'potato_2gb') mockFps.innerHTML = '60 FPS <span style="font-size: 9px; opacity: 0.8;">[Stable 2GB]</span>';
+        else if (engineId === 'potato_2gb') mockFps.innerHTML = '75 FPS <span style="font-size: 9px; opacity: 0.8;">[Cool 3-4GB]</span>';
         else if (engineId === 'pvp_competitive') mockFps.innerHTML = '510 FPS <span style="font-size: 9px; opacity: 0.8;">[0ms Lag]</span>';
         else if (engineId === 'cinematic_shaders') mockFps.innerHTML = '144 FPS <span style="font-size: 9px; opacity: 0.8;">[Shaders]</span>';
       }
@@ -3142,13 +3582,26 @@ document.addEventListener('DOMContentLoaded', async () => {
           console.warn('switchClientEngine notice:', e);
         }
         settings.fpsProfile = engineId;
+        const hostGB = systemInfo?.totalGB || 8;
+        const safePotatoRam = hostGB <= 3.5 ? 1280 : (hostGB <= 4.5 ? 1536 : 2048);
         if (engineId === 'potato_2gb') {
-          settings.maxRam = 2560;
-          settings.minRam = 1024;
+          settings.maxRam = safePotatoRam;
+          settings.minRam = Math.min(1024, safePotatoRam);
         } else if (engineId === 'apex_hyperspeed') {
-          settings.maxRam = Math.max(settings.maxRam || 4096, 4096);
+          settings.maxRam = hostGB <= 4.5 ? safePotatoRam : Math.max(settings.maxRam || 4096, 3072);
+          settings.minRam = Math.min(settings.minRam || 1536, settings.maxRam);
+        } else if (hostGB <= 4.5) {
+          settings.maxRam = Math.min(settings.maxRam || safePotatoRam, safePotatoRam);
+          settings.minRam = Math.min(settings.minRam || 1024, settings.maxRam);
         }
         await api.saveSettings(settings);
+
+        const selectFps = document.getElementById('setting-fps-profile');
+        const sliderRam = document.getElementById('setting-ram-slider');
+        const textRam = document.getElementById('setting-ram-text');
+        if (selectFps) selectFps.value = engineId;
+        if (sliderRam) sliderRam.value = String(settings.maxRam);
+        if (textRam) textRam.textContent = `${settings.maxRam} MB`;
 
         const title = card.querySelector('.engine-title')?.textContent?.trim() || engineId;
         window.toast?.success('Real Engine Selected', `Active FPS Engine set to "${title}". Applies JVM flags & game optimizations.`);
@@ -3181,40 +3634,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     // In-Game Mods & Config Folder Buttons
     document.getElementById('btn-open-mods-folder')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
-      if (api.openModsFolder) await api.openModsFolder();
-      window.toast?.info('Mods Folder', 'Opened .minecraft/mods folder in File Explorer.');
+      if (api.openModsFolder) await api.openModsFolder(activeGameDir || null);
+      window.toast?.info('Mods Folder', `Opened ${activeGameDir ? activeGameDir + '\\mods' : '.minecraft\\mods'} in File Explorer.`);
     });
 
     document.getElementById('btn-open-config-folder')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
-      if (api.openConfigFolder) await api.openConfigFolder();
-      window.toast?.info('Config Folder', 'Opened .minecraft/config folder in File Explorer.');
+      if (api.openConfigFolder) await api.openConfigFolder(activeGameDir || null);
+      window.toast?.info('Config Folder', `Opened ${activeGameDir ? activeGameDir + '\\config' : '.minecraft\\config'} in File Explorer.`);
     });
 
 
-    // Module toggles
-    const moduleIds = [
-      { id: 'mod-toggle-fps', target: 'mock-hud-fps-ram' },
-      { id: 'mod-toggle-cps', target: 'mock-hud-cps-ping' },
-      { id: 'mod-toggle-armor', target: 'mock-hud-armor' },
-      { id: 'mod-toggle-coords', target: 'mock-hud-coords' },
-      { id: 'mod-toggle-keystrokes', target: 'mock-hud-keystrokes' }
-    ];
-
-    moduleIds.forEach((m) => {
-      const chk = document.getElementById(m.id);
-      const targetEl = document.getElementById(m.target);
-      chk?.addEventListener('change', () => {
-        if (targetEl) targetEl.style.display = chk.checked ? 'flex' : 'none';
-      });
-    });
-
-    // Save Client Config button
-    document.getElementById('btn-save-client-settings')?.addEventListener('click', async () => {
-      window.soundEngine?.playClick();
+    // Helper: Read all 10 client module toggles and persist immediately to active instance
+    async function persistClientModulesFromUI(showToast = false) {
       const currentConfig = (await api.getClientConfig(activeGameDir)) || {};
       const activeCard = document.querySelector('.engine-card.active');
-      const activeEngine = activeCard?.dataset.engine || 'apex_hyperspeed';
+      const activeEngine = activeCard?.dataset.engine || settings.fpsProfile || 'apex_hyperspeed';
 
       currentConfig.fpsEngine = activeEngine;
       if (!currentConfig.modules) currentConfig.modules = {};
@@ -3229,23 +3664,60 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentConfig.modules.coordinates = { enabled: isChecked('mod-toggle-coords') };
       currentConfig.modules.fullbright = { enabled: isChecked('mod-toggle-fullbright') };
       currentConfig.modules.lowFire = { enabled: isChecked('mod-toggle-lowfire') };
+      currentConfig.modules.clearWater = { enabled: isChecked('mod-toggle-lowfire') };
       currentConfig.modules.fastMath = { enabled: isChecked('mod-toggle-fastmath') };
 
       await api.saveClientConfig(currentConfig, activeGameDir);
-      window.toast?.success('Apex Client Saved', 'In-game HUD configuration and FPS engine saved and synced to Minecraft!');
+      settings.fpsProfile = activeEngine;
+      await api.saveSettings(settings);
+      const selectFpsProfile = document.getElementById('setting-fps-profile');
+      if (selectFpsProfile) selectFpsProfile.value = activeEngine;
+      if (showToast) {
+        window.toast?.success('Apex Client Saved', 'All 10 HUD & Engine modules synced to Minecraft options.txt & mod configs!');
+      }
+    }
+
+    // Wire ALL 10 Client Modules & HUD Toggles to auto-save immediately on change
+    const allModuleToggles = [
+      'mod-toggle-fps',
+      'mod-toggle-ram',
+      'mod-toggle-cps',
+      'mod-toggle-ping',
+      'mod-toggle-keystrokes',
+      'mod-toggle-armor',
+      'mod-toggle-coords',
+      'mod-toggle-fullbright',
+      'mod-toggle-lowfire',
+      'mod-toggle-fastmath'
+    ];
+
+    allModuleToggles.forEach((id) => {
+      const chk = document.getElementById(id);
+      chk?.addEventListener('change', async () => {
+        window.soundEngine?.playClick();
+        await persistClientModulesFromUI(false);
+        const labelText = chk.closest('.module-toggle-item')?.querySelector('.module-toggle-label')?.textContent?.trim() || id;
+        window.toast?.info(chk.checked ? 'Module Enabled' : 'Module Disabled', `${labelText} synced to active Minecraft instance.`);
+      });
+    });
+
+    // Save Client Config button
+    document.getElementById('btn-save-client-settings')?.addEventListener('click', async () => {
+      window.soundEngine?.playClick();
+      await persistClientModulesFromUI(true);
     });
   }
 
   async function loadAndRenderClientView() {
     try {
       const config = await api.getClientConfig(activeGameDir);
-      const activeEngine = config?.fpsEngine || 'apex_hyperspeed';
+      const activeEngine = settings.fpsProfile || config?.fpsEngine || 'apex_hyperspeed';
 
       const badge = document.getElementById('active-engine-badge');
       if (badge) {
         const engineLabels = {
           apex_hyperspeed: 'Active: Apex HyperSpeed (600+ FPS)',
-          potato_2gb: 'Active: Potato 2-3GB Mode (60 FPS)',
+          potato_2gb: 'Active: 3-4GB RAM & Cool Mode (60-75 FPS)',
           pvp_competitive: 'Active: Competitive PvP (Zero-Latency)',
           cinematic_shaders: 'Active: Cinematic Shaders (Iris)'
         };
@@ -3279,31 +3751,94 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function renderInstallationsManagerList() {
+    const latestRel = versionsData.latest?.release || '1.21.11';
+    const latestSnap = versionsData.latest?.snapshot || latestRel;
+    const hideDefaults = Boolean(settings.hideDefault);
+
+    // Update default rows dynamically instead of showing stale hardcoded strings
+    const rowSnap = document.getElementById('inst-row-latest-snapshot');
+    const subSnap = document.getElementById('inst-row-snapshot-sub');
+    if (rowSnap) {
+      rowSnap.style.display = hideDefaults ? 'none' : 'flex';
+      rowSnap.classList.toggle('active', activeInstallationId === 'latest-snapshot');
+      if (subSnap) subSnap.textContent = `Minecraft ${latestSnap} • Latest Snapshot (Vanilla)`;
+      rowSnap.onclick = () => {
+        window.soundEngine?.playClick();
+        setActiveInstallation('latest-snapshot', latestSnap, `Minecraft ${latestSnap} • Snapshot`, null, true);
+        renderInstallationsManagerList();
+      };
+    }
+
+    const rowRel = document.getElementById('inst-row-latest-release');
+    const subRel = document.getElementById('inst-row-release-sub');
+    if (rowRel) {
+      rowRel.style.display = hideDefaults ? 'none' : 'flex';
+      rowRel.classList.toggle('active', activeInstallationId === 'latest-release');
+      if (subRel) subRel.textContent = `Minecraft ${latestRel} • Latest Official Release (Vanilla)`;
+      rowRel.onclick = () => {
+        window.soundEngine?.playClick();
+        setActiveInstallation('latest-release', latestRel, `Minecraft ${latestRel} • Vanilla`, null, true);
+        renderInstallationsManagerList();
+      };
+    }
+
     const container = document.getElementById('inst-custom-rows');
     if (!container) return;
 
-    container.innerHTML = '';
+    const sortedList = getSortedCustomInstallations();
+    const frag = document.createDocumentFragment();
 
-    customInstallations.forEach((item) => {
+    if (sortedList.length === 0) {
+      const emptyNote = document.createElement('div');
+      emptyNote.style.cssText = 'padding: 18px; text-align: center; opacity: 0.78; font-size: 13px; border: 1px dashed rgba(15,23,42,0.18); border-radius: 12px; margin-top: 8px;';
+      emptyNote.innerHTML = 'No custom installations created yet. Click <strong>+ New Installation</strong> above to create a Fabric, Forge, NeoForge, Quilt, or Vanilla profile.';
+      frag.appendChild(emptyNote);
+      container.replaceChildren(frag);
+      return;
+    }
+
+    sortedList.forEach((item) => {
+      const installedLocally = isProfileLocallyInstalled(item);
+      const isSelected = activeInstallationId === item.id;
+      const friendlyLabel = formatFriendlyVersionLabel(item);
       const card = document.createElement('div');
-      card.className = 'inst-row-card';
+      card.className = `inst-row-card ${isSelected ? 'active' : ''}`;
       card.innerHTML = `
         <div class="inst-row-left">
           <img class="inst-row-icon" src="assets/cube.svg" alt="Cube"/>
           <div>
-            <div class="inst-row-title">${item.name || item.id}</div>
-            <div class="inst-row-sub">${item.displayName || item.version} ${item.gameDir ? `• [Separate Folder]` : ''}</div>
+            <div class="inst-row-title">${item.name || friendlyLabel} ${isSelected ? '<span style="font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(14,165,233,0.18); color: #0284c7; margin-left: 6px;">ACTIVE</span>' : ''}</div>
+            <div class="inst-row-sub">${friendlyLabel} ${installedLocally ? '• ✓ Installed' : '• Auto-install on Play'} ${item.gameDir ? '• [Separate Folder]' : ''}</div>
           </div>
         </div>
-        <div style="display: flex; gap: 8px;">
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <button class="inst-menu-btn btn-select-row" title="Select Installation" style="font-size: 11px; font-weight: 700; padding: 4px 10px; width: auto;">
+            ${isSelected ? 'Selected' : 'Select'}
+          </button>
+          <button class="inst-menu-btn btn-folder-row" title="Open Instance Folder">
+            <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+          </button>
           <button class="inst-menu-btn btn-edit-row" title="Edit Installation">
-            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
           </button>
           <button class="inst-menu-btn btn-delete-row" title="Delete Installation" style="color: #ef4444;">
-            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+            <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
           </button>
         </div>
       `;
+
+      card.querySelector('.btn-select-row')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.soundEngine?.playClick();
+        setActiveInstallation(item.id, item.displayName || item.version, item.name || friendlyLabel, item.gameDir || null, true);
+        renderInstallationsManagerList();
+      });
+
+      card.querySelector('.btn-folder-row')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.soundEngine?.playClick();
+        api.openInstanceFolder?.(item.gameDir || null);
+      });
 
       card.querySelector('.btn-edit-row')?.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3316,11 +3851,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
 
       card.addEventListener('click', () => {
-        openEditInstallationModal(item);
+        window.soundEngine?.playClick();
+        setActiveInstallation(item.id, item.displayName || item.version, item.name || friendlyLabel, item.gameDir || null, true);
+        renderInstallationsManagerList();
       });
 
-      container.appendChild(card);
+      frag.appendChild(card);
     });
+
+    container.replaceChildren(frag);
   }
 
   async function deleteInstallationById(instId, instName) {
@@ -3336,8 +3875,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await api.saveSettings(settings);
 
     if (activeInstallationId === instId) {
-      const latestRel = versionsData.latest?.release || '26.3';
-      setActiveInstallation('latest-release', latestRel, `Latest Release (${latestRel})`, null);
+      const latestRel = versionsData.latest?.release || '1.21.11';
+      setActiveInstallation('latest-release', latestRel, `Minecraft ${latestRel} • Vanilla`, null, true);
     }
 
     renderSidebarInstallations();
@@ -3362,17 +3901,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
       let versions = [];
-      if (loaderType === 'fabric' || loaderType === 'quilt') {
+      if (loaderType === 'fabric' || loaderType === 'quilt' || loaderType === 'forge' || loaderType === 'neoforge') {
         versions = await api.getLoaderVersions(loaderType, gameVer);
       }
 
       if (!versions || versions.length === 0) {
         if (loaderType === 'fabric') {
-          versions = ['0.20.1', '0.16.10', '0.16.9', '0.16.8', '0.16.7', '0.16.5', '0.15.11'];
+          versions = ['0.16.10', '0.16.9', '0.16.8', '0.16.7', '0.15.11'];
         } else if (loaderType === 'quilt') {
-          versions = ['0.27.1', '0.26.1', '0.25.0', '0.24.0'];
+          versions = ['0.27.1', '0.26.1', '0.25.0'];
         } else {
-          versions = ['latest', 'recommended'];
+          versions = ['latest'];
         }
       }
 
@@ -3380,7 +3919,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       versions.forEach((v, idx) => {
         const opt = document.createElement('option');
         opt.value = v;
-        opt.textContent = idx === 0 ? `${v} (Latest)` : v;
+        opt.textContent = idx === 0 && v !== 'latest' ? `${v} (Latest)` : v;
         loaderSelect.appendChild(opt);
       });
 
@@ -3391,11 +3930,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (e) {
       console.warn('Failed to populate loader versions:', e);
-      loaderSelect.innerHTML = `
-        <option value="0.20.1">0.20.1 (Latest)</option>
-        <option value="0.16.10">0.16.10</option>
-        <option value="0.16.9" selected>0.16.9</option>
-      `;
+      loaderSelect.innerHTML = '<option value="latest">latest (Auto)</option>';
     }
   }
 
@@ -3410,23 +3945,57 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const nameInput = document.getElementById('modal-inst-name');
     const mcVerSelect = document.getElementById('modal-inst-mcver-select');
+    const checkShowSnaps = document.getElementById('modal-inst-show-snapshots');
     const checkSeparateDir = document.getElementById('modal-separate-dir');
     const inputGameDir = document.getElementById('modal-game-dir');
+    const ramInput = document.getElementById('modal-inst-ram');
+    const jvmSelect = document.getElementById('modal-inst-jvm-profile');
 
-    const activeLoader = data ? (data.loader || 'fabric') : 'fabric';
-    const chosenVer = data ? (data.version || '1.21.4') : (versionsData.latest?.release || '26.3');
-    const chosenLoaderVer = data ? (data.loaderVersion || '0.16.9') : null;
+    const activeLoader = data ? (data.loader || 'vanilla') : 'fabric';
+    const chosenVer = data ? (data.version || versionsData.latest?.release || '1.21.11') : (versionsData.latest?.release || '1.21.11');
+    const chosenLoaderVer = data ? (data.loaderVersion || null) : null;
+
+    const verMeta = (versionsData.versions || []).find((v) => v.id === chosenVer);
+    const shouldShowSnaps = Boolean(verMeta && verMeta.type === 'snapshot');
+    if (checkShowSnaps) {
+      checkShowSnaps.checked = shouldShowSnaps;
+      checkShowSnaps.onchange = () => {
+        populateInstallationMcVersionSelect(checkShowSnaps.checked);
+        const curLoader = document.querySelector('.loader-pills .loader-pill.active')?.dataset.loader || 'vanilla';
+        if (mcVerSelect) populateLoaderVersionsDropdown(mcVerSelect.value, curLoader);
+      };
+    }
+
+    populateInstallationMcVersionSelect(shouldShowSnaps);
+    if (mcVerSelect) {
+      if (!Array.from(mcVerSelect.options).some((o) => o.value === chosenVer)) {
+        const extraOpt = document.createElement('option');
+        extraOpt.value = chosenVer;
+        extraOpt.textContent = chosenVer;
+        mcVerSelect.prepend(extraOpt);
+      }
+      mcVerSelect.value = chosenVer;
+    }
+
+    if (inputGameDir) inputGameDir.dataset.customBrowsed = (data && data.gameDir) ? '1' : '0';
+
+    const safeDefaultRam = settings.maxRam || systemInfo?.recommendedRAM || 1536;
+    if (ramInput && systemInfo?.totalMB) {
+      ramInput.max = String(Math.max(1536, Math.floor(systemInfo.totalMB * 0.72)));
+    }
 
     if (data) {
-      if (nameInput) nameInput.value = data.name || data.id || 'Custom Installation';
-      if (mcVerSelect) mcVerSelect.value = chosenVer;
-      if (checkSeparateDir) checkSeparateDir.checked = Boolean(data.useSeparateDir);
+      if (nameInput) nameInput.value = data.name || formatFriendlyVersionLabel(data) || 'Custom Installation';
+      if (checkSeparateDir) checkSeparateDir.checked = Boolean(data.useSeparateDir || data.gameDir);
       if (inputGameDir) inputGameDir.value = data.gameDir || 'Use default minecraft folder';
+      if (ramInput) ramInput.value = data.ram || safeDefaultRam;
+      if (jvmSelect) jvmSelect.value = data.fpsProfile || settings.fpsProfile || 'potato_2gb';
     } else {
-      if (nameInput) nameInput.value = 'New Installation';
-      if (mcVerSelect) mcVerSelect.value = chosenVer;
+      if (nameInput) nameInput.value = '';
       if (checkSeparateDir) checkSeparateDir.checked = false;
       if (inputGameDir) inputGameDir.value = 'Use default minecraft folder';
+      if (ramInput) ramInput.value = safeDefaultRam;
+      if (jvmSelect) jvmSelect.value = settings.fpsProfile || 'potato_2gb';
     }
 
     // Set loader pills
@@ -3435,13 +4004,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       pill.onclick = () => {
         document.querySelectorAll('.loader-pills .loader-pill').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        populateLoaderVersionsDropdown(mcVerSelect ? mcVerSelect.value : '26.3', pill.dataset.loader);
+        populateLoaderVersionsDropdown(mcVerSelect ? mcVerSelect.value : (versionsData.latest?.release || '1.21.11'), pill.dataset.loader);
       };
     });
 
     if (mcVerSelect) {
       mcVerSelect.onchange = () => {
-        const curLoader = document.querySelector('.loader-pills .loader-pill.active')?.dataset.loader || 'fabric';
+        const curLoader = document.querySelector('.loader-pills .loader-pill.active')?.dataset.loader || 'vanilla';
         populateLoaderVersionsDropdown(mcVerSelect.value, curLoader);
       };
     }
@@ -3453,11 +4022,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 8. Launcher Settings View - Complete ApexFPS and Performance Binding
   // =========================================================
-  // Controls View & Keybindings Editor (PC & Mobile)
+  // Controls View & Keybindings Editor (Desktop options.txt)
   // =========================================================
   let currentKeybinds = {};
-  let currentMobileLayout = {};
   let activeRebindKey = null;
+  let ignoreNextMouseBind = false;
 
   const KEY_LABELS = {
     'key_key.forward': 'Walk Forward',
@@ -3495,28 +4064,64 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function jsKeyToMinecraftKey(e) {
-    if (e.code === 'Space') return 'key.keyboard.space';
-    if (e.code === 'ShiftLeft') return 'key.keyboard.left.shift';
-    if (e.code === 'ShiftRight') return 'key.keyboard.right.shift';
-    if (e.code === 'ControlLeft') return 'key.keyboard.left.control';
-    if (e.code === 'ControlRight') return 'key.keyboard.right.control';
-    if (e.code === 'AltLeft') return 'key.keyboard.left.alt';
-    if (e.code === 'Tab') return 'key.keyboard.tab';
-    if (e.code === 'Escape') return 'key.keyboard.escape';
-    if (e.code.startsWith('Key')) return `key.keyboard.${e.key.toLowerCase()}`;
-    if (e.code.startsWith('Digit')) return `key.keyboard.${e.code.replace('Digit', '')}`;
-    if (e.code.startsWith('F') && !isNaN(e.code.slice(1))) return `key.keyboard.${e.code.toLowerCase()}`;
-    return `key.keyboard.${e.key.toLowerCase()}`;
+    const codeMap = {
+      Space: 'key.keyboard.space',
+      ShiftLeft: 'key.keyboard.left.shift',
+      ShiftRight: 'key.keyboard.right.shift',
+      ControlLeft: 'key.keyboard.left.control',
+      ControlRight: 'key.keyboard.right.control',
+      AltLeft: 'key.keyboard.left.alt',
+      AltRight: 'key.keyboard.right.alt',
+      Tab: 'key.keyboard.tab',
+      Enter: 'key.keyboard.enter',
+      NumpadEnter: 'key.keyboard.keypad.enter',
+      Backspace: 'key.keyboard.backspace',
+      CapsLock: 'key.keyboard.caps.lock',
+      Delete: 'key.keyboard.delete',
+      Insert: 'key.keyboard.insert',
+      Home: 'key.keyboard.home',
+      End: 'key.keyboard.end',
+      PageUp: 'key.keyboard.page.up',
+      PageDown: 'key.keyboard.page.down',
+      ArrowUp: 'key.keyboard.up',
+      ArrowDown: 'key.keyboard.down',
+      ArrowLeft: 'key.keyboard.left',
+      ArrowRight: 'key.keyboard.right',
+      Slash: 'key.keyboard.slash',
+      Backslash: 'key.keyboard.backslash',
+      Comma: 'key.keyboard.comma',
+      Period: 'key.keyboard.period',
+      Semicolon: 'key.keyboard.semicolon',
+      Quote: 'key.keyboard.apostrophe',
+      BracketLeft: 'key.keyboard.left.bracket',
+      BracketRight: 'key.keyboard.right.bracket',
+      Minus: 'key.keyboard.minus',
+      Equal: 'key.keyboard.equal',
+      Backquote: 'key.keyboard.grave.accent'
+    };
+    if (codeMap[e.code]) return codeMap[e.code];
+    if (e.code && e.code.startsWith('Key')) return `key.keyboard.${e.code.slice(3).toLowerCase()}`;
+    if (e.code && e.code.startsWith('Digit')) return `key.keyboard.${e.code.slice(5)}`;
+    if (e.code && /^F\d+$/.test(e.code)) return `key.keyboard.${e.code.toLowerCase()}`;
+    return `key.keyboard.${(e.key || 'unknown').toLowerCase()}`;
+  }
+
+  async function persistKeybindsNow(notify = false) {
+    try {
+      await api.saveControls({ keybinds: currentKeybinds }, activeGameDir);
+      if (notify) {
+        window.toast?.success('Controls Saved', 'Keybindings synced directly to active Minecraft options.txt!');
+      }
+    } catch (err) {
+      window.toast?.error('Save Error', err.message);
+    }
   }
 
   async function loadAndRenderControls() {
     try {
-      const controls = await api.getControls();
+      const controls = await api.getControls(activeGameDir);
       currentKeybinds = controls?.keybinds || {};
-      currentMobileLayout = controls?.mobile || {};
-
       renderKeybindsGrid();
-      renderMobileControls();
     } catch (err) {
       console.warn('Could not load controls:', err);
     }
@@ -3527,57 +4132,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!grid) return;
     grid.innerHTML = '';
 
-    Object.keys(KEY_LABELS).forEach(k => {
+    Object.keys(KEY_LABELS).forEach((k) => {
       const label = KEY_LABELS[k];
       const val = currentKeybinds[k] || 'key.keyboard.none';
 
       const row = document.createElement('div');
       row.className = 'keybind-item-row';
-      row.style.cssText = `
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.04);
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      `;
 
       row.innerHTML = `
-        <span style="font-size: 12px; color: #e2e8f0; font-weight: 500;">${label}</span>
-        <button class="btn-keybind-bind" data-key="${k}" style="min-width: 90px; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 8px; background: rgba(99, 102, 241, 0.25); border: 1px solid rgba(129, 140, 248, 0.4); color: #c7d2fe; cursor: pointer; text-align: center;">
+        <span class="keybind-label-text">${label}</span>
+        <button class="btn-keybind-bind" data-key="${k}">
           ${formatKeyDisplay(val)}
         </button>
       `;
 
       const btn = row.querySelector('.btn-keybind-bind');
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         window.soundEngine?.playClick();
         if (activeRebindKey === k) {
           activeRebindKey = null;
+          btn.classList.remove('listening');
           btn.textContent = formatKeyDisplay(currentKeybinds[k]);
-          btn.style.background = 'rgba(99, 102, 241, 0.25)';
           return;
         }
 
-        document.querySelectorAll('.btn-keybind-bind').forEach(b => {
+        document.querySelectorAll('.btn-keybind-bind').forEach((b) => {
           const keyId = b.dataset.key;
+          b.classList.remove('listening');
           b.textContent = formatKeyDisplay(currentKeybinds[keyId]);
-          b.style.background = 'rgba(99, 102, 241, 0.25)';
         });
 
         activeRebindKey = k;
-        btn.textContent = 'Press a key...';
-        btn.style.background = '#6366f1';
-        btn.style.color = '#fff';
+        ignoreNextMouseBind = true;
+        setTimeout(() => { ignoreNextMouseBind = false; }, 120);
+        btn.classList.add('listening');
+        btn.textContent = 'Press key / click...';
       });
 
       grid.appendChild(row);
     });
   }
 
-  // Global key listener for rebinding
-  window.addEventListener('keydown', (e) => {
+  // Global keyboard listener for rebinding (auto-saves to options.txt)
+  window.addEventListener('keydown', async (e) => {
     if (!activeRebindKey) return;
     e.preventDefault();
     e.stopPropagation();
@@ -3588,62 +4186,42 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentKeybinds[activeRebindKey] = jsKeyToMinecraftKey(e);
     }
 
+    const boundKey = activeRebindKey;
     activeRebindKey = null;
     renderKeybindsGrid();
     window.soundEngine?.playClick();
+    await persistKeybindsNow(false);
+    window.toast?.info('Keybind Updated', `${KEY_LABELS[boundKey] || boundKey} -> ${formatKeyDisplay(currentKeybinds[boundKey])}`);
   });
 
-  function renderMobileControls() {
-    const list = document.getElementById('controls-mobile-buttons-list');
-    const sliderOpacity = document.getElementById('ctrl-slider-opacity');
-    const labelOpacity = document.getElementById('label-ctrl-opacity');
-    const sliderScale = document.getElementById('ctrl-slider-scale');
-    const labelScale = document.getElementById('label-ctrl-scale');
-    const checkVibration = document.getElementById('check-ctrl-vibration');
-    const checkJoystick = document.getElementById('check-ctrl-joystick');
+  // Global mouse button listener for rebinding Left/Right/Middle/Side clicks
+  window.addEventListener('mousedown', async (e) => {
+    if (!activeRebindKey || ignoreNextMouseBind) return;
+    e.preventDefault();
+    e.stopPropagation();
 
-    if (sliderOpacity) {
-      const pct = Math.round((currentMobileLayout.opacity || 0.65) * 100);
-      sliderOpacity.value = pct;
-      if (labelOpacity) labelOpacity.textContent = `${pct}%`;
-    }
+    const mouseMap = {
+      0: 'key.mouse.left',
+      1: 'key.mouse.middle',
+      2: 'key.mouse.right',
+      3: 'key.mouse.4',
+      4: 'key.mouse.5'
+    };
+    const mapped = mouseMap[e.button];
+    if (!mapped) return;
 
-    if (sliderScale) {
-      const scl = Math.round((currentMobileLayout.scale || 1.0) * 100);
-      sliderScale.value = scl;
-      if (labelScale) labelScale.textContent = `${(scl / 100).toFixed(1)}x`;
-    }
+    const boundKey = activeRebindKey;
+    currentKeybinds[boundKey] = mapped;
+    activeRebindKey = null;
+    renderKeybindsGrid();
+    window.soundEngine?.playClick();
+    await persistKeybindsNow(false);
+    window.toast?.info('Mouse Keybind Updated', `${KEY_LABELS[boundKey] || boundKey} -> ${formatKeyDisplay(mapped)}`);
+  }, true);
 
-    if (checkVibration) checkVibration.checked = currentMobileLayout.vibration !== false;
-    if (checkJoystick) checkJoystick.checked = currentMobileLayout.stickType === 'joystick';
-
-    if (!list) return;
-    list.innerHTML = '';
-
-    const buttons = currentMobileLayout.buttons || [];
-    buttons.forEach((btn) => {
-      const item = document.createElement('div');
-      item.style.cssText = `
-        background: rgba(255, 255, 255, 0.04);
-        padding: 8px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      `;
-      item.innerHTML = `
-        <div>
-          <div style="font-size: 11px; font-weight: 600; color: #f1f5f9;">${btn.name}</div>
-          <div style="font-size: 9px; color: #94a3b8;">X: ${btn.xPct}% | Y: ${btn.yPct}%</div>
-        </div>
-        <span style="font-size: 10px; font-weight: 700; background: rgba(99, 102, 241, 0.3); color: #c7d2fe; padding: 2px 6px; border-radius: 4px;">
-          ${btn.label}
-        </span>
-      `;
-      list.appendChild(item);
-    });
-  }
+  window.addEventListener('contextmenu', (e) => {
+    if (activeRebindKey) e.preventDefault();
+  }, true);
 
   function initControlsView() {
     const tabControls = document.getElementById('tab-settings-controls');
@@ -3664,74 +4242,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       loadAndRenderControls();
     });
 
-    // Sub-mode toggle: PC vs Mobile
-    const btnModePc = document.getElementById('btn-ctrl-mode-pc');
-    const btnModeMobile = document.getElementById('btn-ctrl-mode-mobile');
-    const secPc = document.getElementById('controls-pc-section');
-    const secMobile = document.getElementById('controls-mobile-section');
-
-    btnModePc?.addEventListener('click', () => {
-      window.soundEngine?.playClick();
-      btnModePc.classList.add('active');
-      btnModeMobile?.classList.remove('active');
-      if (secPc) secPc.style.display = 'flex';
-      if (secMobile) secMobile.style.display = 'none';
-    });
-
-    btnModeMobile?.addEventListener('click', () => {
-      window.soundEngine?.playClick();
-      btnModeMobile.classList.add('active');
-      btnModePc?.classList.remove('active');
-      if (secPc) secPc.style.display = 'none';
-      if (secMobile) secMobile.style.display = 'flex';
-    });
-
-    // Mobile Slider Listeners
-    const sliderOpacity = document.getElementById('ctrl-slider-opacity');
-    const labelOpacity = document.getElementById('label-ctrl-opacity');
-    sliderOpacity?.addEventListener('input', () => {
-      currentMobileLayout.opacity = sliderOpacity.value / 100;
-      if (labelOpacity) labelOpacity.textContent = `${sliderOpacity.value}%`;
-    });
-
-    const sliderScale = document.getElementById('ctrl-slider-scale');
-    const labelScale = document.getElementById('label-ctrl-scale');
-    sliderScale?.addEventListener('input', () => {
-      currentMobileLayout.scale = sliderScale.value / 100;
-      if (labelScale) labelScale.textContent = `${(sliderScale.value / 100).toFixed(1)}x`;
-    });
-
-    document.getElementById('check-ctrl-vibration')?.addEventListener('change', (e) => {
-      currentMobileLayout.vibration = e.target.checked;
-    });
-
-    document.getElementById('check-ctrl-joystick')?.addEventListener('change', (e) => {
-      currentMobileLayout.stickType = e.target.checked ? 'joystick' : 'dpad';
-    });
-
     // Save Controls
     document.getElementById('btn-save-controls')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
-      try {
-        await api.saveControls({ keybinds: currentKeybinds, mobile: currentMobileLayout });
-        window.toast?.success('Controls Saved', 'Keyboard keybinds and mobile touch layout saved successfully!');
-      } catch (err) {
-        window.toast?.error('Save Error', err.message);
-      }
+      await persistKeybindsNow(true);
     });
 
     // Import from other launchers
     document.getElementById('btn-import-controls')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
       try {
-        const res = await api.importControlsFile();
+        const res = await api.importControlsFile(null, activeGameDir);
         if (res.canceled) return;
         if (res.success) {
           await loadAndRenderControls();
-          const detail = res.type === 'pojav_fcl' 
-            ? `Imported ${res.importedButtonCount} touch buttons from Pojav/FCL layout!`
-            : `Imported ${res.importedCount} keybindings from options.txt!`;
-          window.toast?.success('Controls Imported', detail);
+          window.toast?.success('Controls Imported', `Imported ${res.importedCount} keybindings into options.txt!`);
         } else {
           window.toast?.error('Import Failed', res.error || 'Could not import controls.');
         }
@@ -3744,7 +4269,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('btn-export-controls')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
       try {
-        const res = await api.exportControlsFile();
+        const res = await api.exportControlsFile(null, activeGameDir);
         if (res.canceled) return;
         if (res.success) {
           window.toast?.success('Backup Exported', 'Controls configuration backup exported successfully!');
@@ -3757,11 +4282,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Reset Controls Defaults
     document.getElementById('btn-reset-controls')?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
-      if (confirm('Reset all keyboard keybinds and mobile touch controls to factory defaults?')) {
-        await api.resetControls();
-        await loadAndRenderControls();
-        window.toast?.info('Controls Reset', 'All keybindings restored to defaults.');
-      }
+      await api.resetControls(activeGameDir);
+      await loadAndRenderControls();
+      window.toast?.info('Controls Reset', 'All keybindings restored to factory defaults in options.txt.');
     });
   }
 
@@ -3788,7 +4311,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Populate initial settings from persistent storage
     if (selectFpsProfile && settings.fpsProfile) selectFpsProfile.value = settings.fpsProfile;
     if (sliderRam && textRam) {
-      const ramVal = settings.maxRam || 4096;
+      const safeMaxSlider = systemInfo?.totalMB ? Math.max(1536, Math.floor((systemInfo.totalMB * 0.72) / 128) * 128) : 8192;
+      sliderRam.max = String(safeMaxSlider);
+      sliderRam.min = '768';
+      sliderRam.step = '128';
+      const ramVal = Math.min(safeMaxSlider, Math.max(768, settings.maxRam || systemInfo?.recommendedRAM || 1536));
       sliderRam.value = ramVal;
       textRam.textContent = `${ramVal} MB`;
       sliderRam.oninput = () => {
@@ -3811,6 +4338,70 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (checkHideDefault) checkHideDefault.checked = Boolean(settings.hideDefault);
     if (checkShowConsole) checkShowConsole.checked = Boolean(settings.showConsole);
     if (checkNativeTitlebar) checkNativeTitlebar.checked = Boolean(settings.nativeTitlebar);
+
+    // Java Runtime Status Check (8 / 17 / 21 / 25) & 1-Click Auto-Provisioning
+    const badgeJavaStatus = document.getElementById('badge-java-status');
+    const textJavaDesc = document.getElementById('text-java-desc');
+    const btnAutoInstallJava = document.getElementById('btn-auto-install-java');
+
+    async function updateJavaStatus() {
+      if (!badgeJavaStatus || !textJavaDesc) return;
+      try {
+        const javas = (await api.getInstalledJavas()) || [];
+        const majors = Array.from(new Set(javas.map((j) => j.major))).sort((a, b) => b - a);
+        const has25 = majors.some((m) => m >= 25);
+        const has21 = majors.some((m) => m === 21 || m >= 21);
+
+        if (has25 && has21) {
+          const top = javas.find((j) => j.major >= 25) || javas[0];
+          badgeJavaStatus.textContent = `Java ${majors.join(', ')} Ready`;
+          badgeJavaStatus.style.background = 'rgba(34, 197, 94, 0.15)';
+          badgeJavaStatus.style.color = '#4ade80';
+          textJavaDesc.textContent = `Detected runtimes: Java ${majors.join(', ')} (${top.vendor}). Auto-matches Java 25 for 26.x, Java 21 for 1.21.x, Java 17 for 1.18-1.20.4, and Java 8 for 1.8.9-1.16.5.`;
+          if (btnAutoInstallJava) btnAutoInstallJava.style.display = 'none';
+        } else {
+          const missing = [];
+          if (!has25) missing.push(25);
+          if (!majors.includes(21)) missing.push(21);
+          badgeJavaStatus.textContent = majors.length ? `Java ${majors.join(', ')} (+Needs ${missing.join('/')})` : 'Java Missing';
+          badgeJavaStatus.style.background = 'rgba(234, 179, 8, 0.16)';
+          badgeJavaStatus.style.color = '#facc15';
+          textJavaDesc.textContent = `Missing OpenJDK ${missing.join(' & ')} for modern MC (1.21+ / 26.x). Auto-downloads automatically on launch or click below.`;
+          if (btnAutoInstallJava) {
+            btnAutoInstallJava.style.display = 'flex';
+            btnAutoInstallJava.disabled = false;
+            btnAutoInstallJava.innerHTML = `<span>Auto-Install Java ${missing.join(' & ')}</span>`;
+          }
+        }
+      } catch (e) {
+        badgeJavaStatus.textContent = 'Check Failed';
+      }
+    }
+
+    updateJavaStatus();
+
+    btnAutoInstallJava?.addEventListener('click', async () => {
+      btnAutoInstallJava.disabled = true;
+      window.toast?.info('Downloading Java Runtimes', 'Fetching official Adoptium OpenJDK runtimes (21 & 25) for Windows...');
+      try {
+        const javas = (await api.getInstalledJavas()) || [];
+        const majors = javas.map((j) => j.major);
+        if (!majors.includes(21)) {
+          btnAutoInstallJava.innerHTML = '<span>Downloading OpenJDK 21...</span>';
+          await api.ensureJavaRuntime(21);
+        }
+        if (!majors.some((m) => m >= 25)) {
+          btnAutoInstallJava.innerHTML = '<span>Downloading OpenJDK 25...</span>';
+          await api.ensureJavaRuntime(25);
+        }
+        window.toast?.success('Java Runtimes Ready', 'OpenJDK 21 & 25 installed! All Minecraft versions 1.8.9 through 26.x+ are ready to launch.');
+        updateJavaStatus();
+      } catch (err) {
+        window.toast?.error('Java Download Error', err.message);
+        btnAutoInstallJava.disabled = false;
+        btnAutoInstallJava.innerHTML = '<span>Retry Auto-Install Java</span>';
+      }
+    });
 
     // Tabs switching (General vs Controls vs About)
     const tabGeneral = document.getElementById('tab-settings-general');
@@ -3863,8 +4454,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnSaveSettings?.addEventListener('click', async () => {
       window.soundEngine?.playClick();
 
-      settings.fpsProfile = selectFpsProfile?.value || 'zgc_generational';
-      settings.maxRam = parseInt(sliderRam?.value || '4096', 10);
+      settings.fpsProfile = selectFpsProfile?.value || systemInfo?.recommendedEngine || 'potato_2gb';
+      settings.maxRam = parseInt(sliderRam?.value || String(systemInfo?.recommendedRAM || 1536), 10);
+      settings.minRam = Math.min(settings.minRam || 1024, settings.maxRam);
       settings.allowXmx = checkAllowXmx ? checkAllowXmx.checked : true;
       settings.useDedicatedGpu = checkDedicatedGpu ? checkDedicatedGpu.checked : true;
       settings.discordRpc = checkDiscordRpc ? checkDiscordRpc.checked : true;
@@ -3882,6 +4474,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (checkNativeTitlebar) settings.nativeTitlebar = checkNativeTitlebar.checked;
 
       await api.saveSettings(settings);
+      renderSidebarInstallations();
+      renderInstallationsManagerList();
       window.toast?.success('Settings Saved', 'ApexFPS optimizations and preferences saved.');
       showView(viewHome);
     });
@@ -3901,15 +4495,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnPlayGame.querySelector('.play-main-text').textContent = 'LAUNCHING...';
     window.soundEngine?.playClick();
 
-    window.toast?.info('Starting Minecraft', `Launching ${activeVersionString} with ApexFPS engine...`);
+    window.toast?.info('Starting Minecraft', `Launching ${formatFriendlyVersionLabel(activeVersionString, activeVersionString)} with ApexFPS engine...`);
 
     try {
+      const activeInst = customInstallations.find((i) => i.id === activeInstallationId);
+      if (activeInst) {
+        activeInst.lastPlayed = Date.now();
+        settings.installations = customInstallations;
+        api.saveSettings(settings).catch(() => {});
+      }
+      const launchFpsProfile = activeInst?.fpsProfile || settings.fpsProfile || systemInfo?.recommendedEngine || 'potato_2gb';
+      const launchMaxRam = activeInst?.ram || settings.maxRam || systemInfo?.recommendedRAM || 1536;
+
       await api.launchGame({
         version: activeVersionString,
         gameDir: activeGameDir,
-        fpsProfile: settings.fpsProfile || 'zgc_generational',
-        minRam: settings.minRam || 2048,
-        maxRam: settings.maxRam || 4096,
+        fpsProfile: launchFpsProfile,
+        minRam: Math.min(settings.minRam || 1024, launchMaxRam),
+        maxRam: launchMaxRam,
         useDedicatedGpu: settings.useDedicatedGpu !== false,
         dnsOverride: settings.dnsOverride !== false,
         allowXmx: settings.allowXmx !== false

@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIDUIT Launcher 1.1.0</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="shortcut icon" href="assets/icon.ico">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -142,7 +144,7 @@
         <div class="sidebar-bottom">
           <button id="btn-play-game" class="btn-play-rectangular" title="Launch Minecraft">
             <span class="play-main-text">PLAY</span>
-            <span id="play-selected-version-text" class="play-sub-text">fabric-loader-0.18.4-1.21.11</span>
+            <span id="play-selected-version-text" class="play-sub-text">Loading version...</span>
           </button>
         </div>
       </aside>
@@ -339,28 +341,28 @@
 
             <div id="inst-real-container" style="display: none;">
               <!-- Latest Snapshot -->
-              <div class="inst-row-card" data-ver="latest-snapshot">
+              <div id="inst-row-latest-snapshot" class="inst-row-card" data-ver="latest-snapshot" title="Click to select Latest Snapshot">
                 <div class="inst-row-left">
                   <img class="inst-row-icon" src="assets/dirt.svg" alt="Snapshot"/>
                   <div>
                     <div class="inst-row-title">Latest Snapshot</div>
-                    <div class="inst-row-sub">Snapshot 24w40a</div>
+                    <div id="inst-row-snapshot-sub" class="inst-row-sub">Loading...</div>
                   </div>
                 </div>
               </div>
 
               <!-- Latest Release -->
-              <div class="inst-row-card" data-ver="latest-release">
+              <div id="inst-row-latest-release" class="inst-row-card" data-ver="latest-release" title="Click to select Latest Release">
                 <div class="inst-row-left">
                   <img class="inst-row-icon" src="assets/grass.svg" alt="Release"/>
                   <div>
                     <div class="inst-row-title">Latest Release</div>
-                    <div class="inst-row-sub">Release 1.21.1</div>
+                    <div id="inst-row-release-sub" class="inst-row-sub">Loading...</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Custom Profiles (e.g. release 1.21.11 fabric-loader-0.18.4) -->
+              <!-- Custom Profiles (populated dynamically from saved & local installations) -->
               <div id="inst-custom-rows"></div>
             </div>
           </div>
@@ -379,7 +381,7 @@
                 </div>
                 <div class="apex-suite-title">ApexFPS Double Engine Suite (Sodium + FerriteCore + Lithium)</div>
                 <div class="apex-suite-sub">
-                  Doubles raw FPS (400 avg -> 600-800+ FPS) • Low-Spec 2-3GB RAM PC mode (solid 60 FPS on budget laptops)
+                  Doubles raw FPS (400 avg -> 600-800+ FPS) • 3-4GB RAM &amp; Cool Laptop Mode (60-75 FPS, zero overheating)
                 </div>
               </div>
               <div class="apex-suite-actions">
@@ -387,9 +389,9 @@
                   <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                   <span>1-Click Double FPS</span>
                 </button>
-                <button id="btn-toggle-lowspec-mode" class="btn-apex-secondary" title="Locks heap memory, optimizes options.txt, and enables 60 FPS mode for 2-3GB PCs">
+                <button id="btn-toggle-lowspec-mode" class="btn-apex-secondary" title="Optimizes RAM (1.25-1.5GB safe heap), limits CPU/GPU thermals, and prevents stuttering on 3-4GB laptops">
                   <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M6 4h12v16H6zm2 3v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm6-8v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM4 2h16v20H4z"/></svg>
-                  <span>2-3GB Low-Spec Mode</span>
+                  <span>3-4GB Cool Mode</span>
                 </button>
               </div>
             </div>
@@ -429,6 +431,9 @@
               </select>
               <button id="btn-content-search" class="btn-inst-action" style="padding: 8px 16px;">
                 <span>Search</span>
+              </button>
+              <button id="btn-view-installed-mods" class="btn-inst-action" style="padding: 8px 14px; background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #0284c7;" title="View, enable, disable, or delete mods installed in the active instance">
+                <span>Installed Mods</span>
               </button>
             </div>
 
@@ -498,7 +503,7 @@
               <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
               <span>Back to Launcher</span>
             </button>
-            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Launcher Settings</div>
+            <div style="font-size: 13px; font-weight: 700; color: #0369a1; text-transform: uppercase; letter-spacing: 0.5px;">Launcher Settings</div>
           </div>
 
           <!-- Top Tabs with Sliding Glider Track -->
@@ -597,13 +602,16 @@
                 <div class="settings-row">
                   <span class="settings-row-label">ApexFPS JVM Optimization Engine</span>
                   <select id="setting-fps-profile" class="settings-select" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
+                    <option value="apex_hyperspeed">Apex HyperSpeed Double FPS (600+ FPS)</option>
                     <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
-                    <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
+                    <option value="potato_2gb">Potato PC 2-3GB RAM Mode (Solid 60 FPS)</option>
                     <option value="pvp_competitive">Competitive PvP Low-Latency</option>
+                    <option value="cinematic_shaders">Cinematic Shaders Engine (Ultra Iris)</option>
+                    <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
                     <option value="potato_pc">Low-End PC &amp; Budget RAM Saver</option>
                     <option value="shenandoah">Shenandoah Ultra-Concurrent GC</option>
                   </select>
-                  <span class="settings-row-desc">Generational ZGC sub-millisecond GC completely eliminates micro-stutters and frame drops.</span>
+                  <span class="settings-row-desc">Matches VIDUIT Apex Client engines. Applies real JVM flags and in-game options.txt tuning.</span>
                 </div>
 
                 <div class="settings-row">
@@ -631,6 +639,18 @@
                     <span class="checkbox-label-text">Enabled</span>
                   </label>
                   <span class="settings-row-desc">Forces the use of high-performance NVIDIA / AMD GPU on Windows.</span>
+                </div>
+
+                <div class="settings-row" id="setting-java-row" style="padding: 12px; border-radius: 12px; border: 1.5px solid rgba(2, 132, 199, 0.45); margin-top: 10px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="settings-row-label" style="margin: 0; font-weight: 600;">Java Runtimes (Auto-Provisioned 8 / 17 / 21 / 25)</span>
+                    <span id="badge-java-status" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700; border: 1px solid rgba(5, 150, 105, 0.55); color: #047857;">Checking...</span>
+                  </div>
+                  <span id="text-java-desc" class="settings-row-desc" style="display: block; margin-bottom: 8px;">Detecting verified Java 8, 17, 21, and 25 runtimes for all Minecraft versions...</span>
+                  <button id="btn-auto-install-java" type="button" class="btn-save-modal" style="width: 100%; display: none; border: 1.5px solid #0284c7; color: #026aa7; font-size: 12px; padding: 8px;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; margin-right: 6px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                    <span>Auto-Install Missing OpenJDK Runtimes</span>
+                  </button>
                 </div>
               </div>
 
@@ -694,9 +714,9 @@
           <div id="panel-settings-controls" class="settings-about-panel" style="display: none; flex-direction: column; gap: 14px;">
             
             <!-- Controls Actions Row -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: rgba(255, 255, 255, 0.05); padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid rgba(2, 132, 199, 0.45);">
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button id="btn-import-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; background: rgba(99, 102, 241, 0.25); border-color: rgba(129, 140, 248, 0.4); color: #c7d2fe;" title="Import keybindings and layout from other launchers">
+                <button id="btn-import-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; border-color: rgba(2, 132, 199, 0.55); color: #026aa7;" title="Import keybindings from another launcher">
                   <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                   <span>Import from Other Launcher</span>
                 </button>
@@ -704,17 +724,13 @@
                   <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 4v2h14V4H5zm0 10h4v6h6v-6h4l-7-7-7 7z"/></svg>
                   <span>Export Backup</span>
                 </button>
-                <button id="btn-reset-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; color: #f87171;" title="Reset controls to factory defaults">
+                <button id="btn-reset-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; color: #dc2626;" title="Reset controls to factory defaults">
                   <span>Reset Defaults</span>
                 </button>
               </div>
 
               <div style="display: flex; gap: 8px; align-items: center;">
-                <div class="loader-pills" style="margin-bottom: 0;">
-                  <button class="loader-pill active" id="btn-ctrl-mode-pc">PC Keybinds</button>
-                  <button class="loader-pill" id="btn-ctrl-mode-mobile">Mobile Touch Layout</button>
-                </div>
-                <button id="btn-save-controls" class="btn-save-modal" style="margin-top: 0; padding: 7px 18px; font-size: 12px; background: linear-gradient(135deg, #818cf8, #6366f1); border-color: rgba(255, 255, 255, 0.25); color: #fff;">Save Controls</button>
+                <button id="btn-save-controls" class="btn-save-modal" style="margin-top: 0; padding: 7px 18px; font-size: 12px;">Save Controls</button>
               </div>
             </div>
 
@@ -722,8 +738,8 @@
             <div id="controls-pc-section" style="display: flex; flex-direction: column; gap: 14px;">
               <div class="about-card" style="padding: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                  <h4 style="font-size: 14px; font-weight: 700; color: #ffffff;">Keyboard &amp; Mouse Keybindings (Minecraft options.txt)</h4>
-                  <span style="font-size: 11px; color: #94a3b8;">Click any key button and press a new key to rebind</span>
+                  <h4 class="controls-heading" style="font-size: 14px; font-weight: 700;">Keyboard &amp; Mouse Keybindings (Minecraft options.txt)</h4>
+                  <span class="controls-hint" style="font-size: 11px;">Click any key button and press a key or mouse button to rebind (auto-saves to active instance)</span>
                 </div>
                 <div id="controls-keybinds-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px;">
                   <!-- Dynamically populated via JS -->
@@ -753,7 +769,7 @@
               <div class="about-info-card">
                 <span class="about-card-title">Launcher Owner &amp; Creator</span>
                 <span class="about-card-value">James Sonani</span>
-                <span style="font-size: 11px; color: #94a3b8;">Lead Architecture &amp; Game Optimizer</span>
+                <span style="font-size: 11px; color: #334155; font-weight: 600;">Lead Architecture &amp; Game Optimizer</span>
               </div>
 
               <!-- Contact & Email Card -->
@@ -797,9 +813,9 @@
               <div class="about-info-card" style="grid-column: span 2; display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
                 <div>
                   <span class="about-card-title">Community Discord (Collab Partner)</span>
-                  <div style="font-size: 13px; color: #cbd5e1; margin-top: 2px;">Connect with James Sonani &amp; players on Discord (Official Viduit server coming soon): <span style="color: #38bdf8; font-family: var(--font-mono);">https://discord.gg/D32M9KZ6xx</span></div>
+                  <div style="font-size: 13px; color: #0c4a6e; margin-top: 2px;">Connect with James Sonani &amp; players on Discord (Official Viduit server coming soon): <span style="color: #0284c7; font-family: var(--font-mono); font-weight: 700;">https://discord.gg/D32M9KZ6xx</span></div>
                 </div>
-                <button id="btn-about-join-dc" class="btn-email-action" style="background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 8px 16px; font-size: 12px;">
+                <button id="btn-about-join-dc" class="btn-email-action" style="padding: 8px 16px; font-size: 12px;">
                   Join Discord
                 </button>
               </div>
@@ -860,10 +876,17 @@
 
                 <!-- Add & Login New Account Section -->
                 <div style="margin-top: 18px;">
-                  <label class="accounts-section-label">Login as New Cracked Player</label>
-                  <div class="accounts-add-form" style="display: block;">
-                    <input id="input-new-offline-user" class="form-input" type="text" placeholder="Enter player nickname..." maxlength="16" />
-                    <button id="btn-confirm-add-account" class="btn-confirm-add-acc" style="margin-top: 8px;">Login &amp; Switch Account</button>
+                  <label class="accounts-section-label">Create / Login Player Account</label>
+                  <div class="accounts-add-form" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px;">
+                    <input id="input-new-offline-user" class="form-input" type="text" placeholder="Enter nickname (A-Z, 0-9, _)..." maxlength="16" />
+                    <button id="btn-confirm-add-account" class="btn-confirm-add-acc" type="button">Create &amp; Login Offline</button>
+                    <button id="btn-start-ms-login" class="btn-inst-action" type="button" style="justify-content: center; font-size: 12px; padding: 8px 12px;">
+                      <span>Login with Microsoft Account</span>
+                    </button>
+                    <div id="ms-login-box" style="display: none; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(2,132,199,0.45); font-size: 11px;">
+                      <div id="ms-login-status" style="font-weight: 700; margin-bottom: 4px;">Waiting for Microsoft verification...</div>
+                      <div id="ms-login-code" style="font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #0284c7;"></div>
+                    </div>
                   </div>
                 </div>
 
@@ -966,6 +989,10 @@
                     </div>
 
                     <div class="cape-actions-footer">
+                      <div class="skin-input-row" style="margin-bottom: 4px;">
+                        <input id="input-cape-url" class="form-input" type="text" placeholder="Paste custom cape PNG URL..." />
+                        <button id="btn-apply-cape-url" class="btn-apply-small" type="button">Apply</button>
+                      </div>
                       <button id="btn-upload-cape-file" class="btn-upload-action" type="button">
                         <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
                         <span>Upload Custom Cape (.png)</span>
@@ -1059,16 +1086,16 @@
                     <div class="engine-card-top">
                       <span class="engine-title">
                         <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: #34d399; vertical-align: -2px; margin-right: 4px;"><path d="M6 3h12v2H6zm0 16h12v2H6zm-3-8h2v2H3zm16 0h2v2h-2zM6 7h12v10H6z"/></svg>
-                        Potato 2-3GB Mode
+                        3-4GB RAM &amp; Cool Mode
                       </span>
-                      <span class="engine-badge-boost" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">60 FPS (2-3GB RAM)</span>
+                      <span class="engine-badge-boost" style="background: rgba(52, 211, 153, 0.2); color: #047857;">Zero Overheat</span>
                     </div>
                     <p class="engine-desc">
-                      Slashes blockstate RAM by 50-65% using FerriteCore &amp; 0-mipmap footprint. Guarantees 60 FPS on budget laptops and old PCs without crashing!
+                      Caps heap (1.25-1.5GB safe), throttles GC/JIT CPU threads &amp; frames (75 FPS) so 3GB-4GB RAM laptops run smooth with zero overheating or lag.
                     </p>
                     <div class="engine-card-stats">
-                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Runs modern 1.21 on 2GB RAM</span>
-                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Zero OOM Freezes</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #059669; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Safe on 3-4GB RAM PCs</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #059669; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Cool Temps &amp; Zero Swap</span>
                     </div>
                   </div>
 
@@ -1117,8 +1144,8 @@
                   Native In-Game Client &amp; HUD Engine (Meteor Client Style)
                 </span>
                 
-                <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: #cbd5e1; line-height: 1.5;">
-                  <strong style="color: #38bdf8;">Runs 100% Inside Minecraft:</strong> The client HUD and interactive ClickGUI render directly within Minecraft's native OpenGL pipeline. No external desktop windows that get hidden when maximizing or minimizing!
+                <div style="border: 1.5px solid rgba(2, 132, 199, 0.45); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: #044e69; line-height: 1.5;">
+                  <strong style="color: #026aa7;">Runs 100% Inside Minecraft:</strong> The client HUD and interactive ClickGUI render directly within Minecraft's native OpenGL pipeline. No external desktop windows that get hidden when maximizing or minimizing!
                 </div>
 
                 <div class="hotkeys-display-row">
@@ -1148,11 +1175,11 @@
                 </div>
 
                 <div style="margin-top: 10px; display: flex; gap: 8px;">
-                  <button id="btn-open-mods-folder" class="btn-inst-action" style="flex: 1; justify-content: center; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 600; padding: 10px;" title="Open .minecraft/mods folder">
+                  <button id="btn-open-mods-folder" class="btn-inst-action" style="flex: 1; justify-content: center; border: 1.5px solid rgba(2, 132, 199, 0.50); color: #026aa7; font-weight: 700; padding: 10px;" title="Open .minecraft/mods folder">
                     <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; vertical-align: -2px; margin-right: 6px;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
                     <span>Open Mods Folder (.minecraft/mods)</span>
                   </button>
-                  <button id="btn-open-config-folder" class="btn-inst-action" style="padding: 10px 14px; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15);" title="Open .minecraft/config folder">
+                  <button id="btn-open-config-folder" class="btn-inst-action" style="padding: 10px 14px; border: 1.5px solid rgba(2, 132, 199, 0.45); color: #026aa7;" title="Open .minecraft/config folder">
                     <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; vertical-align: -2px;"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                   </button>
                 </div>
@@ -1308,7 +1335,13 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Version</label>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label class="form-label" style="margin: 0;">Version &amp; Modloader</label>
+          <label class="settings-checkbox-item" style="margin: 0; font-size: 11px; gap: 6px;">
+            <input type="checkbox" id="modal-inst-show-snapshots" class="mc-checkbox" />
+            <span class="checkbox-label-text">Show Snapshots</span>
+          </label>
+        </div>
         <!-- Loader Pills matching Screenshot 4 -->
         <div class="loader-pills">
           <button class="loader-pill" data-loader="vanilla">Vanilla</button>
@@ -1320,44 +1353,10 @@
 
         <div class="version-inputs-row">
           <select id="modal-inst-mcver-select" class="form-input" style="flex: 1.2;" title="Minecraft Version" aria-label="Minecraft Version">
-            <option value="26.3" selected>26.3 (Latest Release)</option>
-            <option value="26.4-snapshot-5">26.4-snapshot-5 (Latest Snapshot)</option>
-            <option value="26.2">26.2</option>
-            <option value="26.1.2">26.1.2</option>
-            <option value="26.1.1">26.1.1</option>
-            <option value="26.1">26.1</option>
-            <option value="1.21.11">1.21.11</option>
-            <option value="1.21.10">1.21.10</option>
-            <option value="1.21.9">1.21.9</option>
-            <option value="1.21.8">1.21.8</option>
-            <option value="1.21.7">1.21.7</option>
-            <option value="1.21.6">1.21.6</option>
-            <option value="1.21.5">1.21.5</option>
-            <option value="1.21.4">1.21.4 (Recommended 1.21)</option>
-            <option value="1.21.3">1.21.3</option>
-            <option value="1.21.2">1.21.2</option>
-            <option value="1.21.1">1.21.1</option>
-            <option value="1.21">1.21</option>
-            <option value="1.20.6">1.20.6</option>
-            <option value="1.20.5">1.20.5</option>
-            <option value="1.20.4">1.20.4</option>
-            <option value="1.20.3">1.20.3</option>
-            <option value="1.20.2">1.20.2</option>
-            <option value="1.20.1">1.20.1 (Popular Modpacks)</option>
-            <option value="1.20">1.20</option>
-            <option value="1.19.4">1.19.4</option>
-            <option value="1.18.2">1.18.2</option>
-            <option value="1.16.5">1.16.5 (Classic Modding)</option>
-            <option value="1.12.2">1.12.2 (Classic Forge)</option>
-            <option value="1.8.9">1.8.9 (Competitive PvP)</option>
+            <option value="1.21.11" selected>Loading versions...</option>
           </select>
           <select id="modal-inst-loaderver" class="form-input" style="flex: 1;" title="Loader Version" aria-label="Loader Version">
-            <option value="0.20.1">0.20.1 (Latest)</option>
-            <option value="0.16.10">0.16.10</option>
-            <option value="0.16.9" selected>0.16.9</option>
-            <option value="0.16.7">0.16.7</option>
-            <option value="0.16.5">0.16.5</option>
-            <option value="0.15.11">0.15.11</option>
+            <option value="latest">Latest Recommended</option>
           </select>
         </div>
       </div>
@@ -1387,9 +1386,12 @@
           <div class="form-group" style="margin: 0;">
             <label class="form-label">ApexFPS JVM Optimization Engine</label>
             <select id="modal-inst-jvm-profile" class="settings-select" style="width: 100%;" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
+              <option value="apex_hyperspeed">Apex HyperSpeed Double FPS (600+ FPS)</option>
               <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
-              <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
+              <option value="potato_2gb">Potato PC 2-3GB RAM Mode (Solid 60 FPS)</option>
               <option value="pvp_competitive">Competitive PvP Zero-Lag</option>
+              <option value="cinematic_shaders">Cinematic Shaders Engine (Ultra Iris)</option>
+              <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
               <option value="potato_pc">Potato PC / Low RAM</option>
             </select>
           </div>
@@ -1413,16 +1415,16 @@
        DOWNLOAD COMPATIBILITY SETUP MODAL (Auto vs Manual Choice)
        ========================================================= -->
   <div id="modal-download-compat" class="modal-overlay" style="display: none;" onclick="if(event.target===this){if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{this.classList.remove('active');this.style.display='none';}}">
-    <div class="modal-card" style="max-width: 540px; background: #0f131a; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 16px 40px rgba(0,0,0,0.85);">
-      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 20px;">
+    <div class="modal-card" style="max-width: 540px; border: 1.5px solid rgba(2, 132, 199, 0.55); box-shadow: 0 18px 42px rgba(2, 132, 199, 0.22);">
+      <div class="modal-header" style="flex-direction: row; justify-content: space-between; border-bottom: 1px solid rgba(2, 132, 199, 0.18); padding: 16px 20px; margin-bottom: 0;">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <img id="modal-dl-thumb" src="assets/cube.svg" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #1e293b;" alt="Mod icon" />
+          <img id="modal-dl-thumb" src="assets/cube.svg" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;" alt="Mod icon" />
           <div>
-            <h3 id="modal-dl-title" class="modal-title" style="font-size: 16px; margin: 0; color: #f8fafc;">Install Mod</h3>
-            <span id="modal-dl-author" style="font-size: 11px; color: #94a3b8;">by Author</span>
+            <h3 id="modal-dl-title" class="modal-title" style="font-size: 16px; margin: 0;">Install Mod</h3>
+            <span id="modal-dl-author" style="font-size: 11px; color: #0369a1;">by Author</span>
           </div>
         </div>
-        <button id="btn-close-dl-modal" class="btn-back-to-launcher" title="Back" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+        <button id="btn-close-dl-modal" class="btn-back-to-launcher" style="margin-bottom: 0;" title="Back" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
           <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           <span>Back</span>
         </button>
@@ -1430,15 +1432,15 @@
 
       <div class="modal-body" style="padding: 20px;">
         <!-- Auto-Select Tick Checkbox -->
-        <div style="background: rgba(15, 23, 42, 0.7); padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35);">
+        <div style="background: rgba(255, 255, 255, 0.58); padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(2, 132, 199, 0.35);">
           <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none;">
-            <input type="checkbox" id="chk-dl-auto-detect" checked style="width: 20px; height: 20px; accent-color: #38bdf8; cursor: pointer; margin-top: 2px;" />
+            <input type="checkbox" id="chk-dl-auto-detect" checked class="mc-checkbox" style="margin-top: 2px;" />
             <div style="flex: 1;">
-              <div style="font-size: 14px; font-weight: 700; color: #f8fafc;">Auto-Detect from Active Profile (Recommended)</div>
-              <div id="dl-auto-profile-desc" style="font-size: 12px; color: #38bdf8; margin-top: 3px; font-weight: 500;">
-                Targeting: Active Profile • Minecraft 1.21.1 • Fabric
+              <div style="font-size: 14px; font-weight: 700; color: #0f172a;">Auto-Detect from Active Profile (Recommended)</div>
+              <div id="dl-auto-profile-desc" style="font-size: 12px; color: #0284c7; margin-top: 3px; font-weight: 600;">
+                Targeting: Active Profile • Minecraft 1.21.11 • Fabric
               </div>
-              <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">
+              <div style="font-size: 11px; color: #334155; margin-top: 4px;">
                 Untick to manually select software loader (Fabric, Forge, etc.) and versions.
               </div>
             </div>
@@ -1446,7 +1448,7 @@
         </div>
 
         <!-- Downward Expandable Manual Setup (Hidden when auto-detect is checked, expands when unchecked) -->
-        <div id="dl-manual-section" style="display: none; margin-top: 16px; background: rgba(0, 0, 0, 0.3); padding: 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08);">
+        <div id="dl-manual-section" style="display: none; margin-top: 14px; background: rgba(255, 255, 255, 0.45); padding: 16px; border-radius: 14px; border: 1px solid rgba(2, 132, 199, 0.25);">
           <div style="font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
             Manual Compatibility Selection
           </div>
@@ -1508,17 +1510,17 @@
         </div>
 
         <!-- Compatibility verification status -->
-        <div id="dl-compat-status-box" style="margin-top: 14px; padding: 10px 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #34d399;">
+        <div id="dl-compat-status-box" style="margin-top: 14px; padding: 10px 12px; background: rgba(220, 252, 231, 0.72); border: 1px solid rgba(22, 163, 74, 0.45); border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #15803d; font-weight: 600;">
           <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor; flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          <span id="dl-compat-status-text">Ready to install matching file for Minecraft 1.21.1 (Fabric)</span>
+          <span id="dl-compat-status-text">Ready to install matching file</span>
         </div>
       </div>
 
-      <div class="modal-footer" style="padding: 16px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
-        <button id="btn-cancel-dl-modal" class="btn-inst-action" style="padding: 8px 16px; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15);" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+      <div class="modal-footer" style="padding: 14px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(2, 132, 199, 0.18);">
+        <button id="btn-cancel-dl-modal" class="btn-modal-cancel" type="button" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
           <span>Cancel</span>
         </button>
-        <button id="btn-confirm-dl-modal" class="btn-inst-action" style="padding: 8px 22px; background: #38bdf8; color: #020617; font-weight: 700;">
+        <button id="btn-confirm-dl-modal" class="btn-save-modal" type="button">
           <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
           <span>Confirm &amp; Install</span>
         </button>
@@ -1572,6 +1574,26 @@
       <div class="logs-modal-footer">
         <div class="logs-footer-tip">Tip: Press Copy Logs if you need assistance on Discord.</div>
         <button id="btn-dismiss-logs-modal" class="btn-save-modal" type="button" style="width: auto; padding: 8px 24px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM INPUT PROMPT MODAL (Electron-safe replacement for window.prompt)
+       ========================================================= -->
+  <div id="modal-custom-prompt" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="width: 440px; max-width: 92vw; border: 1.5px solid rgba(2, 132, 199, 0.65); border-radius: 16px; overflow: hidden;">
+      <div class="modal-header" style="flex-direction: row; justify-content: space-between; border-bottom: 1px solid rgba(2, 132, 199, 0.25); padding: 14px 18px; margin-bottom: 0;">
+        <h3 id="modal-prompt-title" class="modal-title" style="font-size: 15px; margin: 0;">Enter Value</h3>
+        <button id="btn-prompt-close" class="btn-back-to-launcher" type="button" style="margin-bottom: 0; padding: 4px 10px;">Back</button>
+      </div>
+      <div style="padding: 18px;">
+        <label id="modal-prompt-label" class="form-label" style="display: block; margin-bottom: 8px;">Enter details below:</label>
+        <input id="modal-prompt-input" type="text" class="form-input" style="width: 100%;" placeholder="Type here..." />
+      </div>
+      <div class="modal-footer" style="padding: 12px 18px; border-top: 1px solid rgba(2, 132, 199, 0.25); justify-content: flex-end; gap: 8px; margin-top: 0;">
+        <button id="btn-prompt-cancel" class="btn-modal-cancel" type="button">Cancel</button>
+        <button id="btn-prompt-confirm" class="btn-save-modal" type="button">Confirm</button>
       </div>
     </div>
   </div>
