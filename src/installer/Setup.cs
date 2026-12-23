@@ -12,99 +12,215 @@ namespace ViduitLauncherInstaller
 {
     public class InstallerForm : Form
     {
-        private ProgressBar progressBar;
+        private Panel barTrack;
+        private Panel barFill;
         private Label statusLabel;
-        private Label titleLabel;
-        private Label subLabel;
+        private Label pctLabel;
+        private TextBox pathBox;
+        private Button browseButton;
         private Button installButton;
+        private Button cancelButton;
+        private CheckBox desktopCheck;
+        private CheckBox startMenuCheck;
         private CheckBox launchCheck;
-        private string installDir;
 
         public InstallerForm()
         {
             this.Text = "VIDUIT Launcher 1.1.0 Setup";
-            this.Size = new Size(520, 360);
+            this.Size = new Size(580, 420);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
-            this.BackColor = Color.FromArgb(20, 24, 34);
-            this.ForeColor = Color.White;
+            this.BackColor = Color.FromArgb(12, 14, 20);
+            this.ForeColor = Color.FromArgb(245, 247, 255);
             try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch {}
 
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            installDir = Path.Combine(localAppData, "Programs", "VIDUIT_LAUNCHER");
+            string defaultDir = Path.Combine(localAppData, "Programs", "VIDUIT_LAUNCHER");
 
-            titleLabel = new Label()
+            // Top Accent Stripe (matching launcher Cyberpunk theme)
+            Panel topBar = new Panel() { BackColor = Color.FromArgb(5, 217, 232), Location = new Point(0, 0), Size = new Size(580, 3) };
+            this.Controls.Add(topBar);
+
+            // Header Card
+            Panel header = new Panel() { BackColor = Color.FromArgb(20, 24, 34), Location = new Point(0, 3), Size = new Size(580, 92) };
+            header.Controls.Add(new Label()
             {
                 Text = "VIDUIT LAUNCHER",
-                Font = new Font("Segoe UI", 18, FontStyle.Bold),
-                ForeColor = Color.FromArgb(129, 140, 248),
-                Location = new Point(30, 25),
+                Font = new Font("Segoe UI", 19, FontStyle.Bold),
+                ForeColor = Color.FromArgb(252, 238, 10),
+                Location = new Point(28, 16),
                 AutoSize = true
-            };
-            this.Controls.Add(titleLabel);
-
-            subLabel = new Label()
+            });
+            header.Controls.Add(new Label()
             {
-                Text = "The World's Highest-FPS Cracked Minecraft Launcher\nUniversal Skin/Cape Sync • 100% Offline Ready • Zero Restraints",
+                Text = "v1.1.0  •  Windows x64  •  Cracked Sync  •  3-4GB Cool Mode",
                 Font = new Font("Segoe UI", 9.5f),
-                ForeColor = Color.FromArgb(148, 163, 184),
-                Location = new Point(32, 65),
-                Size = new Size(450, 40)
-            };
-            this.Controls.Add(subLabel);
+                ForeColor = Color.FromArgb(147, 160, 184),
+                Location = new Point(30, 54),
+                AutoSize = true
+            });
+            this.Controls.Add(header);
 
-            Label destLabel = new Label()
+            // Install Location Label + TextBox + Browse Button
+            this.Controls.Add(new Label()
             {
-                Text = "Destination Folder: " + installDir,
-                Font = new Font("Segoe UI", 8.5f),
-                ForeColor = Color.FromArgb(100, 116, 139),
-                Location = new Point(32, 120),
-                Size = new Size(450, 20)
-            };
-            this.Controls.Add(destLabel);
+                Text = "INSTALL LOCATION",
+                Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
+                ForeColor = Color.FromArgb(5, 217, 232),
+                Location = new Point(30, 114),
+                AutoSize = true
+            });
 
-            progressBar = new ProgressBar()
+            pathBox = new TextBox()
             {
-                Location = new Point(32, 155),
-                Size = new Size(440, 24),
-                Style = ProgressBarStyle.Continuous,
-                Minimum = 0,
-                Maximum = 100,
-                Value = 0
+                Text = defaultDir,
+                Font = new Font("Segoe UI", 9.5f),
+                BackColor = Color.FromArgb(21, 25, 36),
+                ForeColor = Color.FromArgb(245, 247, 255),
+                BorderStyle = BorderStyle.FixedSingle,
+                Location = new Point(30, 136),
+                Size = new Size(412, 28)
             };
-            this.Controls.Add(progressBar);
+            this.Controls.Add(pathBox);
 
-            statusLabel = new Label()
+            browseButton = new Button()
             {
-                Text = "Ready to install. Click 'Install Now' to proceed.",
-                Font = new Font("Segoe UI", 9),
-                ForeColor = Color.FromArgb(226, 232, 240),
-                Location = new Point(32, 188),
-                Size = new Size(440, 25)
+                Text = "Browse...",
+                Font = new Font("Segoe UI", 9, FontStyle.Bold),
+                BackColor = Color.FromArgb(21, 25, 36),
+                ForeColor = Color.FromArgb(245, 247, 255),
+                FlatStyle = FlatStyle.Flat,
+                Location = new Point(450, 135),
+                Size = new Size(92, 27),
+                Cursor = Cursors.Hand
             };
-            this.Controls.Add(statusLabel);
-
-            launchCheck = new CheckBox()
+            browseButton.FlatAppearance.BorderColor = Color.FromArgb(5, 217, 232);
+            browseButton.FlatAppearance.BorderSize = 1;
+            browseButton.Click += (s, e) =>
             {
-                Text = "Launch VIDUIT Launcher when setup finishes",
+                using (FolderBrowserDialog fbd = new FolderBrowserDialog())
+                {
+                    fbd.Description = "Choose where to install VIDUIT Launcher";
+                    fbd.SelectedPath = pathBox.Text;
+                    if (fbd.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath))
+                    {
+                        string chosen = fbd.SelectedPath;
+                        if (!chosen.EndsWith("VIDUIT_LAUNCHER", StringComparison.OrdinalIgnoreCase))
+                        {
+                            chosen = Path.Combine(chosen, "VIDUIT_LAUNCHER");
+                        }
+                        pathBox.Text = chosen;
+                    }
+                }
+            };
+            this.Controls.Add(browseButton);
+
+            // Options
+            desktopCheck = new CheckBox()
+            {
+                Text = "Create Desktop shortcut",
                 Checked = true,
                 Font = new Font("Segoe UI", 9),
-                ForeColor = Color.FromArgb(203, 213, 225),
-                Location = new Point(32, 225),
+                ForeColor = Color.FromArgb(226, 232, 240),
+                Location = new Point(30, 178),
                 AutoSize = true
             };
+            startMenuCheck = new CheckBox()
+            {
+                Text = "Create Start Menu shortcut",
+                Checked = true,
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(226, 232, 240),
+                Location = new Point(210, 178),
+                AutoSize = true
+            };
+            launchCheck = new CheckBox()
+            {
+                Text = "Launch VIDUIT Launcher after installation",
+                Checked = true,
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(226, 232, 240),
+                Location = new Point(30, 206),
+                AutoSize = true
+            };
+            this.Controls.Add(desktopCheck);
+            this.Controls.Add(startMenuCheck);
             this.Controls.Add(launchCheck);
+
+            // Status & Percentage
+            statusLabel = new Label()
+            {
+                Text = "Ready to install. Choose your folder and click Install.",
+                Font = new Font("Segoe UI", 9),
+                ForeColor = Color.FromArgb(147, 160, 184),
+                Location = new Point(30, 248),
+                Size = new Size(440, 22)
+            };
+            pctLabel = new Label()
+            {
+                Text = "0%",
+                Font = new Font("Consolas", 9.5f, FontStyle.Bold),
+                ForeColor = Color.FromArgb(252, 238, 10),
+                Location = new Point(480, 248),
+                Size = new Size(62, 22),
+                TextAlign = ContentAlignment.MiddleRight
+            };
+            this.Controls.Add(statusLabel);
+            this.Controls.Add(pctLabel);
+
+            // Custom Cyberpunk Progress Bar
+            barTrack = new Panel()
+            {
+                BackColor = Color.FromArgb(21, 25, 36),
+                Location = new Point(30, 276),
+                Size = new Size(512, 12)
+            };
+            barFill = new Panel()
+            {
+                BackColor = Color.FromArgb(5, 217, 232),
+                Location = new Point(0, 0),
+                Size = new Size(0, 12)
+            };
+            barTrack.Controls.Add(barFill);
+            this.Controls.Add(barTrack);
+
+            // Space Info
+            this.Controls.Add(new Label()
+            {
+                Text = "Required space: ~480 MB extracted",
+                Font = new Font("Segoe UI", 8.2f),
+                ForeColor = Color.FromArgb(100, 116, 139),
+                Location = new Point(30, 296),
+                AutoSize = true
+            });
+
+            // Footer Buttons
+            cancelButton = new Button()
+            {
+                Text = "Cancel",
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+                BackColor = Color.FromArgb(21, 25, 36),
+                ForeColor = Color.FromArgb(226, 232, 240),
+                FlatStyle = FlatStyle.Flat,
+                Location = new Point(282, 326),
+                Size = new Size(108, 38),
+                Cursor = Cursors.Hand
+            };
+            cancelButton.FlatAppearance.BorderColor = Color.FromArgb(71, 85, 105);
+            cancelButton.FlatAppearance.BorderSize = 1;
+            cancelButton.Click += (s, e) => this.Close();
+            this.Controls.Add(cancelButton);
 
             installButton = new Button()
             {
-                Text = "Install Now",
+                Text = "INSTALL",
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                BackColor = Color.FromArgb(99, 102, 241),
-                ForeColor = Color.White,
+                BackColor = Color.FromArgb(252, 238, 10),
+                ForeColor = Color.FromArgb(11, 13, 18),
                 FlatStyle = FlatStyle.Flat,
-                Location = new Point(332, 265),
-                Size = new Size(140, 38),
+                Location = new Point(400, 326),
+                Size = new Size(142, 38),
                 Cursor = Cursors.Hand
             };
             installButton.FlatAppearance.BorderSize = 0;
@@ -112,14 +228,38 @@ namespace ViduitLauncherInstaller
             this.Controls.Add(installButton);
         }
 
+        private void SetProgress(int pct, string msg)
+        {
+            if (pct < 0) pct = 0;
+            if (pct > 100) pct = 100;
+            int w = (int)((pct / 100.0) * barTrack.Width);
+            barFill.Width = w;
+            pctLabel.Text = pct + "%";
+            if (!string.IsNullOrEmpty(msg)) statusLabel.Text = msg;
+        }
+
         private async Task StartInstallation()
         {
+            string installDir = (pathBox.Text ?? "").Trim();
+            if (string.IsNullOrEmpty(installDir))
+            {
+                MessageBox.Show("Please select a valid installation folder.", "Setup", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             installButton.Enabled = false;
-            statusLabel.Text = "Preparing installation directory...";
-            progressBar.Value = 10;
+            browseButton.Enabled = false;
+            pathBox.Enabled = false;
+            desktopCheck.Enabled = false;
+            startMenuCheck.Enabled = false;
+            cancelButton.Enabled = false;
+            SetProgress(6, "Preparing installation directory...");
 
             try
             {
+                bool makeDesktop = desktopCheck.Checked;
+                bool makeStart = startMenuCheck.Checked;
+
                 await Task.Run(() =>
                 {
                     if (!Directory.Exists(installDir))
@@ -127,59 +267,45 @@ namespace ViduitLauncherInstaller
                         Directory.CreateDirectory(installDir);
                     }
 
-                    // Extract embedded payload
-                    Invoke(new Action(() => {
-                        statusLabel.Text = "Extracting VIDUIT Launcher binaries...";
-                        progressBar.Value = 35;
-                    }));
+                    Invoke(new Action(() => SetProgress(15, "Extracting VIDUIT Launcher files...")));
 
                     Assembly assembly = Assembly.GetExecutingAssembly();
                     using (Stream stream = assembly.GetManifestResourceStream("app_payload.zip"))
                     {
-                        if (stream != null)
+                        if (stream == null) throw new Exception("Embedded payload missing.");
+                        using (ZipArchive archive = new ZipArchive(stream))
                         {
-                            using (ZipArchive archive = new ZipArchive(stream))
+                            int total = archive.Entries.Count;
+                            int count = 0;
+                            foreach (ZipArchiveEntry entry in archive.Entries)
                             {
-                                int total = archive.Entries.Count;
-                                int count = 0;
-                                foreach (ZipArchiveEntry entry in archive.Entries)
+                                string destPath = Path.Combine(installDir, entry.FullName);
+                                if (string.IsNullOrEmpty(entry.Name))
                                 {
-                                    string destPath = Path.Combine(installDir, entry.FullName);
-                                    if (string.IsNullOrEmpty(entry.Name))
-                                    {
-                                        Directory.CreateDirectory(destPath);
-                                    }
-                                    else
-                                    {
-                                        string dir = Path.GetDirectoryName(destPath);
-                                        if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
-                                        entry.ExtractToFile(destPath, true);
-                                    }
-                                    count++;
-                                    if (count % 25 == 0)
-                                    {
-                                        int pct = 35 + (int)((count / (float)total) * 45);
-                                        Invoke(new Action(() => progressBar.Value = Math.Min(80, pct)));
-                                    }
+                                    Directory.CreateDirectory(destPath);
+                                }
+                                else
+                                {
+                                    string dir = Path.GetDirectoryName(destPath);
+                                    if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                                    entry.ExtractToFile(destPath, true);
+                                }
+                                count++;
+                                if (count % 20 == 0 || count == total)
+                                {
+                                    int pct = 15 + (int)((count / (float)Math.Max(1, total)) * 75);
+                                    Invoke(new Action(() => SetProgress(Math.Min(90, pct), "Installing (" + count + "/" + total + ")...")));
                                 }
                             }
                         }
                     }
 
-                    // Create Desktop Shortcut
-                    Invoke(new Action(() => {
-                        statusLabel.Text = "Creating desktop and start menu shortcuts...";
-                        progressBar.Value = 88;
-                    }));
-
+                    Invoke(new Action(() => SetProgress(94, "Creating shortcuts...")));
                     string exePath = Path.Combine(installDir, "VIDUIT_LAUNCHER.exe");
-                    CreateShortcut(exePath, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "VIDUIT Launcher");
-                    CreateShortcut(exePath, Environment.GetFolderPath(Environment.SpecialFolder.Programs), "VIDUIT Launcher");
+                    if (makeDesktop) CreateShortcut(exePath, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "VIDUIT Launcher");
+                    if (makeStart) CreateShortcut(exePath, Environment.GetFolderPath(Environment.SpecialFolder.Programs), "VIDUIT Launcher");
 
-                    Invoke(new Action(() => {
-                        progressBar.Value = 100;
-                        statusLabel.Text = "Installation complete!";
-                    }));
+                    Invoke(new Action(() => SetProgress(100, "Installation complete!")));
                 });
 
                 if (launchCheck.Checked)
@@ -191,14 +317,19 @@ namespace ViduitLauncherInstaller
                     }
                 }
 
-                MessageBox.Show("VIDUIT Launcher has been installed successfully!\nA shortcut has been added to your Desktop.", "Installation Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("VIDUIT Launcher installed to:\n" + installDir, "Setup Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Installation Error: " + ex.Message, "Setup Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 installButton.Enabled = true;
-                statusLabel.Text = "Installation failed. Please try again.";
+                browseButton.Enabled = true;
+                pathBox.Enabled = true;
+                desktopCheck.Enabled = true;
+                startMenuCheck.Enabled = true;
+                cancelButton.Enabled = true;
+                SetProgress(0, "Installation failed. Please try again.");
             }
         }
 

@@ -1,0 +1,1023 @@
+/* ==========================================================================
+   VIDUIT Launcher — Unified Multi-Theme × Multi-Material Design Engine
+   Themes: Swiss Stone | Cyberpunk | Iron Man | Matte Dark | Cool Slate | Warm Sand
+   Materials: Glassmorphism | Neomorphism | Solidimorphism | Bold (Hard-Edge)
+   ========================================================================== */
+:root {
+  --spring-butter: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --viduit-glass-alpha: 0.20;
+  --viduit-radius-scale: 10px;
+  --viduit-motion-dur: 0.16s;
+
+  /* Default: Swiss Stone */
+  --m-bg-base: #ecece6;
+  --m-bg-deep: #deded6;
+  --m-card-rgb: 255, 255, 255;
+  --m-solid-card: #f7f7f3;
+  --m-ink: #111111;
+  --m-ink-muted: #66665f;
+  --m-accent: #111111;
+  --m-accent-ink: #f7f7f3;
+  --m-play-bg: #dff54c;
+  --m-play-ink: #111111;
+  --m-border: rgba(17, 17, 17, 0.11);
+  --m-border-strong: rgba(17, 17, 17, 0.24);
+  --m-soft: rgba(17, 17, 17, 0.06);
+  --m-neu-light: rgba(255, 255, 255, 0.85);
+  --m-neu-dark: rgba(163, 163, 152, 0.42);
+  --m-clip: none;
+  --m-btn-border-w: 1px;
+  --m-btn-shadow: none;
+  --m-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================== COLOR THEMES =========================== */
+body[data-master-theme="swiss"] {
+  --m-bg-base: #ecece6;
+  --m-bg-deep: #deded6;
+  --m-card-rgb: 255, 255, 255;
+  --m-solid-card: #f7f7f3;
+  --m-ink: #111111;
+  --m-ink-muted: #66665f;
+  --m-accent: #111111;
+  --m-accent-ink: #f7f7f3;
+  --m-play-bg: #dff54c;
+  --m-play-ink: #111111;
+  --m-border: rgba(17, 17, 17, 0.11);
+  --m-border-strong: rgba(17, 17, 17, 0.26);
+  --m-soft: rgba(17, 17, 17, 0.06);
+  --m-neu-light: rgba(255, 255, 255, 0.88);
+  --m-neu-dark: rgba(163, 163, 152, 0.42);
+}
+
+/* Cyberpunk 2077 (Night City Yellow / Cyan / Magenta) */
+body[data-master-theme="cyberpunk"] {
+  --m-bg-base: #0c0e14;
+  --m-bg-deep: #07080d;
+  --m-card-rgb: 20, 24, 34;
+  --m-solid-card: #151924;
+  --m-ink: #f5f7ff;
+  --m-ink-muted: #93a0b8;
+  --m-accent: #fcee0a;
+  --m-accent-ink: #0b0d12;
+  --m-play-bg: #fcee0a;
+  --m-play-ink: #0b0d12;
+  --m-border: rgba(5, 217, 232, 0.28);
+  --m-border-strong: #05d9e8;
+  --m-soft: rgba(255, 42, 109, 0.16);
+  --m-neu-light: rgba(38, 46, 66, 0.72);
+  --m-neu-dark: rgba(0, 0, 0, 0.72);
+  --m-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Iron Man (Stark Crimson / Gold / Arc-Reactor Cyan) */
+body[data-master-theme="ironman"] {
+  --m-bg-base: #13090b;
+  --m-bg-deep: #0b0506;
+  --m-card-rgb: 38, 14, 18;
+  --m-solid-card: #240c10;
+  --m-ink: #fff4e0;
+  --m-ink-muted: #d4a373;
+  --m-accent: #f4b942;
+  --m-accent-ink: #1a090c;
+  --m-play-bg: #56cfe1;
+  --m-play-ink: #06181c;
+  --m-border: rgba(244, 185, 66, 0.30);
+  --m-border-strong: #f4b942;
+  --m-soft: rgba(193, 18, 31, 0.28);
+  --m-neu-light: rgba(68, 22, 28, 0.75);
+  --m-neu-dark: rgba(0, 0, 0, 0.78);
+  --m-clip: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+body[data-master-theme="dark"] {
+  --m-bg-base: #141517;
+  --m-bg-deep: #0d0e10;
+  --m-card-rgb: 30, 32, 36;
+  --m-solid-card: #1e2024;
+  --m-ink: #f2f2ee;
+  --m-ink-muted: #9a9da3;
+  --m-accent: #f2f2ee;
+  --m-accent-ink: #141517;
+  --m-play-bg: #dff54c;
+  --m-play-ink: #111111;
+  --m-border: rgba(255, 255, 255, 0.10);
+  --m-border-strong: rgba(255, 255, 255, 0.28);
+  --m-soft: rgba(255, 255, 255, 0.08);
+  --m-neu-light: rgba(48, 51, 58, 0.72);
+  --m-neu-dark: rgba(0, 0, 0, 0.72);
+}
+
+body[data-master-theme="slate"] {
+  --m-bg-base: #e7ecef;
+  --m-bg-deep: #d5dfe5;
+  --m-card-rgb: 255, 255, 255;
+  --m-solid-card: #f4f7f9;
+  --m-ink: #10202b;
+  --m-ink-muted: #546672;
+  --m-accent: #155e75;
+  --m-accent-ink: #f4f7f9;
+  --m-play-bg: #0e7490;
+  --m-play-ink: #ffffff;
+  --m-border: rgba(16, 32, 43, 0.12);
+  --m-border-strong: rgba(21, 94, 117, 0.42);
+  --m-soft: rgba(21, 94, 117, 0.09);
+  --m-neu-light: rgba(255, 255, 255, 0.9);
+  --m-neu-dark: rgba(154, 174, 186, 0.45);
+}
+
+body[data-master-theme="sand"] {
+  --m-bg-base: #ede6dc;
+  --m-bg-deep: #dfd5c6;
+  --m-card-rgb: 255, 252, 247;
+  --m-solid-card: #f9f5ef;
+  --m-ink: #1e1915;
+  --m-ink-muted: #6e6357;
+  --m-accent: #1e1915;
+  --m-accent-ink: #f9f5ef;
+  --m-play-bg: #e7cf63;
+  --m-play-ink: #1e1915;
+  --m-border: rgba(30, 25, 21, 0.12);
+  --m-border-strong: rgba(30, 25, 21, 0.28);
+  --m-soft: rgba(30, 25, 21, 0.07);
+  --m-neu-light: rgba(255, 252, 247, 0.9);
+  --m-neu-dark: rgba(176, 162, 144, 0.45);
+}
+
+/* =========================== MATERIAL MODES =========================== */
+/* 1. Glassmorphism (Authentic Optical Frosted Glass over Biome Wallpapers!) */
+body[data-surface="glass"] {
+  --m-surface-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(var(--m-card-rgb), var(--viduit-glass-alpha)) 45%,
+    rgba(var(--m-card-rgb), calc(var(--viduit-glass-alpha) + 0.06)) 100%
+  );
+  --m-btn-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(var(--m-card-rgb), calc(var(--viduit-glass-alpha) + 0.04)) 100%
+  );
+  --m-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 12px 34px rgba(0, 0, 0, 0.24);
+  --m-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.14);
+  --m-btn-border-w: 1px;
+}
+body[data-surface="glass"][data-master-theme="cyberpunk"],
+body[data-surface="glass"][data-master-theme="ironman"],
+body[data-surface="glass"][data-master-theme="dark"] {
+  --m-surface-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(var(--m-card-rgb), var(--viduit-glass-alpha)) 48%,
+    rgba(var(--m-card-rgb), calc(var(--viduit-glass-alpha) + 0.12)) 100%
+  );
+  --m-btn-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(var(--m-card-rgb), calc(var(--viduit-glass-alpha) + 0.08)) 100%
+  );
+}
+body[data-surface="glass"] .sidebar,
+body[data-surface="glass"] .titlebar,
+body[data-surface="glass"] .skin-controls-panel,
+body[data-surface="glass"] .skin-options-card,
+body[data-surface="glass"] .skin-avatar-card,
+body[data-surface="glass"] .skinview3d-canvas-box,
+body[data-surface="glass"] .skin-tip-box,
+body[data-surface="glass"] .accounts-left-pane,
+body[data-surface="glass"] .accounts-right-scenery,
+body[data-surface="glass"] .accounts-select-box,
+body[data-surface="glass"] .accounts-add-form,
+body[data-surface="glass"] .content-browser-panel,
+body[data-surface="glass"] .apex-suite-card,
+body[data-surface="glass"] .ram-cleaner-action-box,
+body[data-surface="glass"] .settings-about-panel,
+body[data-surface="glass"] .about-card,
+body[data-surface="glass"] .settings-card,
+body[data-surface="glass"] .settings-row,
+body[data-surface="glass"] #setting-java-row,
+body[data-surface="glass"] .play-bar,
+body[data-surface="glass"] .engine-card,
+body[data-surface="glass"] .inst-row-card,
+body[data-surface="glass"] .module-toggle-item,
+body[data-surface="glass"] .hotkey-item,
+body[data-surface="glass"] .saved-account-card,
+body[data-surface="glass"] .content-card,
+body[data-surface="glass"] .cape-card,
+body[data-surface="glass"] .keybind-item-row,
+body[data-surface="glass"] .skin-tabs-header,
+body[data-surface="glass"] .equipment-toggle-row,
+body[data-surface="glass"] .settings-tabs-header,
+body[data-surface="glass"] .inst-tabs-nav,
+body[data-surface="glass"] .content-tabs-track,
+body[data-surface="glass"] .loader-pills,
+body[data-surface="glass"] .modal-card,
+body[data-surface="glass"] .discord-modal,
+body[data-surface="glass"] .edit-inst-modal,
+body[data-surface="glass"] .logs-modal-card,
+body[data-surface="glass"] .cmd-palette-card,
+body[data-surface="glass"] .nexus-pro-card,
+body[data-surface="glass"] .dl-queue-popover {
+  backdrop-filter: blur(22px) saturate(195%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06) !important;
+  border-top-color: rgba(255, 255, 255, 0.50) !important;
+  border-left-color: rgba(255, 255, 255, 0.36) !important;
+}
+/* Avoid double-frosted muddy opacity on inner rows inside glass panels */
+body[data-surface="glass"] .settings-row .settings-checkbox-item,
+body[data-surface="glass"] .nexus-panel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/* 2. Neomorphism (Soft Extruded Tactile UI — never clipped!) */
+body[data-surface="neumo"] {
+  --m-surface-bg: var(--m-bg-base);
+  --m-btn-bg: var(--m-bg-base);
+  --m-card-shadow: 8px 8px 18px var(--m-neu-dark), -8px -8px 18px var(--m-neu-light);
+  --m-btn-shadow: 4px 4px 9px var(--m-neu-dark), -4px -4px 9px var(--m-neu-light);
+  --m-btn-border-w: 1px;
+  --m-clip: none;
+}
+body[data-surface="neumo"] button:active:not(:disabled),
+body[data-surface="neumo"] .sidebar-item.active,
+body[data-surface="neumo"] .inst-row-card.active {
+  box-shadow: inset 3px 3px 7px var(--m-neu-dark), inset -3px -3px 7px var(--m-neu-light) !important;
+}
+
+/* 3. Solidimorphism (Flat Elevated Matte Blocks — ZERO glassmorphism!) */
+body[data-surface="solid"] {
+  --m-surface-bg: var(--m-solid-card);
+  --m-btn-bg: var(--m-solid-card);
+  --m-card-shadow: 0 3px 0 var(--m-border-strong);
+  --m-btn-shadow: 0 2px 0 var(--m-border-strong);
+  --m-btn-border-w: 1.5px;
+  --m-clip: none;
+}
+
+/* 4. Bold / Neubrutalism (Thick Borders + Hard Offset Shadows — never clipped!) */
+body[data-surface="bold"] {
+  --m-surface-bg: var(--m-solid-card);
+  --m-btn-bg: var(--m-solid-card);
+  --m-card-shadow: 4px 4px 0 var(--m-border-strong);
+  --m-btn-shadow: 2px 2px 0 var(--m-border-strong);
+  --m-btn-border-w: 2px;
+  --m-clip: none;
+}
+body[data-surface="bold"] button:active:not(:disabled) {
+  transform: translate(1px, 1px) !important;
+  box-shadow: 1px 1px 0 var(--m-border-strong) !important;
+}
+
+/* KILL ALL GLASSMORPHISM BLUR whenever Solid, Neumo, or Bold is selected */
+body[data-surface="solid"] *,
+body[data-surface="solid"] *::before,
+body[data-surface="solid"] *::after,
+body[data-surface="neumo"] *,
+body[data-surface="neumo"] *::before,
+body[data-surface="neumo"] *::after,
+body[data-surface="bold"] *,
+body[data-surface="bold"] *::before,
+body[data-surface="bold"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* =========================== BASE LAYOUT =========================== */
+#viduit-aurora-layer { display: none !important; }
+
+body[data-master-theme],
+body[data-master-theme] .app-container {
+  --viduit-accent: var(--m-accent);
+  --viduit-accent-soft: var(--m-soft);
+  --viduit-ink: var(--m-ink);
+  --viduit-ink-muted: var(--m-ink-muted);
+  --viduit-glass-border: var(--m-border);
+  background-color: var(--m-bg-base) !important;
+  background-image: none !important;
+  color: var(--m-ink) !important;
+}
+body[data-master-theme] .app-container {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body[data-master-theme] .bg-stage-overlay {
+  background: var(--m-bg-base) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 0 !important;
+}
+body[data-master-theme="cyberpunk"] .bg-stage-overlay {
+  background:
+    linear-gradient(135deg, rgba(255, 42, 109, 0.12) 0%, transparent 45%),
+    linear-gradient(315deg, rgba(5, 217, 232, 0.12) 0%, transparent 45%),
+    var(--m-bg-base) !important;
+}
+body[data-master-theme="ironman"] .bg-stage-overlay {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(86, 207, 225, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 15% 80%, rgba(193, 18, 31, 0.22) 0%, transparent 46%),
+    var(--m-bg-base) !important;
+}
+
+/* Custom Background Layer (supports built-in presets, URL, or PC image upload) */
+body[data-master-theme].has-custom-bg,
+body[data-master-theme].has-custom-bg .app-container,
+body[data-master-theme].has-custom-bg .bg-stage-overlay,
+body[data-master-theme].has-custom-bg .bg-stage,
+body[data-master-theme].has-custom-bg .main-body {
+  background: transparent !important;
+  background-image: none !important;
+}
+body[data-master-theme].has-custom-bg .bg-stage-overlay {
+  opacity: 0 !important;
+}
+#viduit-custom-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  filter: blur(var(--viduit-bg-blur, 0px));
+  transform: scale(1.03);
+}
+#viduit-custom-bg-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, var(--viduit-bg-dim, 0.25));
+}
+.app-container { position: relative; z-index: 1; }
+.content-area { position: relative; z-index: 2; }
+
+/* Unified Outer Cards & Containers across EVERY screen */
+body[data-master-theme] .sidebar,
+body[data-master-theme] .titlebar,
+body[data-master-theme] .skin-controls-panel,
+body[data-master-theme] .skin-options-card,
+body[data-master-theme] .skin-avatar-card,
+body[data-master-theme] .skinview3d-canvas-box,
+body[data-master-theme] .skin-tip-box,
+body[data-master-theme] .accounts-left-pane,
+body[data-master-theme] .accounts-right-scenery,
+body[data-master-theme] .accounts-select-box,
+body[data-master-theme] .accounts-add-form,
+body[data-master-theme] .content-browser-panel,
+body[data-master-theme] .apex-suite-card,
+body[data-master-theme] .ram-cleaner-action-box,
+body[data-master-theme] .settings-about-panel,
+body[data-master-theme] .about-card,
+body[data-master-theme] .settings-card,
+body[data-master-theme] .play-bar,
+body[data-master-theme] .engine-card,
+body[data-master-theme] .inst-row-card,
+body[data-master-theme] .modal-card,
+body[data-master-theme] .discord-modal,
+body[data-master-theme] .edit-inst-modal,
+body[data-master-theme] .logs-modal-card,
+body[data-master-theme] .cmd-palette-card,
+body[data-master-theme] .nexus-pro-card,
+body[data-master-theme] .dl-queue-popover {
+  background: var(--m-surface-bg) !important;
+  border: var(--m-btn-border-w) solid var(--m-border-strong) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  color: var(--m-ink) !important;
+  box-shadow: var(--m-card-shadow) !important;
+  clip-path: none !important;
+}
+body[data-master-theme] .sidebar {
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+}
+body[data-master-theme] .titlebar {
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Remove double-pill box around settings tabs */
+body[data-master-theme] .settings-tabs-header-wrap {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  clip-path: none !important;
+}
+
+/* Clean, properly padded Form Rows & Sub-Cards (NO clip-path slicing!) */
+body[data-master-theme] .settings-row,
+body[data-master-theme] #setting-java-row {
+  background: var(--m-surface-bg) !important;
+  border: var(--m-btn-border-w) solid var(--m-border) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  color: var(--m-ink) !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+body[data-master-theme] #setting-java-row {
+  border-color: var(--m-border-strong) !important;
+  box-shadow: var(--m-card-shadow) !important;
+}
+body[data-master-theme] #badge-java-status {
+  background: var(--m-soft) !important;
+  border: 1px solid var(--m-border-strong) !important;
+  color: var(--m-accent) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  white-space: nowrap !important;
+}
+
+body[data-master-theme] .accounts-screen-layout,
+body[data-master-theme] .content-area,
+body[data-master-theme] .view-screen,
+body[data-master-theme] .scenery-blur-backdrop {
+  background: transparent !important;
+  color: var(--m-ink) !important;
+}
+body[data-master-theme] .scenery-blur-backdrop {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+body[data-master-theme] .account-card,
+body[data-master-theme] .saved-account-card,
+body[data-master-theme] .content-card,
+body[data-master-theme] .vault-card,
+body[data-master-theme] .cape-card,
+body[data-master-theme] .cape-preset-item,
+body[data-master-theme] .keybind-row,
+body[data-master-theme] .keybind-item-row,
+body[data-master-theme] .hotkey-item,
+body[data-master-theme] .module-toggle-item,
+body[data-master-theme] .about-highlight-item,
+body[data-master-theme] .about-email-row,
+body[data-master-theme] .about-discord-card,
+body[data-master-theme] .user-profile-card,
+body[data-master-theme] .installation-item,
+body[data-master-theme] .settings-checkbox-item {
+  background: var(--m-btn-bg) !important;
+  color: var(--m-ink) !important;
+  border: var(--m-btn-border-w) solid var(--m-border) !important;
+  border-radius: calc(var(--viduit-radius-scale) - 1px) !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+body[data-master-theme] .settings-checkbox-item {
+  padding: 8px 12px !important;
+  align-items: center !important;
+}
+body[data-master-theme] .settings-row .settings-checkbox-item {
+  background: var(--m-soft) !important;
+  border-color: var(--m-border) !important;
+}
+body[data-master-theme] .module-toggle-item,
+body[data-master-theme] .hotkey-item,
+body[data-master-theme] .keybind-item-row {
+  padding: 10px 14px !important;
+}
+body[data-master-theme] .modal-overlay.active,
+body[data-master-theme] .modal-overlay[style*="flex"] {
+  background: rgba(0, 0, 0, 0.52) !important;
+}
+body[data-surface="glass"] .modal-overlay.active,
+body[data-surface="glass"] .modal-overlay[style*="flex"] {
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Global Typography Contrast across EVERY screen */
+body[data-master-theme] h1,
+body[data-master-theme] h2,
+body[data-master-theme] h3,
+body[data-master-theme] h4,
+body[data-master-theme] .account-name,
+body[data-master-theme] .user-name,
+body[data-master-theme] #sidebar-user-name,
+body[data-master-theme] .user-profile-name,
+body[data-master-theme] .checkbox-label-text,
+body[data-master-theme] .module-toggle-label,
+body[data-master-theme] .content-card-title,
+body[data-master-theme] .skin-label,
+body[data-master-theme] .titlebar-title,
+body[data-master-theme] .sidebar-item,
+body[data-master-theme] .inst-name,
+body[data-master-theme] .inst-row-title,
+body[data-master-theme] .settings-section-title,
+body[data-master-theme] .settings-row-label,
+body[data-master-theme] .modal-title,
+body[data-master-theme] .skin-controls-title,
+body[data-master-theme] .engine-title,
+body[data-master-theme] .form-label,
+body[data-master-theme] .accounts-section-label,
+body[data-master-theme] .accent-ink-mono,
+body[data-master-theme] #view-settings div[style*="color: #0369a1"] {
+  color: var(--m-ink) !important;
+}
+body[data-master-theme] .settings-section-title {
+  margin-top: 4px !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 0.02em;
+}
+body[data-master-theme] .accent-ink-mono {
+  color: var(--m-accent) !important;
+  font-weight: 800 !important;
+}
+body[data-master-theme="cyberpunk"] .titlebar-title,
+body[data-master-theme="ironman"] .titlebar-title {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+body[data-master-theme] .content-card-desc,
+body[data-master-theme] .account-sub,
+body[data-master-theme] .brand-light,
+body[data-master-theme] .inst-row-sub,
+body[data-master-theme] .settings-row-desc,
+body[data-master-theme] .muted-ink-caption,
+body[data-master-theme] .muted-ink-body,
+body[data-master-theme] .engine-desc,
+body[data-master-theme] .titlebar-link {
+  color: var(--m-ink-muted) !important;
+}
+
+/* Inputs */
+body[data-master-theme] .form-input,
+body[data-master-theme] .settings-select,
+body[data-master-theme] .content-search-input,
+body[data-master-theme] .nexus-input {
+  background: var(--m-btn-bg) !important;
+  color: var(--m-ink) !important;
+  border: var(--m-btn-border-w) solid var(--m-border-strong) !important;
+  border-radius: calc(var(--viduit-radius-scale) - 2px) !important;
+  box-shadow: none !important;
+  padding: 8px 12px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+}
+
+/* Dropdown <option> contrast fix across ALL dark & light themes */
+body[data-master-theme] select option {
+  background-color: var(--m-solid-card) !important;
+  color: var(--m-ink) !important;
+}
+
+/* ============== SEGMENTED SLIDING TRACKS (UNIFORM, SMOOTH GLIDE!) ============== */
+body[data-master-theme] .skin-tabs-header,
+body[data-master-theme] .equipment-toggle-row,
+body[data-master-theme] .settings-tabs-header,
+body[data-master-theme] .inst-tabs-nav,
+body[data-master-theme] .content-tabs-track,
+body[data-master-theme] .loader-pills {
+  position: relative !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  background: var(--m-surface-bg) !important;
+  border: var(--m-btn-border-w) solid var(--m-border-strong) !important;
+  border-radius: 9999px !important;
+  padding: 4px !important;
+  gap: 2px !important;
+  box-shadow: var(--m-btn-shadow) !important;
+  clip-path: none !important;
+}
+
+body[data-master-theme] .sliding-pill-indicator {
+  background: var(--m-accent) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.16s ease !important;
+}
+
+/* Buttons INSIDE sliding tracks: strictly uniform height/weight/padding, NO borders/boxes! */
+body[data-master-theme] .has-sliding-indicator > button,
+body[data-master-theme] .has-sliding-indicator > .skin-tab-btn,
+body[data-master-theme] .has-sliding-indicator > .btn-equip-toggle,
+body[data-master-theme] .has-sliding-indicator > .loader-pill,
+body[data-master-theme] .has-sliding-indicator > .settings-tab-btn,
+body[data-master-theme] .has-sliding-indicator > .inst-tab-link {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--m-ink-muted) !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  transition: color 0.18s ease !important;
+}
+body[data-master-theme] .has-sliding-indicator > button:hover,
+body[data-master-theme] .has-sliding-indicator > .skin-tab-btn:hover,
+body[data-master-theme] .has-sliding-indicator > .btn-equip-toggle:hover,
+body[data-master-theme] .has-sliding-indicator > .loader-pill:hover,
+body[data-master-theme] .has-sliding-indicator > .settings-tab-btn:hover,
+body[data-master-theme] .has-sliding-indicator > .inst-tab-link:hover {
+  color: var(--m-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body[data-master-theme] .has-sliding-indicator > button.active,
+body[data-master-theme] .has-sliding-indicator > .skin-tab-btn.active,
+body[data-master-theme] .has-sliding-indicator > .btn-equip-toggle.active,
+body[data-master-theme] .has-sliding-indicator > .loader-pill.active,
+body[data-master-theme] .has-sliding-indicator > .settings-tab-btn.active,
+body[data-master-theme] .has-sliding-indicator > .inst-tab-link.active {
+  color: var(--m-accent-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+/* ==================== UNIFORM STANDALONE BUTTONS (NO SIZE JUMPING!) ==================== */
+body[data-master-theme] button:not(.btn-play-rectangular):not(.win-btn):not(.theme-swatch-btn):not(.btn-delete-inst):not(.inst-menu-btn):not(.btn-delete-account):not(.active):not(.btn-save-modal):not(.btn-confirm-add-acc):not(.btn-smart-fix):not(.skin-tab-btn):not(.btn-equip-toggle):not(.loader-pill):not(.settings-tab-btn):not(.inst-tab-link),
+body[data-master-theme] .btn-skin-action,
+body[data-master-theme] .btn-inst-action,
+body[data-master-theme] .btn-upload-action,
+body[data-master-theme] .btn-apply-small,
+body[data-master-theme] .btn-account-logout,
+body[data-master-theme] .btn-modal-cancel,
+body[data-master-theme] .btn-back-to-launcher,
+body[data-master-theme] .btn-card-equip,
+body[data-master-theme] .btn-skin-tool,
+body[data-master-theme] .btn-mini-chip,
+body[data-master-theme] .titlebar-chip-btn,
+body[data-master-theme] .cape-cat-chip:not(.active),
+body[data-master-theme] .log-filter-pill:not(.active),
+body[data-master-theme] .nexus-tab-btn:not(.active),
+body[data-master-theme] .surface-chip-btn:not(.active) {
+  background: var(--m-btn-bg) !important;
+  color: var(--m-ink) !important;
+  border: var(--m-btn-border-w) solid var(--m-border-strong) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  box-shadow: var(--m-btn-shadow) !important;
+  box-sizing: border-box !important;
+  font-weight: 700 !important;
+  clip-path: none !important;
+  transition:
+    transform var(--viduit-motion-dur) var(--spring-butter),
+    background-color var(--viduit-motion-dur) var(--spring-butter),
+    border-color var(--viduit-motion-dur) var(--spring-butter),
+    box-shadow var(--viduit-motion-dur) var(--spring-butter);
+}
+
+/* Fallback for non-sliding tracks */
+body[data-master-theme] .cape-cat-chip,
+body[data-master-theme] .log-filter-pill,
+body[data-master-theme] .nexus-tab-btn,
+body[data-master-theme] .surface-chip-btn {
+  min-height: 32px !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+  font-weight: 700 !important;
+  border-width: var(--m-btn-border-w) !important;
+  border-style: solid !important;
+  clip-path: none !important;
+}
+
+body[data-master-theme] button:not(.btn-play-rectangular):not(.win-btn):not(.active):not(.btn-save-modal):not(.btn-confirm-add-acc):not(.btn-smart-fix):not(.btn-delete-inst):not(.skin-tab-btn):not(.btn-equip-toggle):not(.loader-pill):not(.settings-tab-btn):not(.inst-tab-link):hover {
+  border-color: var(--m-accent) !important;
+  background: var(--m-soft) !important;
+}
+body[data-master-theme] button.active:hover,
+body[data-master-theme] .btn-save-modal:hover,
+body[data-master-theme] .btn-confirm-add-acc:hover,
+body[data-master-theme] .btn-smart-fix:hover {
+  filter: brightness(1.08);
+}
+
+/* Keep tiny icon buttons clean */
+body[data-master-theme] .inst-menu-btn,
+body[data-master-theme] .btn-delete-account {
+  background: transparent !important;
+  color: var(--m-ink-muted) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+body[data-master-theme] .inst-menu-btn:hover,
+body[data-master-theme] .btn-delete-account:hover {
+  color: var(--m-ink) !important;
+  background: var(--m-soft) !important;
+}
+
+/* Active Standalone Buttons & Primary Actions (SAME border width & font weight — zero resize!) */
+body[data-master-theme] .cape-cat-chip.active,
+body[data-master-theme] .log-filter-pill.active,
+body[data-master-theme] .nexus-tab-btn.active,
+body[data-master-theme] .surface-chip-btn.active,
+body[data-master-theme] .btn-save-modal,
+body[data-master-theme] .btn-confirm-add-acc,
+body[data-master-theme] .btn-smart-fix {
+  background: var(--m-accent) !important;
+  color: var(--m-accent-ink) !important;
+  border: var(--m-btn-border-w) solid var(--m-accent) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  box-shadow: var(--m-btn-shadow) !important;
+  font-weight: 700 !important;
+  box-sizing: border-box !important;
+  clip-path: none !important;
+}
+
+body[data-master-theme] .sidebar-item.active,
+body[data-master-theme] .installation-item.active,
+body[data-master-theme] .inst-row-card.active,
+body[data-master-theme] .engine-card.active {
+  background: var(--m-soft) !important;
+  border-color: var(--m-accent) !important;
+}
+
+/* Danger / Delete Buttons */
+body[data-master-theme] .btn-delete-inst {
+  background: rgba(225, 29, 72, 0.16) !important;
+  color: #fb7185 !important;
+  border: var(--m-btn-border-w) solid rgba(225, 29, 72, 0.55) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  clip-path: none !important;
+}
+body[data-master-theme="swiss"] .btn-delete-inst,
+body[data-master-theme="slate"] .btn-delete-inst,
+body[data-master-theme="sand"] .btn-delete-inst {
+  color: #be123c !important;
+}
+
+/* Signature PLAY Button */
+body[data-master-theme] .btn-play-rectangular {
+  background: var(--m-play-bg) !important;
+  color: var(--m-play-ink) !important;
+  border: var(--m-btn-border-w) solid var(--m-border-strong) !important;
+  border-radius: var(--viduit-radius-scale) !important;
+  box-shadow: var(--m-card-shadow) !important;
+  clip-path: none !important;
+}
+body[data-master-theme] .btn-play-rectangular .play-main-text,
+body[data-master-theme] .btn-play-rectangular .play-sub-text {
+  color: var(--m-play-ink) !important;
+  font-weight: 900 !important;
+}
+body[data-master-theme="cyberpunk"] .btn-play-rectangular .play-main-text,
+body[data-master-theme="ironman"] .btn-play-rectangular .play-main-text {
+  letter-spacing: 0.09em;
+}
+body[data-master-theme] .btn-play-rectangular:hover { filter: brightness(0.95); }
+
+button::after, .sidebar-item::after, .engine-card::after, .inst-row-card::after, .viduit-ripple {
+  display: none !important;
+}
+button:active:not(:disabled) { transform: scale(0.975); }
+
+/* Chips & Swatches */
+body[data-master-theme] .health-chip,
+body[data-master-theme] .telemetry-pill {
+  background: var(--m-btn-bg);
+  color: var(--m-ink);
+  border: 1px solid var(--m-border);
+  border-radius: 7px;
+}
+
+.theme-swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.theme-swatch-btn {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--m-border-strong);
+  background: var(--m-btn-bg);
+  color: var(--m-ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.theme-swatch-btn.active { border-color: var(--m-accent); background: var(--m-soft); }
+.theme-swatch-orb { width: 22px; height: 10px; border-radius: 999px; border: 1px solid rgba(128,128,128,0.28); }
+
+.surface-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.surface-chip-btn {
+  padding: 9px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Modal Fade & Scrollbar */
+.modal-overlay.active > .modal-card,
+.modal-overlay.active > .edit-inst-modal,
+.modal-overlay.active > .logs-modal-card,
+.modal-overlay.active > .cmd-palette-card,
+.modal-overlay.active > .nexus-pro-card {
+  animation: viduitModalFade 0.16s ease-out both;
+}
+@keyframes viduitModalFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; margin: 14px 4px; }
+::-webkit-scrollbar-thumb {
+  background: var(--m-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--m-accent);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.modal-card, .edit-inst-modal, .logs-modal-card, .cmd-palette-card, .nexus-pro-card {
+  overflow: hidden !important;
+}
+.accounts-left-pane, .content-browser-panel, .nexus-body, .logs-modal-body {
+  scrollbar-gutter: stable;
+  padding-right: 10px;
+}
+
+/* Tools Drawer Card */
+.nexus-pro-card { width: 880px; max-width: 94vw; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+.nexus-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--m-border); }
+.nexus-tabs { display: flex; gap: 6px; padding: 10px 18px; border-bottom: 1px solid var(--m-border); flex-wrap: wrap; }
+.nexus-tab-btn { padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.nexus-body { padding: 16px 18px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.nexus-panel { border: 1px solid var(--m-border); border-radius: 12px; padding: 12px; background: var(--m-soft); display: flex; flex-direction: column; gap: 8px; }
+.nexus-panel h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--m-ink); }
+.nexus-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.nexus-input { flex: 1; min-width: 68px; padding: 6px 9px; font-size: 12px; }
+.nexus-output { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--m-ink); padding: 7px 9px; border-radius: 8px; background: var(--m-surface-bg); border: 1px solid var(--m-border); word-break: break-all; }
+.nexus-cps-pad { padding: 18px 10px; text-align: center; font-weight: 700; font-size: 12.5px; cursor: pointer; user-select: none; }
+.nexus-list { display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto; }
+.nexus-list-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 8px; background: var(--m-surface-bg); font-size: 11.5px; color: var(--m-ink); }
+.nexus-motd-preview { padding: 9px 11px; border-radius: 8px; background: #141517; color: #ffffff; font-family: var(--font-mono); font-size: 12px; min-height: 34px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay.active > *, .splash-ring-outer, .splash-ring-inner, .splash-cube-core { animation: none !important; }
+}
+
+/* ==================== LIVE-THEMED INTERESTING SPLASH SCREEN ==================== */
+body[data-master-theme] .splash-screen {
+  background: var(--m-bg-base) !important;
+  color: var(--m-ink) !important;
+  cursor: pointer;
+}
+.splash-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--m-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--m-border) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 30%, transparent 100%);
+  opacity: 0.65;
+  pointer-events: none;
+}
+body[data-master-theme] .splash-hud-card {
+  position: relative;
+  z-index: 2;
+  min-width: 340px;
+  max-width: 90vw;
+  padding: 32px 34px 26px;
+  border-radius: 20px;
+  background: var(--m-surface-bg);
+  border: 1.5px solid var(--m-border-strong);
+  box-shadow: var(--m-card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.splash-orb-stage {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.splash-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--m-accent);
+  border-right-color: var(--m-play-bg);
+  animation: splashSpin 1.8s linear infinite;
+}
+.splash-ring-inner {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--m-border-strong);
+  animation: splashSpinRev 3.2s linear infinite;
+}
+.splash-cube-core {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--m-soft);
+  border: 1.5px solid var(--m-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashFloat 2.4s ease-in-out infinite;
+}
+.splash-cube-core .splash-app-logo { width: 36px; height: 36px; object-fit: contain; }
+@keyframes splashSpin { to { transform: rotate(360deg); } }
+@keyframes splashSpinRev { to { transform: rotate(-360deg); } }
+@keyframes splashFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+body[data-master-theme] .splash-title-bold { color: var(--m-ink) !important; font-weight: 900; letter-spacing: 0.06em; }
+body[data-master-theme] .splash-title-sub { color: var(--m-accent) !important; font-weight: 800; letter-spacing: 0.08em; }
+.splash-status-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--m-ink-muted);
+  font-family: var(--font-mono);
+}
+.splash-percent { color: var(--m-accent); font-weight: 800; }
+body[data-master-theme] .splash-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--m-soft);
+  overflow: hidden;
+  border: 1px solid var(--m-border);
+}
+body[data-master-theme] .splash-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--m-accent), var(--m-play-bg));
+  transition: width 0.22s ease-out;
+}
+.splash-boot-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.splash-step-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  border: 1px solid var(--m-border);
+  color: var(--m-ink-muted);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+.splash-step-chip.active {
+  color: var(--m-accent-ink);
+  background: var(--m-accent);
+  border-color: var(--m-accent);
+}
+.splash-step-chip.done {
+  color: var(--m-ink);
+  border-color: var(--m-border-strong);
+  background: var(--m-soft);
+}
+.splash-skip-hint {
+  font-size: 10px;
+  color: var(--m-ink-muted);
+  opacity: 0.72;
+  letter-spacing: 0.04em;
+}

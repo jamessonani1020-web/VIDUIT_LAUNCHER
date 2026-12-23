@@ -24,8 +24,6 @@ contextBridge.exposeInMainWorld('aetherisAPI', {
   uploadCapeFile: (id, gameDir) => ipcRenderer.invoke('upload-cape-file', id, gameDir),
   syncSkinAndCapeInGame: (id, gameDir) => ipcRenderer.invoke('sync-skin-and-cape-in-game', id, gameDir),
   deleteAccount: (id) => ipcRenderer.invoke('delete-account', id),
-  startMicrosoftLogin: () => ipcRenderer.invoke('start-microsoft-login'),
-  pollMicrosoftLogin: () => ipcRenderer.invoke('poll-microsoft-login'),
 
   // Custom Vault (Saved Custom Skins & Capes)
   getSavedVault: () => ipcRenderer.invoke('get-saved-vault'),

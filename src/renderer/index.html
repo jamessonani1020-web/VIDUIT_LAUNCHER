@@ -7,29 +7,47 @@
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="assets/icon.ico">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nextgen_ui.css">
 </head>
-<body>
+<body data-master-theme="cyberpunk" data-surface="glass">
+  <script>
+    try {
+      var _vp = JSON.parse(localStorage.getItem('viduit_ui_studio_prefs') || '{}');
+      if (_vp.theme) document.body.setAttribute('data-master-theme', _vp.theme);
+      if (_vp.surface) document.body.setAttribute('data-surface', _vp.surface);
+    } catch (e) {}
+  </script>
 
-  <!-- Startup Loading Screen -->
+  <!-- Upgraded Live-Themed Startup Boot Screen -->
   <div id="splash-loading-screen" class="splash-screen">
-    <div class="splash-content">
-      <div class="splash-logo-tile">
-        <img src="assets/logo.png" class="splash-app-logo" alt="VIDUIT Launcher Logo" />
+    <div class="splash-grid-bg" aria-hidden="true"></div>
+    <div class="splash-content splash-hud-card">
+      <div class="splash-orb-stage">
+        <div class="splash-ring-outer"></div>
+        <div class="splash-ring-inner"></div>
+        <div class="splash-cube-core">
+          <img src="assets/logo.png" class="splash-app-logo" alt="VIDUIT Launcher Logo" />
+        </div>
       </div>
       <div class="splash-logo-row">
         <span class="splash-title-bold">VIDUIT</span>
         <span class="splash-title-sub">LAUNCHER 1.1.0</span>
       </div>
-      <div class="splash-status-text" id="splash-status">Optimizing ApexFPS Game Engine...</div>
+      <div class="splash-status-row">
+        <span class="splash-status-text" id="splash-status">Initializing subsystems...</span>
+        <span class="splash-percent" id="splash-percent">0%</span>
+      </div>
       <div class="splash-progress-track">
         <div class="splash-progress-bar" id="splash-bar"></div>
       </div>
-      <div class="splash-features-badges">
-        <span class="badge-tag">ZGC Java 21+</span>
-        <span class="badge-tag">Dedicated GPU</span>
-        <span class="badge-tag">Cracked Sync</span>
-        <span class="badge-tag">Apex Latency</span>
+      <div class="splash-boot-pills" id="splash-boot-pills">
+        <span class="splash-step-chip" data-boot="mem">MEM</span>
+        <span class="splash-step-chip" data-boot="java">JAVA</span>
+        <span class="splash-step-chip" data-boot="skin">SKIN</span>
+        <span class="splash-step-chip" data-boot="mods">LOADERS</span>
+        <span class="splash-step-chip" data-boot="ui">THEME</span>
       </div>
+      <div class="splash-skip-hint">Click anywhere to skip intro</div>
     </div>
   </div>
 
@@ -44,27 +62,45 @@
 
 
       <div class="titlebar-right">
+        <!-- Live Hardware Telemetry & Low-Spec Pill -->
+        <div id="telemetry-pill" class="telemetry-pill" title="Live host memory & engine status">
+          <span class="telemetry-dot" id="telemetry-net-dot"></span>
+          <span id="telemetry-ram-text">RAM --</span>
+        </div>
+
+        <!-- Download Queue Tray Trigger -->
+        <button type="button" id="btn-dl-queue-tray" class="titlebar-chip-btn" style="display: none;" title="Active Downloads">
+          <span id="dl-queue-count">0</span>
+          <span>Downloads</span>
+        </button>
+
+        <!-- Command Palette Trigger (Ctrl+K) -->
+        <button type="button" id="btn-open-cmd-palette" class="titlebar-chip-btn" title="Quick Actions (Ctrl+K)">
+          <span>⌘K</span>
+          <span>Search</span>
+        </button>
+
         <!-- Diagnostic Logs vector link -->
-        <a class="titlebar-link" href="#" id="link-view-logs" title="View Game & Error Logs">
+        <a class="titlebar-link" href="#logs" id="link-view-logs" title="View Game & Error Logs (Ctrl+L)">
           <svg viewBox="0 0 24 24" style="fill: currentColor; width: 15px; height: 15px;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
           <span>Error Logs</span>
         </a>
 
         <!-- Discord vector link -->
-        <a class="titlebar-link" href="#" id="link-discord" title="Join Discord">
+        <a class="titlebar-link" href="#discord" id="link-discord" title="Join Discord">
           <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           <span>Join our Discord</span>
         </a>
 
         <!-- Window Controls -->
         <div class="win-controls">
-          <button id="btn-minimize" class="win-btn win-btn-minimize" title="Minimize">
+          <button type="button" id="btn-minimize" class="win-btn win-btn-minimize" title="Minimize">
             <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M19 13H5v-2h14v2z"/></svg>
           </button>
-          <button id="btn-maximize" class="win-btn win-btn-maximize" title="Maximize">
+          <button type="button" id="btn-maximize" class="win-btn win-btn-maximize" title="Maximize">
             <svg viewBox="0 0 24 24" style="width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2;"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
           </button>
-          <button id="btn-close" class="win-btn win-btn-close" title="Close">
+          <button type="button" id="btn-close" class="win-btn win-btn-close" title="Close">
             <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
           </button>
         </div>
@@ -140,9 +176,23 @@
 
         </div>
 
-        <!-- Sidebar Bottom PLAY Button (Screenshot 1) -->
+        <!-- Sidebar Bottom Health Strip, Launch Stepper & PLAY Button -->
         <div class="sidebar-bottom">
-          <button id="btn-play-game" class="btn-play-rectangular" title="Launch Minecraft">
+          <div id="prelaunch-health-strip" class="health-strip" title="Pre-launch readiness check">
+            <span id="health-java" class="health-chip ok">Java</span>
+            <span id="health-ram" class="health-chip ok">RAM</span>
+            <span id="health-skin" class="health-chip ok">Skin</span>
+          </div>
+          <div id="launch-stepper" class="launch-stepper" style="display: none;">
+            <span class="step-dot" data-step="1" title="Verify Java">1</span>
+            <span class="step-line"></span>
+            <span class="step-dot" data-step="2" title="Sync Skin/Cape">2</span>
+            <span class="step-line"></span>
+            <span class="step-dot" data-step="3" title="Download Assets">3</span>
+            <span class="step-line"></span>
+            <span class="step-dot" data-step="4" title="Launch Game">4</span>
+          </div>
+          <button type="button" id="btn-play-game" class="btn-play-rectangular" title="Launch Minecraft (Ctrl+Enter)">
             <span class="play-main-text">PLAY</span>
             <span id="play-selected-version-text" class="play-sub-text">Loading version...</span>
           </button>
@@ -162,17 +212,21 @@
           <div class="skinview3d-stage">
             
             <!-- Open Source Standard skinview3d 3D Character Box -->
-            <div class="skinview3d-canvas-box">
+            <div id="home-skin-dropzone" class="skinview3d-canvas-box">
               <canvas id="skinview3d-canvas"></canvas>
-              <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
-                Drag with mouse to rotate • Scroll to zoom
+              <div class="muted-ink-caption">
+                Drag to rotate • Scroll to zoom • Drop .png skin/cape here
+              </div>
+              <div class="studio-quick-bar">
+                <button type="button" id="home-btn-flip-3d" class="btn-mini-chip" title="Flip Front/Back">Flip 180°</button>
+                <button type="button" id="home-btn-snapshot-3d" class="btn-mini-chip" title="Save 3D Avatar as PNG">Save PNG</button>
               </div>
             </div>
 
             <!-- Skin & Cape Customization Panel (No Restrictions) -->
             <div class="skin-controls-panel">
               <h2 class="skin-controls-title">Skin & Cape Studio (No Restrictions)</h2>
-              <p style="font-size: 12px; color: #94a3b8; line-height: 1.4;">
+              <p class="muted-ink-body">
                 Upload ANY skin and cape. Integrated Universal Sync ensures both cracked and real players will see your avatar in multiplayer!
               </p>
 
@@ -180,25 +234,31 @@
               <div class="form-group" style="margin-bottom: 8px;">
                 <label class="form-label">Avatar Animation</label>
                 <div class="loader-pills">
-                  <button class="loader-pill active" id="anim-btn-idle">Idle</button>
-                  <button class="loader-pill" id="anim-btn-walk">Walk</button>
-                  <button class="loader-pill" id="anim-btn-run">Run</button>
-                  <button class="loader-pill" id="anim-btn-fly">Fly</button>
+                  <button type="button" class="loader-pill active" id="anim-btn-idle">Idle</button>
+                  <button type="button" class="loader-pill" id="anim-btn-walk">Walk</button>
+                  <button type="button" class="loader-pill" id="anim-btn-run">Run</button>
+                  <button type="button" class="loader-pill" id="anim-btn-fly">Fly</button>
+                  <button type="button" class="loader-pill" id="anim-btn-wave">Wave</button>
                 </div>
               </div>
 
               <!-- Back Equipment: Cape or Elytra Wings -->
               <div class="form-group" style="margin-bottom: 8px;">
                 <label class="form-label">Back Equipment &amp; Perspective</label>
-                <div class="loader-pills">
-                  <button class="loader-pill active" id="equip-btn-cape" title="Show Cape">Cape</button>
-                  <button class="loader-pill" id="equip-btn-elytra" title="Show Elytra Wings (Cape Texture Applied)">Elytra Wings</button>
-                  <button class="loader-pill" id="anim-btn-rotate-view" title="Turn Character to Inspect Cape">Turn 180°</button>
-                  <button class="loader-pill" id="anim-btn-front-view" title="View Character Front">Front</button>
-                  <button class="loader-pill" id="anim-btn-flip-cape" title="Flip Cape Left/Right Orientation">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                  <div class="loader-pills">
+                    <button type="button" class="loader-pill active" id="equip-btn-cape" title="Show Cape">Cape</button>
+                    <button type="button" class="loader-pill" id="equip-btn-elytra" title="Show Elytra Wings (Cape Texture Applied)">Elytra Wings</button>
+                  </div>
+                  <div class="loader-pills">
+                    <button type="button" class="loader-pill active" id="anim-btn-front-view" title="View Character Front">Front</button>
+                    <button type="button" class="loader-pill" id="anim-btn-rotate-view" title="Turn Character to Inspect Cape">Turn 180°</button>
+                  </div>
+                  <button type="button" class="btn-skin-tool" id="anim-btn-flip-cape" title="Flip Cape Left/Right Orientation" style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; font-size: 11.5px;">
                     <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
                     <span>Flip Cape</span>
                   </button>
+                  <button type="button" class="btn-skin-tool" id="btn-home-skin-model" title="Toggle Classic (Steve) / Slim (Alex) arms" style="padding: 6px 10px; font-size: 11.5px;">Model: Auto</button>
                 </div>
               </div>
 
@@ -292,7 +352,7 @@
               <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
               <span>Back to Launcher</span>
             </button>
-            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Installations &amp; Content Hub</div>
+            <div class="section-eyebrow">Installations &amp; Content Hub</div>
           </div>
 
           <!-- Top Tabs (Screenshot 3) -->
@@ -411,7 +471,7 @@
                 <option value="1.21.7">MC 1.21.7</option>
                 <option value="1.21.6">MC 1.21.6</option>
                 <option value="1.21.5">MC 1.21.5</option>
-                <option value="1.21.4">MC 1.21.4</option>
+                <option value="1.21.11">MC 1.21.11</option>
                 <option value="1.21.3">MC 1.21.3</option>
                 <option value="1.21.2">MC 1.21.2</option>
                 <option value="1.21.1">MC 1.21.1</option>
@@ -602,13 +662,12 @@
                 <div class="settings-row">
                   <span class="settings-row-label">ApexFPS JVM Optimization Engine</span>
                   <select id="setting-fps-profile" class="settings-select" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
-                    <option value="apex_hyperspeed">Apex HyperSpeed Double FPS (600+ FPS)</option>
-                    <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
-                    <option value="potato_2gb">Potato PC 2-3GB RAM Mode (Solid 60 FPS)</option>
+                    <option value="apex_hyperspeed">Apex HyperSpeed Double FPS</option>
+                    <option value="zgc_generational">Generational ZGC (Java 21+ Low Stutter)</option>
+                    <option value="potato_2gb">3-4GB RAM &amp; Cool Mode (Zero Overheat • 60-75 FPS)</option>
                     <option value="pvp_competitive">Competitive PvP Low-Latency</option>
                     <option value="cinematic_shaders">Cinematic Shaders Engine (Ultra Iris)</option>
                     <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
-                    <option value="potato_pc">Low-End PC &amp; Budget RAM Saver</option>
                     <option value="shenandoah">Shenandoah Ultra-Concurrent GC</option>
                   </select>
                   <span class="settings-row-desc">Matches VIDUIT Apex Client engines. Applies real JVM flags and in-game options.txt tuning.</span>
@@ -617,8 +676,8 @@
                 <div class="settings-row">
                   <span class="settings-row-label">RAM Allocation (MB)</span>
                   <div style="display: flex; align-items: center; gap: 10px;">
-                    <input type="range" id="setting-ram-slider" min="1024" max="16384" step="512" value="4096" style="flex: 1;" title="RAM Allocation Slider" aria-label="RAM Allocation Slider" />
-                    <span id="setting-ram-text" style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #38bdf8; min-width: 70px;">4096 MB</span>
+                    <input type="range" id="setting-ram-slider" min="768" max="16384" step="128" value="1536" style="flex: 1;" title="RAM Allocation Slider" aria-label="RAM Allocation Slider" />
+                    <span id="setting-ram-text" class="accent-ink-mono">1536 MB</span>
                   </div>
                   <span class="settings-row-desc">Allocates dedicated high-speed heap memory to Minecraft.</span>
                 </div>
@@ -880,13 +939,6 @@
                   <div class="accounts-add-form" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px;">
                     <input id="input-new-offline-user" class="form-input" type="text" placeholder="Enter nickname (A-Z, 0-9, _)..." maxlength="16" />
                     <button id="btn-confirm-add-account" class="btn-confirm-add-acc" type="button">Create &amp; Login Offline</button>
-                    <button id="btn-start-ms-login" class="btn-inst-action" type="button" style="justify-content: center; font-size: 12px; padding: 8px 12px;">
-                      <span>Login with Microsoft Account</span>
-                    </button>
-                    <div id="ms-login-box" style="display: none; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(2,132,199,0.45); font-size: 11px;">
-                      <div id="ms-login-status" style="font-weight: 700; margin-bottom: 4px;">Waiting for Microsoft verification...</div>
-                      <div id="ms-login-code" style="font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: #0284c7;"></div>
-                    </div>
                   </div>
                 </div>
 
@@ -894,7 +946,7 @@
 
               <!-- Bottom Note -->
               <div style="font-size: 11px; color: #64748b; line-height: 1.4;">
-                Offline / Cracked Mode Active • No Microsoft login required • Universal skin &amp; cape sync enabled
+                Offline / Cracked Mode Only • Universal skin &amp; cape sync enabled
               </div>
 
             </div>
@@ -980,8 +1032,16 @@
                       <button id="btn-remove-cape" class="btn-text-danger" type="button">Remove Cape</button>
                     </div>
 
-                    <div style="margin-bottom: 8px;">
+                    <div style="margin-bottom: 6px;">
                       <input type="text" id="cape-vault-search-input" class="content-search-input" placeholder="Search 200+ capes (Minecon, OptiFine, Anime, Mobs...)" style="width: 100%; padding: 7px 12px; font-size: 11px;" />
+                    </div>
+                    <div id="cape-category-chips" class="cape-category-chips">
+                      <button type="button" class="cape-cat-chip active" data-cape-cat="all">All</button>
+                      <button type="button" class="cape-cat-chip" data-cape-cat="fav">★ Favorites</button>
+                      <button type="button" class="cape-cat-chip" data-cape-cat="minecon">Minecon</button>
+                      <button type="button" class="cape-cat-chip" data-cape-cat="optifine">OptiFine</button>
+                      <button type="button" class="cape-cat-chip" data-cape-cat="anime">Anime</button>
+                      <button type="button" class="cape-cat-chip" data-cape-cat="elytra">Elytra</button>
                     </div>
 
                     <div id="cape-presets-grid" class="cape-presets-grid">
@@ -1029,7 +1089,7 @@
               <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
               <span>Back to Launcher</span>
             </button>
-            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Apex Custom Client Engine</div>
+            <div class="section-eyebrow">Apex Custom Client Engine</div>
           </div>
 
           <!-- Client Header & Navigation -->
@@ -1331,7 +1391,7 @@
 
       <div class="form-group">
         <label class="form-label">Installation Name</label>
-        <input id="modal-inst-name" class="form-input" type="text" value="Release 1.21.4" placeholder="Installation Name" title="Installation Name" aria-label="Installation Name" />
+        <input id="modal-inst-name" class="form-input" type="text" value="" placeholder="e.g. Fabric Survival 1.21.11" title="Installation Name" aria-label="Installation Name" />
       </div>
 
       <div class="form-group">
@@ -1376,23 +1436,23 @@
       </div>
 
       <!-- Collapsible More Options -->
-      <details style="margin-top: 8px; color: #94a3b8; font-size: 13px;">
-        <summary style="cursor: pointer; font-weight: 600; color: #cbd5e1;">&gt; More Options (ApexFPS & RAM)</summary>
+      <details class="modal-more-details">
+        <summary class="modal-more-summary">&gt; More Options (ApexFPS &amp; RAM)</summary>
         <div style="padding-top: 10px; display: flex; flex-direction: column; gap: 10px;">
           <div class="form-group" style="margin: 0;">
             <label class="form-label">RAM Allocation (MB)</label>
-            <input id="modal-inst-ram" class="form-input" type="number" value="4096" step="512" min="1024" max="16384" title="RAM Allocation" aria-label="RAM Allocation" placeholder="4096" />
+            <input id="modal-inst-ram" class="form-input" type="number" value="1536" step="128" min="768" max="16384" title="RAM Allocation" aria-label="RAM Allocation" placeholder="1536" />
           </div>
           <div class="form-group" style="margin: 0;">
             <label class="form-label">ApexFPS JVM Optimization Engine</label>
             <select id="modal-inst-jvm-profile" class="settings-select" style="width: 100%;" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
-              <option value="apex_hyperspeed">Apex HyperSpeed Double FPS (600+ FPS)</option>
-              <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
-              <option value="potato_2gb">Potato PC 2-3GB RAM Mode (Solid 60 FPS)</option>
-              <option value="pvp_competitive">Competitive PvP Zero-Lag</option>
+              <option value="apex_hyperspeed">Apex HyperSpeed Double FPS</option>
+              <option value="zgc_generational">Generational ZGC (Java 21+ Low Stutter)</option>
+              <option value="potato_2gb">3-4GB RAM &amp; Cool Mode (Zero Overheat • 60-75 FPS)</option>
+              <option value="pvp_competitive">Competitive PvP Low-Latency</option>
               <option value="cinematic_shaders">Cinematic Shaders Engine (Ultra Iris)</option>
               <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
-              <option value="potato_pc">Potato PC / Low RAM</option>
+              <option value="shenandoah">Shenandoah Ultra-Concurrent GC</option>
             </select>
           </div>
         </div>
@@ -1414,7 +1474,7 @@
   <!-- =========================================================
        DOWNLOAD COMPATIBILITY SETUP MODAL (Auto vs Manual Choice)
        ========================================================= -->
-  <div id="modal-download-compat" class="modal-overlay" style="display: none;" onclick="if(event.target===this){if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{this.classList.remove('active');this.style.display='none';}}">
+  <div id="modal-download-compat" class="modal-overlay" style="display: none;">
     <div class="modal-card" style="max-width: 540px; border: 1.5px solid rgba(2, 132, 199, 0.55); box-shadow: 0 18px 42px rgba(2, 132, 199, 0.22);">
       <div class="modal-header" style="flex-direction: row; justify-content: space-between; border-bottom: 1px solid rgba(2, 132, 199, 0.18); padding: 16px 20px; margin-bottom: 0;">
         <div style="display: flex; align-items: center; gap: 12px;">
@@ -1424,7 +1484,7 @@
             <span id="modal-dl-author" style="font-size: 11px; color: #0369a1;">by Author</span>
           </div>
         </div>
-        <button id="btn-close-dl-modal" class="btn-back-to-launcher" style="margin-bottom: 0;" title="Back" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+        <button id="btn-close-dl-modal" type="button" class="btn-back-to-launcher" style="margin-bottom: 0;" title="Back">
           <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           <span>Back</span>
         </button>
@@ -1517,7 +1577,7 @@
       </div>
 
       <div class="modal-footer" style="padding: 14px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(2, 132, 199, 0.18);">
-        <button id="btn-cancel-dl-modal" class="btn-modal-cancel" type="button" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+        <button id="btn-cancel-dl-modal" class="btn-modal-cancel" type="button">
           <span>Cancel</span>
         </button>
         <button id="btn-confirm-dl-modal" class="btn-save-modal" type="button">
@@ -1538,34 +1598,41 @@
           <svg class="logs-title-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.5h.01" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/></svg>
           <div>
             <span class="modal-title">Game Diagnostics &amp; Error Logs</span>
-            <div style="font-size: 11px; color: #94a3b8;">Real-time output from Minecraft &amp; ApexFPS launcher engine</div>
+            <div class="muted-ink-caption" style="margin-top: 2px;">Real-time output from Minecraft &amp; ApexFPS launcher engine</div>
           </div>
         </div>
-        <button id="btn-close-logs-modal" class="btn-back-to-launcher" title="Back">
+        <button type="button" id="btn-close-logs-modal" class="btn-back-to-launcher" title="Back">
           <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           <span>Back</span>
         </button>
       </div>
 
-      <!-- Auto Diagnosis Banner -->
+      <!-- Auto Diagnosis Banner + Smart 1-Click Fix -->
       <div id="crash-diagnosis-banner" class="crash-diagnosis-banner">
         <div class="diagnosis-header">
           <svg viewBox="0 0 24 24" class="diagnosis-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
           <span id="crash-diagnosis-title" class="diagnosis-title">Launch Diagnosis</span>
         </div>
         <div id="crash-diagnosis-tip" class="diagnosis-tip">Checking system diagnostics...</div>
+        <button type="button" id="btn-crash-smart-fix" class="btn-smart-fix" style="display: none;">Apply Quick Fix</button>
       </div>
 
       <!-- Log Terminal Console -->
       <div class="logs-console-wrap">
         <div class="logs-console-toolbar">
-          <span class="console-tab-label">TERMINAL / STDERR</span>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span class="console-tab-label">LOGS</span>
+            <button type="button" class="log-filter-pill active" data-log-level="ALL">ALL</button>
+            <button type="button" class="log-filter-pill" data-log-level="INFO">INFO</button>
+            <button type="button" class="log-filter-pill" data-log-level="WARN">WARN</button>
+            <button type="button" class="log-filter-pill" data-log-level="ERROR">ERROR</button>
+            <input type="text" id="log-search-input" class="log-search-input" placeholder="Filter logs..." aria-label="Filter logs" />
+          </div>
           <div class="console-actions">
+            <button id="btn-toggle-log-autoscroll" class="btn-console-tool active" type="button" title="Toggle Auto-Scroll">Auto</button>
+            <button id="btn-save-crash-logs" class="btn-console-tool" type="button" title="Save Log File">Save</button>
             <button id="btn-clear-crash-logs" class="btn-console-tool" type="button" title="Clear View">Clear</button>
-            <button id="btn-copy-crash-logs" class="btn-console-tool" type="button" title="Copy to Clipboard">
-              <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-              Copy Logs
-            </button>
+            <button id="btn-copy-crash-logs" class="btn-console-tool" type="button" title="Copy to Clipboard">Copy</button>
           </div>
         </div>
         <pre id="crash-logs-console" class="logs-console-pre">No error logs recorded. Launch a Minecraft instance to stream live output.</pre>
@@ -1598,6 +1665,48 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       CUSTOM CONFIRMATION MODAL (Replaces native window.confirm)
+       ========================================================= -->
+  <div id="modal-custom-confirm" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="width: 420px; max-width: 92vw;">
+      <div class="modal-header" style="flex-direction: row; justify-content: space-between; margin-bottom: 10px;">
+        <h3 id="modal-confirm-title" class="modal-title" style="font-size: 15px; margin: 0;">Confirm Action</h3>
+        <button id="btn-confirm-close" class="btn-back-to-launcher" type="button" style="margin-bottom: 0; padding: 4px 10px;">Close</button>
+      </div>
+      <div id="modal-confirm-message" class="muted-ink-body" style="padding: 8px 0 18px;">Are you sure?</div>
+      <div class="modal-footer" style="justify-content: flex-end; gap: 8px; margin-top: 0;">
+        <button id="btn-confirm-cancel" class="btn-modal-cancel" type="button">Cancel</button>
+        <button id="btn-confirm-ok" class="btn-delete-inst" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMMAND PALETTE MODAL (Ctrl+K Quick Launcher Search)
+       ========================================================= -->
+  <div id="modal-command-palette" class="modal-overlay" style="display: none;">
+    <div class="cmd-palette-card">
+      <div class="cmd-palette-input-wrap">
+        <span class="cmd-palette-kbd">⌘K</span>
+        <input id="cmd-palette-input" type="text" class="cmd-palette-input" placeholder="Jump to view, launch instance, switch account, or run action..." autocomplete="off" />
+        <button type="button" id="btn-close-cmd-palette" class="btn-mini-chip">ESC</button>
+      </div>
+      <div id="cmd-palette-results" class="cmd-palette-results"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DOWNLOAD QUEUE POPOVER
+       ========================================================= -->
+  <div id="dl-queue-popover" class="dl-queue-popover" style="display: none;">
+    <div class="dl-queue-header">
+      <span>Download Queue</span>
+      <button type="button" id="btn-close-dl-queue" class="btn-mini-chip">Close</button>
+    </div>
+    <div id="dl-queue-list" class="dl-queue-list"></div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
@@ -1607,5 +1716,7 @@
   <script src="js/audio.js"></script>
   <script src="js/notifications.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/enhancements.js"></script>
+  <script src="js/nextgen_suite.js"></script>
 </body>
 </html>

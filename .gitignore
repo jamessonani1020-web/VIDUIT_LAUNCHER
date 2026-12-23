@@ -26,3 +26,5 @@ electron_diag*.json
 temp_*/
 test_*/
 scratch/
+
+.code-review-graph/

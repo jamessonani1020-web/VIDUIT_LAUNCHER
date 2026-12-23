@@ -124,6 +124,58 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Safe HTML escaping helper (prevents broken cards or XSS inside innerHTML)
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Electron-safe custom confirmation modal (replaces native window.confirm)
+  function showConfirmModal(title = 'Confirm Action', message = 'Are you sure?', confirmLabel = 'Delete') {
+    return new Promise((resolve) => {
+      const modal = document.getElementById('modal-custom-confirm');
+      const titleEl = document.getElementById('modal-confirm-title');
+      const msgEl = document.getElementById('modal-confirm-message');
+      const btnOk = document.getElementById('btn-confirm-ok');
+      const btnCancel = document.getElementById('btn-confirm-cancel');
+      const btnClose = document.getElementById('btn-confirm-close');
+      if (!modal || !btnOk) {
+        resolve(window.confirm(message));
+        return;
+      }
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+      btnOk.textContent = confirmLabel;
+      modal.style.display = 'flex';
+      modal.classList.add('active');
+
+      const cleanup = (val) => {
+        modal.classList.remove('active');
+        modal.style.display = 'none';
+        btnOk.removeEventListener('click', onOk);
+        btnCancel?.removeEventListener('click', onCancel);
+        btnClose?.removeEventListener('click', onCancel);
+        modal.removeEventListener('click', onBackdrop);
+        document.removeEventListener('keydown', onKey);
+        resolve(val);
+      };
+      const onOk = () => cleanup(true);
+      const onCancel = () => cleanup(false);
+      const onBackdrop = (e) => { if (e.target === modal) onCancel(); };
+      const onKey = (e) => { if (e.key === 'Escape') onCancel(); };
+
+      btnOk.addEventListener('click', onOk);
+      btnCancel?.addEventListener('click', onCancel);
+      btnClose?.addEventListener('click', onCancel);
+      modal.addEventListener('click', onBackdrop);
+      document.addEventListener('keydown', onKey);
+    });
+  }
+
   // Register a single global Modrinth download progress listener (prevents duplicate handler leaks)
   if (api.onModProgress) {
     api.onModProgress((p) => {
@@ -144,7 +196,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const trackSelectors = [
       '.skin-tabs-header',
       '.equipment-toggle-row',
-      '.settings-tabs-header'
+      '.settings-tabs-header',
+      '.loader-pills',
+      '.content-tabs-track'
     ];
 
     document.querySelectorAll(trackSelectors.join(',')).forEach((track) => {
@@ -306,11 +360,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('btn-close-inst-view')?.addEventListener('click', () => {
-    window.soundEngine?.playClick();
-    showView(viewHome);
-  });
-
-  document.getElementById('btn-close-inst-view-tab')?.addEventListener('click', () => {
     window.soundEngine?.playClick();
     showView(viewHome);
   });
@@ -609,7 +658,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           btnDel.onclick = async (e) => {
             e.stopPropagation();
             window.soundEngine?.playClick();
-            if (confirm(`Remove saved account "${acc.name}"?`)) {
+            if (await showConfirmModal('Remove Account', `Remove saved account "${acc.name}"?`, 'Remove')) {
               await api.deleteAccount(acc.id);
               const refreshed = await api.getAccounts();
               accounts = refreshed.accounts;
@@ -637,8 +686,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       accounts.forEach((acc) => {
         const opt = document.createElement('option');
         opt.value = acc.id;
-        const badgeType = acc.type === 'microsoft' ? 'Microsoft' : 'Offline';
-        opt.textContent = `${acc.name} (${acc.id === activeAccount?.id ? 'Active' : badgeType})`;
+        opt.textContent = `${acc.name} (${acc.id === activeAccount?.id ? 'Active' : 'Offline'})`;
         if (acc.id === activeAccount?.id) {
           opt.selected = true;
         }
@@ -713,54 +761,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
     }
 
-    // Microsoft Device-Code Login UI
-    const btnStartMs = document.getElementById('btn-start-ms-login');
-    const msBox = document.getElementById('ms-login-box');
-    const msStatus = document.getElementById('ms-login-status');
-    const msCode = document.getElementById('ms-login-code');
-    if (btnStartMs && api.startMicrosoftLogin && api.pollMicrosoftLogin) {
-      btnStartMs.onclick = async () => {
-        window.soundEngine?.playClick();
-        btnStartMs.disabled = true;
-        try {
-          const flow = await api.startMicrosoftLogin();
-          if (msBox) msBox.style.display = 'block';
-          if (msStatus) msStatus.textContent = 'Enter code on microsoft.com/link (opened in browser):';
-          if (msCode) msCode.textContent = flow.userCode || '';
-          if (flow.verificationUri) api.openExternal(flow.verificationUri);
-
-          const intervalMs = Math.max(3000, (flow.interval || 5) * 1000);
-          const pollLoop = async () => {
-            try {
-              const res = await api.pollMicrosoftLogin();
-              if (res?.success) {
-                const refreshed = await api.getAccounts();
-                accounts = refreshed.accounts;
-                activeAccount = refreshed.activeAccount || res.account;
-                if (msBox) msBox.style.display = 'none';
-                btnStartMs.disabled = false;
-                updateUserDisplay();
-                renderAccountsView();
-                window.toast?.success('Microsoft Login Success', `Logged in as ${activeAccount?.name}!`);
-              } else if (res?.status === 'expired') {
-                if (msStatus) msStatus.textContent = 'Code expired. Click Login with Microsoft to retry.';
-                btnStartMs.disabled = false;
-              } else {
-                setTimeout(pollLoop, intervalMs);
-              }
-            } catch (pollErr) {
-              if (msStatus) msStatus.textContent = `Microsoft login error: ${pollErr.message}`;
-              btnStartMs.disabled = false;
-            }
-          };
-          setTimeout(pollLoop, intervalMs);
-        } catch (err) {
-          btnStartMs.disabled = false;
-          window.toast?.error('Microsoft Login Error', err.message);
-        }
-      };
-    }
-
     // Log Out (Clears active session, keeps saved accounts!)
     if (btnLogout) {
       btnLogout.onclick = async () => {
@@ -820,10 +820,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     const animWalk = document.getElementById('anim-btn-walk');
     const animRun = document.getElementById('anim-btn-run');
     const animFly = document.getElementById('anim-btn-fly');
+    const animWave = document.getElementById('anim-btn-wave');
 
     function setActiveAnimPill(activeBtn) {
-      [animIdle, animWalk, animRun, animFly].forEach(b => b?.classList.remove('active'));
+      [animIdle, animWalk, animRun, animFly, animWave].forEach(b => b?.classList.remove('active'));
       activeBtn?.classList.add('active');
+    }
+
+    function createWaveAnimation() {
+      if (window.skinview3d?.WaveAnimation) {
+        return new window.skinview3d.WaveAnimation();
+      }
+      if (window.skinview3d?.FunctionAnimation) {
+        return new window.skinview3d.FunctionAnimation((player, progress) => {
+          player.skin.rightArm.rotation.x = -Math.PI + 0.35;
+          player.skin.rightArm.rotation.z = -0.35 + Math.sin(progress * 6) * 0.45;
+          player.skin.leftArm.rotation.x = Math.sin(progress * 2) * 0.08;
+          player.skin.head.rotation.y = Math.sin(progress * 2) * 0.12;
+        });
+      }
+      return null;
     }
 
     animIdle?.addEventListener('click', () => {
@@ -852,6 +868,15 @@ document.addEventListener('DOMContentLoaded', async () => {
           skinViewer.playerObject.backEquipment = 'elytra';
         }
         skinViewer.animation = new window.skinview3d.FlyingAnimation();
+      }
+    });
+
+    animWave?.addEventListener('click', () => {
+      window.soundEngine?.playClick();
+      setActiveAnimPill(animWave);
+      if (skinViewer) {
+        const waveAnim = createWaveAnimation();
+        if (waveAnim) skinViewer.animation = waveAnim;
       }
     });
 
@@ -890,25 +915,74 @@ document.addEventListener('DOMContentLoaded', async () => {
       window.toast?.success('Elytra Wings Equipped', '3D Elytra wings equipped! (Cape texture applied)');
     });
 
-    // Rotate View: 180° turn & Front
+    // Rotate View: 180° turn & Front (resets orbit camera angle so Turn 180° always shows back!)
     const btnRotate180 = document.getElementById('anim-btn-rotate-view');
     const btnFront = document.getElementById('anim-btn-front-view');
+    let isHomeBackView = false;
+
+    const setHomeFacing = (back) => {
+      isHomeBackView = Boolean(back);
+      if (skinViewer) {
+        if (skinViewer.camera) {
+          skinViewer.camera.position.set(0, 0, 60);
+          skinViewer.camera.lookAt(0, 0, 0);
+        }
+        if (skinViewer.controls && typeof skinViewer.controls.target?.set === 'function') {
+          skinViewer.controls.target.set(0, 0, 0);
+          skinViewer.controls.update?.();
+        }
+        if (skinViewer.playerWrapper) {
+          skinViewer.playerWrapper.rotation.y = isHomeBackView ? Math.PI : 0;
+        } else if (skinViewer.playerObject) {
+          skinViewer.playerObject.rotation.y = isHomeBackView ? Math.PI : 0;
+        }
+        skinViewer.render?.();
+      }
+      btnRotate180?.classList.toggle('active', isHomeBackView);
+      btnFront?.classList.toggle('active', !isHomeBackView);
+    };
+
+    window.toggleHomeSkinFlip = () => setHomeFacing(!isHomeBackView);
+    window.applyDroppedSkinOrCape = async (dataUrl, fileName = '') => {
+      if (!activeAccount) {
+        window.toast?.error('No Account', 'Please select or create an account first.');
+        return;
+      }
+      const isCape = /cape|elytra/i.test(fileName);
+      if (isCape) {
+        const saved = await api.updateAccountCape(activeAccount.id, dataUrl, 'custom', activeGameDir);
+        activeAccount.capeUrl = (typeof saved === 'string') ? saved : dataUrl;
+        activeAccount.capePreset = 'custom';
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) {
+          accounts[idx].capeUrl = activeAccount.capeUrl;
+          accounts[idx].capePreset = 'custom';
+        }
+        setHomeFacing(true);
+        window.toast?.success('Cape Applied', `Equipped "${fileName || 'custom cape'}" and synced!`);
+      } else {
+        const saved = await api.updateAccountSkin(activeAccount.id, dataUrl, activeGameDir);
+        activeAccount.skinUrl = saved || dataUrl;
+        const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+        if (idx >= 0) accounts[idx].skinUrl = activeAccount.skinUrl;
+        updateUserDisplay();
+        window.toast?.success('Skin Applied', `Equipped "${fileName || 'custom skin'}" and synced!`);
+      }
+      refreshStudioSkinViewer();
+      refreshSkinViewerTextures();
+    };
 
     btnRotate180?.addEventListener('click', () => {
       window.soundEngine?.playClick();
-      if (skinViewer && skinViewer.playerWrapper) {
-        skinViewer.playerWrapper.rotation.y = Math.PI;
-      }
+      setHomeFacing(true);
     });
 
     btnFront?.addEventListener('click', () => {
       window.soundEngine?.playClick();
-      if (skinViewer && skinViewer.playerWrapper) {
-        skinViewer.playerWrapper.rotation.y = 0;
-      }
+      setHomeFacing(false);
     });
 
-    // Flip Cape Orientation (Left/Right Invert)
+    // Flip Cape Orientation (Left/Right mirror via texture, NEVER negative mesh scale!)
     const btnFlipCape = document.getElementById('anim-btn-flip-cape');
     btnFlipCape?.addEventListener('click', () => {
       window.soundEngine?.playClick();
@@ -918,13 +992,30 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       activeAccount.capeFlipped = !activeAccount.capeFlipped;
       btnFlipCape.classList.toggle('active', activeAccount.capeFlipped);
-      if (skinViewer?.playerObject?.cape?.cape) {
-        skinViewer.playerObject.cape.cape.scale.x = activeAccount.capeFlipped ? 1 : -1;
-      }
+      refreshStudioSkinViewer();
+      refreshSkinViewerTextures();
       window.toast?.info(
         'Cape Orientation',
-        activeAccount.capeFlipped ? 'Cape mirrored horizontally.' : 'Cape restored to default un-reversed orientation.'
+        activeAccount.capeFlipped ? 'Cape mirrored left-to-right.' : 'Cape restored to default orientation.'
       );
+    });
+
+    // Home Skin Model Toggle (Classic Steve 4px vs Slim Alex 3px)
+    const btnHomeModel = document.getElementById('btn-home-skin-model');
+    const syncHomeModelLabel = () => {
+      if (!btnHomeModel) return;
+      btnHomeModel.textContent = activeAccount?.skinType === 'slim' ? 'Model: Slim' : 'Model: Classic';
+    };
+    syncHomeModelLabel();
+    btnHomeModel?.addEventListener('click', async () => {
+      window.soundEngine?.playClick();
+      if (!activeAccount) return;
+      activeAccount.skinType = activeAccount.skinType === 'slim' ? 'classic' : 'slim';
+      try { await api.updateAccountSkinType(activeAccount.id, activeAccount.skinType, activeGameDir); } catch {}
+      syncHomeModelLabel();
+      refreshStudioSkinViewer();
+      refreshSkinViewerTextures();
+      window.toast?.info('Model Toggled', `Switched to ${activeAccount.skinType === 'slim' ? 'Alex Slim (3px)' : 'Steve Classic (4px)'}.`);
     });
 
     // Jump to Cape Library from Studio
@@ -1186,7 +1277,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     refreshStudioSkinViewer();
   }
 
-  function refreshStudioSkinViewer() {
+  async function refreshStudioSkinViewer() {
     if (!studioSkinViewer) return;
     try {
       if (typeof studioSkinViewer.setSize === 'function') {
@@ -1201,19 +1292,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       const skin = activeAccount?.skinUrl || 'assets/skins/steve.png';
-      const model = activeAccount?.skinType === 'slim' ? 'slim' : 'default';
-      const pSkin = studioSkinViewer.loadSkin(skin, { model });
+      const pSkin = studioSkinViewer.loadSkin(skin, { model: 'auto-detect' });
       if (pSkin && typeof pSkin.catch === 'function') {
         pSkin.catch((err) => {
           console.warn('Primary skin failed, falling back to local Steve:', err);
-          studioSkinViewer.loadSkin('assets/skins/steve.png', { model: 'default' });
+          studioSkinViewer.loadSkin('assets/skins/steve.png', { model: 'auto-detect' });
         });
       }
 
       const applyThinStudioScaling = () => {
         if (studioSkinViewer?.playerObject?.cape?.cape) {
-          studioSkinViewer.playerObject.cape.cape.scale.x = activeAccount?.capeFlipped ? 1 : -1;
-          studioSkinViewer.playerObject.cape.cape.scale.z = 1.0;
+          // NEVER use scale.x = -1 — negative scale turns the 3D cape mesh inside-out!
+          studioSkinViewer.playerObject.cape.cape.scale.x = 1;
+          studioSkinViewer.playerObject.cape.cape.scale.y = 1;
+          studioSkinViewer.playerObject.cape.cape.scale.z = 1;
         }
         if (studioSkinViewer?.playerObject?.elytra) {
           studioSkinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.005));
@@ -1222,7 +1314,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
 
       if (activeAccount?.capeUrl) {
-        const p = studioSkinViewer.loadCape(activeAccount.capeUrl, {
+        const capeSrc = await resolveCapeSource(activeAccount.capeUrl, activeAccount.capeFlipped);
+        const p = studioSkinViewer.loadCape(capeSrc, {
           backEquipment: currentEquipment || 'cape'
         });
         if (p && typeof p.then === 'function') p.then(applyThinStudioScaling).catch(() => {});
@@ -1603,7 +1696,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         card.querySelector('.btn-vault-del').addEventListener('click', async () => {
           window.soundEngine?.playClick();
-          if (confirm(`Remove "${item.name}" from your saved custom vault?`)) {
+          if (await showConfirmModal('Remove Vault Item', `Remove "${item.name}" from your saved custom vault?`, 'Remove')) {
             if (isSkin) {
               await api.removeSavedSkin(item.id);
             } else {
@@ -1665,17 +1758,73 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderSavedVault('skins');
   }
 
-  function refreshSkinViewerTextures() {
+  async function resolveCapeSource(url, flipped) {
+    if (!url || !flipped) return url;
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const w = img.width;
+          const h = img.height;
+          const cv = document.createElement('canvas');
+          cv.width = w;
+          cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          // Mirror standard Minecraft cape front & back UV rects (64x32 scaled proportionally)
+          const sx = w / 64;
+          const sy = h / 32;
+          const mirrorRect = (x, y, rw, rh) => {
+            const rx = Math.round(x * sx);
+            const ry = Math.round(y * sy);
+            const rwd = Math.round(rw * sx);
+            const rhd = Math.round(rh * sy);
+            if (rwd <= 0 || rhd <= 0) return;
+            const tmp = document.createElement('canvas');
+            tmp.width = rwd;
+            tmp.height = rhd;
+            const tctx = tmp.getContext('2d');
+            tctx.translate(rwd, 0);
+            tctx.scale(-1, 1);
+            tctx.drawImage(img, rx, ry, rwd, rhd, 0, 0, rwd, rhd);
+            ctx.clearRect(rx, ry, rwd, rhd);
+            ctx.drawImage(tmp, rx, ry);
+          };
+          mirrorRect(1, 1, 10, 16);
+          mirrorRect(12, 1, 10, 16);
+          resolve(cv.toDataURL('image/png'));
+        } catch {
+          resolve(url);
+        }
+      };
+      img.onerror = () => resolve(url);
+      img.src = url;
+    });
+  }
+
+  async function refreshSkinViewerTextures() {
     if (!skinViewer) return;
     const skin = activeAccount?.skinUrl || 'assets/skins/steve.png';
-    skinViewer.loadSkin(skin, {
+    const homeModelBtn = document.getElementById('btn-home-skin-model');
+    if (homeModelBtn) {
+      homeModelBtn.textContent = activeAccount?.skinType === 'slim' ? 'Model: Slim' : 'Model: Classic';
+    }
+    const pSkin = skinViewer.loadSkin(skin, {
       model: activeAccount?.skinType === 'slim' ? 'slim' : 'auto-detect'
     });
+    if (pSkin && typeof pSkin.catch === 'function') {
+      pSkin.catch(() => {
+        skinViewer.loadSkin('assets/skins/steve.png', { model: 'auto-detect' });
+      });
+    }
 
     const applyThinMainScaling = () => {
       if (skinViewer?.playerObject?.cape?.cape) {
-        skinViewer.playerObject.cape.cape.scale.x = activeAccount?.capeFlipped ? 1 : -1;
-        skinViewer.playerObject.cape.cape.scale.z = 1.0;
+        // NEVER use scale.x = -1 — negative scale turns the 3D cape mesh inside-out!
+        skinViewer.playerObject.cape.cape.scale.x = 1;
+        skinViewer.playerObject.cape.cape.scale.y = 1;
+        skinViewer.playerObject.cape.cape.scale.z = 1;
       }
       if (skinViewer?.playerObject?.elytra) {
         skinViewer.playerObject.elytra.leftWing?.children?.forEach((c) => (c.scale.z = 0.005));
@@ -1684,7 +1833,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     if (activeAccount?.capeUrl) {
-      const p = skinViewer.loadCape(activeAccount.capeUrl, {
+      const capeSrc = await resolveCapeSource(activeAccount.capeUrl, activeAccount.capeFlipped);
+      const p = skinViewer.loadCape(capeSrc, {
         backEquipment: currentEquipment || 'cape'
       });
       if (p && typeof p.then === 'function') p.then(applyThinMainScaling).catch(() => {});
@@ -3557,13 +3707,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
         badge.textContent = names[engineId] || `Active: ${engineId}`;
       }
-      const mockFps = document.getElementById('mock-fps-text');
-      if (mockFps) {
-        if (engineId === 'apex_hyperspeed') mockFps.innerHTML = '642 FPS <span style="font-size: 9px; opacity: 0.8;">[Apex]</span>';
-        else if (engineId === 'potato_2gb') mockFps.innerHTML = '75 FPS <span style="font-size: 9px; opacity: 0.8;">[Cool 3-4GB]</span>';
-        else if (engineId === 'pvp_competitive') mockFps.innerHTML = '510 FPS <span style="font-size: 9px; opacity: 0.8;">[0ms Lag]</span>';
-        else if (engineId === 'cinematic_shaders') mockFps.innerHTML = '144 FPS <span style="font-size: 9px; opacity: 0.8;">[Shaders]</span>';
-      }
     };
 
     updateEngineDisplay(currentActiveEngine);
@@ -3867,7 +4010,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       window.toast?.warning('Protected Profile', 'Default release and snapshot installations cannot be deleted.');
       return;
     }
-    const confirmed = confirm(`Are you sure you want to permanently delete installation "${instName}"?`);
+    const confirmed = await showConfirmModal('Delete Installation', `Permanently delete installation "${instName}"?`, 'Delete');
     if (!confirmed) return;
 
     customInstallations = customInstallations.filter((i) => i.id !== instId);

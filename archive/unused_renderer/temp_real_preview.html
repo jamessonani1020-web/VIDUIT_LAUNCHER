@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIDUIT Launcher 1.1.0</title>
+  <link rel="stylesheet" href="css/main.css">
+<style>#splash-loading-screen { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }</style></head>
+<body>
+
+  <!-- Startup Loading Screen -->
+  <div id="splash-loading-screen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo-tile">
+        <img src="assets/logo.png" class="splash-app-logo" alt="VIDUIT Launcher Logo" />
+      </div>
+      <div class="splash-logo-row">
+        <span class="splash-title-bold">VIDUIT</span>
+        <span class="splash-title-sub">LAUNCHER 1.1.0</span>
+      </div>
+      <div class="splash-status-text" id="splash-status">Optimizing ApexFPS Game Engine...</div>
+      <div class="splash-progress-track">
+        <div class="splash-progress-bar" id="splash-bar"></div>
+      </div>
+      <div class="splash-features-badges">
+        <span class="badge-tag">ZGC Java 21+</span>
+        <span class="badge-tag">Dedicated GPU</span>
+        <span class="badge-tag">Cracked Sync</span>
+        <span class="badge-tag">Apex Latency</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Titlebar matching standard Minecraft launchers -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <img src="assets/logo.png" class="titlebar-app-icon" alt="VIDUIT Logo" />
+        <div class="titlebar-title">VIDUIT Launcher 1.1.0</div>
+      </div>
+
+
+      <div class="titlebar-right">
+        <!-- Diagnostic Logs vector link -->
+        <a class="titlebar-link" href="#" id="link-view-logs" title="View Game & Error Logs">
+          <svg viewBox="0 0 24 24" style="fill: currentColor; width: 15px; height: 15px;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          <span>Error Logs</span>
+        </a>
+
+        <!-- Discord vector link -->
+        <a class="titlebar-link" href="#" id="link-discord" title="Join Discord">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span>Join our Discord</span>
+        </a>
+
+        <!-- Window Controls -->
+        <div class="win-controls">
+          <button id="btn-minimize" class="win-btn win-btn-minimize" title="Minimize">
+            <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M19 13H5v-2h14v2z"/></svg>
+          </button>
+          <button id="btn-maximize" class="win-btn win-btn-maximize" title="Maximize">
+            <svg viewBox="0 0 24 24" style="width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2;"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </button>
+          <button id="btn-close" class="win-btn win-btn-close" title="Close">
+            <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="main-body">
+
+      <!-- Left Sidebar (Screenshot 1) -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          
+          <!-- User Profile (Clickable to switch accounts & customize skin/cape) -->
+          <div id="sidebar-user-card" class="user-profile-card" tabindex="0" role="button" title="Click to Open Player Accounts">
+            <img id="sidebar-user-avatar" class="user-avatar-head" src="https://minotar.net/avatar/Player/36" alt="Avatar"/>
+            <div class="user-profile-info">
+              <span class="user-subtext">Logged in as</span>
+              <span id="sidebar-user-name" class="user-name">Player</span>
+            </div>
+          </div>
+
+          <!-- Navigation Items -->
+          <div class="sidebar-nav-list">
+            <!-- Launcher Settings (Gear icon) -->
+            <div id="nav-btn-settings" class="sidebar-item" title="Open Launcher Settings">
+              <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              <span>Launcher Settings</span>
+            </div>
+
+            <!-- Installations Manager (Box icon with Plus on right) -->
+            <div id="nav-btn-installations" class="sidebar-item sidebar-item-manager" title="Installations Manager">
+              <div class="sidebar-item-left">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>
+                <span>Installations Manager</span>
+              </div>
+              <div id="btn-quick-new-inst" class="btn-plus-icon" title="New Installation">
+                <svg viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </div>
+            </div>
+
+            <!-- VIDUIT Apex Client Hub (Real Double FPS Engine) -->
+            <div id="nav-btn-client" class="sidebar-item" title="Open VIDUIT Apex Client Hub">
+              <svg viewBox="0 0 24 24" style="fill: #38bdf8;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>VIDUIT Apex Client</span>
+              <span class="badge-fps-pro">600+ FPS</span>
+            </div>
+          </div>
+
+          <!-- Installations List in Sidebar (Only Snapshot, Release, and Custom Installations) -->
+          <div id="sidebar-installations" class="sidebar-installations-list">
+            <div id="sidebar-installations-real" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+              <!-- Latest Snapshot -->
+              <div class="installation-item" data-id="latest-snapshot">
+                <div class="installation-left">
+                  <img class="inst-icon" src="assets/dirt.svg" alt="Snapshot"/>
+                  <span class="inst-name">Latest Snapshot</span>
+                </div>
+              </div>
+
+              <!-- Latest Release -->
+              <div class="installation-item" data-id="latest-release">
+                <div class="installation-left">
+                  <img class="inst-icon" src="assets/grass.svg" alt="Release"/>
+                  <span class="inst-name">Latest Release</span>
+                </div>
+              </div>
+
+              <!-- Custom Installed Profiles list populated by JS -->
+              <div id="sidebar-custom-installations" style="display: flex; flex-direction: column; gap: 10px; width: 100%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar Bottom PLAY Button (Screenshot 1) -->
+        <div class="sidebar-bottom">
+          <button id="btn-play-game" class="btn-play-rectangular" title="Launch Minecraft">
+            <span class="play-main-text">PLAY</span>
+            <span id="play-selected-version-text" class="play-sub-text">fabric-loader-0.18.4-1.21.11</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Background Atmosphere Overlay -->
+      <div class="bg-stage-overlay"></div>
+
+      <!-- Right Main Content Area -->
+      <main class="content-area">
+
+        <!-- =========================================================
+             VIEW 1: HOME / SKIN & CAPE STAGE (Standard skinview3d)
+             ========================================================= -->
+        <section id="view-home" class="view-screen active">
+          <div class="skinview3d-stage">
+            
+            <!-- Open Source Standard skinview3d 3D Character Box -->
+            <div class="skinview3d-canvas-box">
+              <canvas id="skinview3d-canvas"></canvas>
+              <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
+                Drag with mouse to rotate • Scroll to zoom
+              </div>
+            </div>
+
+            <!-- Skin & Cape Customization Panel (No Restrictions) -->
+            <div class="skin-controls-panel">
+              <h2 class="skin-controls-title">Skin & Cape Studio (No Restrictions)</h2>
+              <p style="font-size: 12px; color: #94a3b8; line-height: 1.4;">
+                Upload ANY skin and cape. Integrated Universal Sync ensures both cracked and real players will see your avatar in multiplayer!
+              </p>
+
+              <!-- Animation Controller -->
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label class="form-label">Avatar Animation</label>
+                <div class="loader-pills">
+                  <button class="loader-pill active" id="anim-btn-idle">Idle</button>
+                  <button class="loader-pill" id="anim-btn-walk">Walk</button>
+                  <button class="loader-pill" id="anim-btn-run">Run</button>
+                  <button class="loader-pill" id="anim-btn-fly">Fly</button>
+                </div>
+              </div>
+
+              <!-- Back Equipment: Cape or Elytra Wings -->
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label class="form-label">Back Equipment &amp; Perspective</label>
+                <div class="loader-pills">
+                  <button class="loader-pill active" id="equip-btn-cape" title="Show Cape">Cape</button>
+                  <button class="loader-pill" id="equip-btn-elytra" title="Show Elytra Wings (Cape Texture Applied)">Elytra Wings</button>
+                  <button class="loader-pill" id="anim-btn-rotate-view" title="Turn Character to Inspect Cape">Turn 180°</button>
+                  <button class="loader-pill" id="anim-btn-front-view" title="View Character Front">Front</button>
+                  <button class="loader-pill" id="anim-btn-flip-cape" title="Flip Cape Left/Right Orientation">
+                    <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+                    <span>Flip Cape</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Skin Buttons -->
+              <div class="skin-actions-grid">
+                <button id="btn-skin-upload-file" class="btn-skin-action" title="Upload Custom Skin (.png)">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; flex-shrink: 0;"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                  <span>Upload Skin</span>
+                </button>
+                <button id="btn-skin-download-file" class="btn-skin-action" title="Download currently equipped skin as PNG">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; flex-shrink: 0;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  <span>Download</span>
+                </button>
+                <button id="btn-skin-by-url" class="btn-skin-action" title="Fetch Skin by Username / URL">
+                  <span>Skin URL</span>
+                </button>
+              </div>
+
+              <!-- Cape Controls -->
+              <div class="form-group" style="margin-bottom: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label class="form-label" style="margin-bottom: 0;">Legendary Cape Vault (200+ Capes)</label>
+                  <button id="btn-browse-capes-vault" class="btn-email-action" style="padding: 2px 8px; font-size: 10px; display: flex; align-items: center; gap: 4px;" title="Browse all 200+ Capes in Library">
+                    <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <span>Browse Library</span>
+                  </button>
+                </div>
+
+                <select id="select-cape-vault" class="settings-select" style="width: 100%;" title="Select Cape Preset" aria-label="Select Cape Preset">
+                  <option value="">Select Cape...</option>
+                </select>
+              </div>
+
+              <div class="skin-actions-grid">
+                <button id="btn-cape-upload-file" class="btn-skin-action" title="Upload Custom Cape (.png)" aria-label="Upload Custom Cape (.png)">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; flex-shrink: 0;"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                  <span>Upload Cape</span>
+                </button>
+                <button id="btn-cape-download-file" class="btn-skin-action" title="Download currently equipped cape as PNG">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; flex-shrink: 0;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  <span>Download</span>
+                </button>
+                <button id="btn-remove-cape-legacy" class="btn-skin-action" style="color: #f87171;" title="Remove Cape" aria-label="Remove Cape">
+                  <span>Remove</span>
+                </button>
+              </div>
+
+              <!-- Universal Cross-Player Visibility Sync -->
+              <button id="btn-sync-all-players" class="btn-skin-action" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; justify-content: center; padding: 12px; margin-top: 8px;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                <span>Universal Sync (Cracked & Real Players See It)</span>
+              </button>
+
+              <!-- My Saved Custom Skins & Capes Vault -->
+              <div class="custom-vault-container" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <label class="form-label" style="margin-bottom: 0; display: flex; align-items: center; gap: 6px;">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: #818cf8;"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H8v-2h8v2zm0-4H8V6h8v2z"/></svg>
+                    <span>My Saved Custom Vault</span>
+                  </label>
+                  <div style="display: flex; gap: 6px;">
+                    <button id="btn-save-current-skin" class="btn-email-action" style="padding: 3px 8px; font-size: 10px;" title="Save active skin to vault">+ Save Skin</button>
+                    <button id="btn-save-current-cape" class="btn-email-action" style="padding: 3px 8px; font-size: 10px;" title="Save active cape to vault">+ Save Cape</button>
+                  </div>
+                </div>
+
+                <!-- Vault Toggle Tabs -->
+                <div class="loader-pills" style="margin-bottom: 8px;">
+                  <button class="loader-pill active" id="vault-tab-skins">Saved Skins (<span id="vault-skins-count">0</span>)</button>
+                  <button class="loader-pill" id="vault-tab-capes">Saved Capes (<span id="vault-capes-count">0</span>)</button>
+                </div>
+
+                <!-- Vault List Container -->
+                <div id="vault-items-grid" class="vault-items-grid" style="max-height: 160px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; padding-right: 4px;">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: INSTALLATIONS MANAGER (Screenshot 3)
+             ========================================================= -->
+        <section id="view-installations" class="view-screen">
+          <!-- Top Navigation Header with Back to Launcher Button -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px;">
+            <button id="btn-close-inst-view" class="btn-back-to-launcher" title="Return to Launcher Home">
+              <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              <span>Back to Launcher</span>
+            </button>
+            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Installations &amp; Content Hub</div>
+          </div>
+
+          <!-- Top Tabs (Screenshot 3) -->
+          <div class="installations-header-tabs" style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 14px;">
+            <div class="inst-tabs-nav has-sliding-indicator content-tabs-track" style="display: flex; gap: 4px; overflow-x: auto; align-items: center;">
+              <span class="inst-tab-link active" data-tab="inst-list">Installations</span>
+              <span class="inst-tab-link" data-tab="modpacks">Modpacks</span>
+              <span class="inst-tab-link" data-tab="mods">Mods</span>
+              <span class="inst-tab-link" data-tab="resourcepacks">Resource Packs</span>
+              <span class="inst-tab-link" data-tab="shaders">Shaders</span>
+              <span class="inst-tab-link" data-tab="skins">Skins</span>
+              <span class="inst-tab-link" data-tab="capes">Capes</span>
+              <span class="inst-tab-link" data-tab="maps">Maps</span>
+              <span class="inst-tab-link" data-tab="datapacks">Data Packs</span>
+            </div>
+          </div>
+
+          <!-- Actions Row -->
+          <div class="inst-actions-row">
+            <button id="btn-open-new-inst-modal" class="btn-inst-action">
+              <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              <span>New installation</span>
+            </button>
+            <button id="btn-import-modpack" class="btn-inst-action">
+              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              <span>Import modpack</span>
+            </button>
+            <button id="btn-reset-reload-versions" class="btn-inst-action" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;" title="Reset all versions cache and reload freshly from Mojang & Fabric">
+              <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              <span>Reset &amp; Reload All Versions</span>
+            </button>
+            <div class="search-input-wrap" style="flex: 1; max-width: 280px; margin-left: auto;">
+              <svg viewBox="0 0 24 24" class="search-icon"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input id="inst-search-input" type="text" class="content-search-input" placeholder="Search installations..." style="padding: 7px 12px 7px 32px; font-size: 12px;" />
+            </div>
+          </div>
+
+          <!-- Installations Table/List matching Screenshot 3 -->
+          <div id="full-installations-list" class="inst-cards-list">
+            <!-- Skeletal shimmer placeholder during loading -->
+            <div id="inst-skeleton" class="skeleton-list">
+              <div class="skeleton-row-card"><div class="skeleton skeleton-icon-large"></div><div style="flex:1;"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-sub"></div></div></div>
+              <div class="skeleton-row-card"><div class="skeleton skeleton-icon-large"></div><div style="flex:1;"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-sub"></div></div></div>
+              <div class="skeleton-row-card"><div class="skeleton skeleton-icon-large"></div><div style="flex:1;"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-sub"></div></div></div>
+            </div>
+
+            <div id="inst-real-container" style="display: none;">
+              <!-- Latest Snapshot -->
+              <div class="inst-row-card" data-ver="latest-snapshot">
+                <div class="inst-row-left">
+                  <img class="inst-row-icon" src="assets/dirt.svg" alt="Snapshot"/>
+                  <div>
+                    <div class="inst-row-title">Latest Snapshot</div>
+                    <div class="inst-row-sub">Snapshot 24w40a</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Latest Release -->
+              <div class="inst-row-card" data-ver="latest-release">
+                <div class="inst-row-left">
+                  <img class="inst-row-icon" src="assets/grass.svg" alt="Release"/>
+                  <div>
+                    <div class="inst-row-title">Latest Release</div>
+                    <div class="inst-row-sub">Release 1.21.1</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Custom Profiles (e.g. release 1.21.11 fabric-loader-0.18.4) -->
+              <div id="inst-custom-rows"></div>
+            </div>
+          </div>
+
+          <!-- =========================================================
+               CONTENT BROWSER PANEL (Modpacks, Mods, Resource Packs, Shaders, Maps, Data Packs)
+               ========================================================= -->
+          <div id="content-browser-panel" class="content-browser-panel" style="display: none;">
+
+            <!-- ApexFPS Quick Booster Suite Banner -->
+            <div id="apex-fps-suite-banner" class="apex-suite-card">
+              <div class="apex-suite-left">
+                <div class="apex-suite-badge">
+                  <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>REAL FPS ENGINE</span>
+                </div>
+                <div class="apex-suite-title">ApexFPS Double Engine Suite (Sodium + FerriteCore + Lithium)</div>
+                <div class="apex-suite-sub">
+                  Doubles raw FPS (400 avg -> 600-800+ FPS) • Low-Spec 2-3GB RAM PC mode (solid 60 FPS on budget laptops)
+                </div>
+              </div>
+              <div class="apex-suite-actions">
+                <button id="btn-install-fps-suite" class="btn-apex-action" title="Install compatible Sodium, FerriteCore, Lithium, ImmediatelyFast & EntityCulling in 1-Click">
+                  <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>1-Click Double FPS</span>
+                </button>
+                <button id="btn-toggle-lowspec-mode" class="btn-apex-secondary" title="Locks heap memory, optimizes options.txt, and enables 60 FPS mode for 2-3GB PCs">
+                  <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M6 4h12v16H6zm2 3v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm6-8v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM4 2h16v20H4z"/></svg>
+                  <span>2-3GB Low-Spec Mode</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Toolbar -->
+            <div class="content-search-bar">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" class="search-icon"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input id="content-search-input" type="text" class="content-search-input" placeholder="Search mods, modpacks, shaders..." />
+              </div>
+              <select id="content-version-filter" class="content-select-filter" title="Filter by Minecraft Game Version">
+                <option value="all">All Game Versions</option>
+                <option value="1.21.11" selected>MC 1.21.11 (Active)</option>
+                <option value="1.21.10">MC 1.21.10</option>
+                <option value="1.21.9">MC 1.21.9</option>
+                <option value="1.21.8">MC 1.21.8</option>
+                <option value="1.21.7">MC 1.21.7</option>
+                <option value="1.21.6">MC 1.21.6</option>
+                <option value="1.21.5">MC 1.21.5</option>
+                <option value="1.21.4">MC 1.21.4</option>
+                <option value="1.21.3">MC 1.21.3</option>
+                <option value="1.21.2">MC 1.21.2</option>
+                <option value="1.21.1">MC 1.21.1</option>
+                <option value="1.20.6">MC 1.20.6</option>
+                <option value="1.20.1">MC 1.20.1</option>
+                <option value="1.19.4">MC 1.19.4</option>
+                <option value="1.18.2">MC 1.18.2</option>
+                <option value="1.16.5">MC 1.16.5</option>
+                <option value="1.12.2">MC 1.12.2</option>
+                <option value="1.8.9">MC 1.8.9</option>
+              </select>
+              <select id="content-sort-select" class="content-select-filter">
+                <option value="downloads">Most Popular</option>
+                <option value="relevance">Relevance</option>
+                <option value="newest">Recently Added</option>
+                <option value="updated">Recently Updated</option>
+              </select>
+              <button id="btn-content-search" class="btn-inst-action" style="padding: 8px 16px;">
+                <span>Search</span>
+              </button>
+            </div>
+
+            <!-- Cape Categories Filter Pills (Live for 260 Capes) -->
+            <div id="cape-filter-row" class="cape-filter-pills" style="display: none;">
+              <button class="cape-pill active" data-cat="all">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                <span>All (260)</span>
+              </button>
+              <button class="cape-pill" data-cat="official">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+                <span>Official Mojang (44)</span>
+              </button>
+              <button class="cape-pill" data-cat="realms">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
+                <span>Realms Capes</span>
+              </button>
+              <button class="cape-pill" data-cat="optifine">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>OptiFine Series (11)</span>
+              </button>
+              <button class="cape-pill" data-cat="pvp">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 17.93V18h-2v1.93A8 8 0 0 1 4.07 13H6v-2H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 11H18v2h1.93A8 8 0 0 1 13 19.93zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
+                <span>PvP &amp; Clients</span>
+              </button>
+              <button class="cape-pill" data-cat="anime">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Anime &amp; Pop</span>
+              </button>
+              <button class="cape-pill" data-cat="mobs">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 4.5c1.38 0 2.5 1.12 2.5 2.5S13.38 12.5 12 12.5 9.5 11.38 9.5 10s1.12-2.5 2.5-2.5z"/></svg>
+                <span>Mobs &amp; Biomes</span>
+              </button>
+              <button class="cape-pill" data-cat="aesthetics">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: currentColor;"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+                <span>Aesthetics &amp; Flags</span>
+              </button>
+            </div>
+
+
+            <!-- Download Notification Banner -->
+            <div id="content-download-progress" class="download-progress-banner" style="display: none;">
+              <div class="dl-info-row">
+                <span id="dl-title-text" class="dl-title">Downloading item...</span>
+                <span id="dl-percent-text" class="dl-percent">0%</span>
+              </div>
+              <div class="dl-progress-track">
+                <div id="dl-progress-bar" class="dl-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div id="content-cards-container" class="content-cards-grid">
+              <!-- Cards rendered dynamically -->
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: LAUNCHER SETTINGS (Screenshot 2)
+             ========================================================= -->
+        <section id="view-settings" class="view-screen">
+          <!-- Top Navigation Header with Back to Launcher Button -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px;">
+            <button id="btn-close-settings-view" class="btn-back-to-launcher" title="Return to Launcher Home">
+              <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              <span>Back to Launcher</span>
+            </button>
+            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Launcher Settings</div>
+          </div>
+
+          <!-- Top Tabs with Sliding Glider Track -->
+          <div class="settings-tabs-header-wrap" style="display: flex; margin-bottom: 16px;">
+            <div class="settings-tabs-header has-sliding-indicator" style="display: flex; gap: 4px;">
+              <span class="settings-tab-btn active" id="tab-settings-general" data-target="general">General</span>
+              <span class="settings-tab-btn" id="tab-settings-controls" data-target="controls">Controls &amp; Keybinds</span>
+              <span class="settings-tab-btn" id="tab-settings-about" data-target="about">About</span>
+            </div>
+          </div>
+
+          <!-- Tab 1: General Settings Grid -->
+          <div id="panel-settings-general" class="settings-grid-layout">
+            
+            <!-- Left Column -->
+            <div class="settings-column">
+              <!-- Appearance -->
+              <div>
+                <h3 class="settings-section-title">Appearance</h3>
+                
+                <div class="settings-row">
+                  <span class="settings-row-label">Language</span>
+                  <select id="setting-language" class="settings-select" title="Language" aria-label="Language">
+                    <option value="en">English (US)</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                  </select>
+                  <span class="settings-row-desc">You need to restart the launcher to apply the changes.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Accent Color</span>
+                  <select id="setting-accent" class="settings-select" title="Accent Color" aria-label="Accent Color">
+                    <option value="#cbd5e1">#cbd5e1 (Default Slate)</option>
+                    <option value="#38bdf8">#38bdf8 (Sky Blue)</option>
+                    <option value="#34d399">#34d399 (Emerald Green)</option>
+                    <option value="#f59e0b">#f59e0b (Amber Gold)</option>
+                  </select>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Dark Theme</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-dark-theme" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Interface -->
+              <div>
+                <h3 class="settings-section-title">Interface</h3>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Installations Sorting</span>
+                  <select id="setting-inst-sorting" class="settings-select" title="Installations Sorting" aria-label="Installations Sorting">
+                    <option value="name">Sort installations by name</option>
+                    <option value="played">Sort by last played</option>
+                  </select>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Hide Default Installations</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-hide-default" class="mc-checkbox" />
+                    <span class="checkbox-label-text">Disabled</span>
+                  </label>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Show Launcher Console</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-show-console" class="mc-checkbox" />
+                    <span class="checkbox-label-text">Disabled</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="settings-column">
+              <!-- Native Title Bar -->
+              <div>
+                <h3 class="settings-section-title">Native Title Bar</h3>
+                <label class="settings-checkbox-item">
+                  <input type="checkbox" id="setting-native-titlebar" class="mc-checkbox" />
+                  <span class="checkbox-label-text">Disabled</span>
+                </label>
+              </div>
+
+              <!-- Performance -->
+              <div>
+                <h3 class="settings-section-title">Performance &amp; ApexFPS Engine</h3>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">ApexFPS JVM Optimization Engine</span>
+                  <select id="setting-fps-profile" class="settings-select" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
+                    <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
+                    <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
+                    <option value="pvp_competitive">Competitive PvP Low-Latency</option>
+                    <option value="potato_pc">Low-End PC &amp; Budget RAM Saver</option>
+                    <option value="shenandoah">Shenandoah Ultra-Concurrent GC</option>
+                  </select>
+                  <span class="settings-row-desc">Generational ZGC sub-millisecond GC completely eliminates micro-stutters and frame drops.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">RAM Allocation (MB)</span>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="range" id="setting-ram-slider" min="1024" max="16384" step="512" value="4096" style="flex: 1;" title="RAM Allocation Slider" aria-label="RAM Allocation Slider" />
+                    <span id="setting-ram-text" style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #38bdf8; min-width: 70px;">4096 MB</span>
+                  </div>
+                  <span class="settings-row-desc">Allocates dedicated high-speed heap memory to Minecraft.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Allow Xmx Arguments</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-allow-xmx" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                  <span class="settings-row-desc">Automatically configures -Xms and -Xmx heap parameters.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Use Dedicated GPU</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-dedicated-gpu" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                  <span class="settings-row-desc">Forces the use of high-performance NVIDIA / AMD GPU on Windows.</span>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div>
+                <h3 class="settings-section-title">Features</h3>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Discord Rich Presence</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-discord-rpc" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">DNS Override</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-dns-override" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                  <span class="settings-row-desc">Override DNS settings with low-ping gaming providers.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Force LAN Offline Mode</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-lan-offline" class="mc-checkbox" />
+                    <span class="checkbox-label-text">Disabled</span>
+                  </label>
+                  <span class="settings-row-desc">Force LAN servers to run in offline mode for cracked players.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Modern Forge installer</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-modern-forge" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled</span>
+                  </label>
+                  <span class="settings-row-desc">More reliable Forge / NeoForge installs. Disable to use the legacy installer.</span>
+                </div>
+
+                <div class="settings-row">
+                  <span class="settings-row-label">Close Launcher on Game Launch</span>
+                  <label class="settings-checkbox-item">
+                    <input type="checkbox" id="setting-close-on-launch" class="mc-checkbox" checked />
+                    <span class="checkbox-label-text">Enabled (Saves RAM &amp; CPU)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+                <button id="btn-save-settings" class="btn-save-modal">Save</button>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Tab 2: Controls & Keybindings (Editable & Importable) -->
+          <div id="panel-settings-controls" class="settings-about-panel" style="display: none; flex-direction: column; gap: 14px;">
+            
+            <!-- Controls Actions Row -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: rgba(255, 255, 255, 0.05); padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btn-import-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; background: rgba(99, 102, 241, 0.25); border-color: rgba(129, 140, 248, 0.4); color: #c7d2fe;" title="Import keybindings and layout from other launchers">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  <span>Import from Other Launcher</span>
+                </button>
+                <button id="btn-export-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px;" title="Export backup of your controls">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 4v2h14V4H5zm0 10h4v6h6v-6h4l-7-7-7 7z"/></svg>
+                  <span>Export Backup</span>
+                </button>
+                <button id="btn-reset-controls" class="btn-skin-action" style="padding: 7px 14px; font-size: 11px; color: #f87171;" title="Reset controls to factory defaults">
+                  <span>Reset Defaults</span>
+                </button>
+              </div>
+
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <div class="loader-pills" style="margin-bottom: 0;">
+                  <button class="loader-pill active" id="btn-ctrl-mode-pc">PC Keybinds</button>
+                  <button class="loader-pill" id="btn-ctrl-mode-mobile">Mobile Touch Layout</button>
+                </div>
+                <button id="btn-save-controls" class="btn-save-modal" style="margin-top: 0; padding: 7px 18px; font-size: 12px; background: linear-gradient(135deg, #818cf8, #6366f1); border-color: rgba(255, 255, 255, 0.25); color: #fff;">Save Controls</button>
+              </div>
+            </div>
+
+            <!-- PC Keybinds View -->
+            <div id="controls-pc-section" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="about-card" style="padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h4 style="font-size: 14px; font-weight: 700; color: #ffffff;">Keyboard &amp; Mouse Keybindings (Minecraft options.txt)</h4>
+                  <span style="font-size: 11px; color: #94a3b8;">Click any key button and press a new key to rebind</span>
+                </div>
+                <div id="controls-keybinds-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px;">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tab 3: About & Owner Details Panel -->
+          <div id="panel-settings-about" class="settings-about-panel" style="display: none;">
+            
+            <div class="about-header-card">
+              <img src="assets/logo.png" class="about-app-logo" alt="VIDUIT Launcher Logo" />
+              <div class="about-header-text">
+                <div class="about-app-title">
+                  <span>VIDUIT_LAUNCHER</span>
+                  <span class="about-version-badge">v1.1.0 Release</span>
+                </div>
+                <div class="about-app-subtitle">The World's Fastest, Lightest &amp; Highest FPS Cracked Minecraft Launcher</div>
+              </div>
+            </div>
+
+            <div class="about-details-grid">
+              
+              <!-- Owner & Creator Card -->
+              <div class="about-info-card">
+                <span class="about-card-title">Launcher Owner &amp; Creator</span>
+                <span class="about-card-value">James Sonani</span>
+                <span style="font-size: 11px; color: #94a3b8;">Lead Architecture &amp; Game Optimizer</span>
+              </div>
+
+              <!-- Contact & Email Card -->
+              <div class="about-info-card">
+                <span class="about-card-title">Developer &amp; Support Contact</span>
+                <div class="about-email-row">
+                  <span class="about-email-text" id="about-email-val">jamessonani1020@gmail.com</span>
+                  <button id="btn-copy-about-email" class="btn-email-action" title="Copy Email">Copy</button>
+                  <a href="mailto:jamessonani1020@gmail.com" class="btn-email-action" style="text-decoration:none;">Email</a>
+                </div>
+              </div>
+
+              <!-- Purpose & Mission Card -->
+              <div class="about-purpose-card">
+                <span class="about-card-title">Launcher Purpose &amp; Vision</span>
+                <p class="about-purpose-text" style="margin-top: 6px;">
+                  <strong>VIDUIT_LAUNCHER 1.1.0</strong> is built from the ground up for cracked and offline players who demand the highest frames-per-second, zero micro-stutter, and 100% freedom. It eliminates all cosmetic restrictions, allowing every player to wear custom skins and animated legendary capes visible across all multiplayer servers.
+                </p>
+
+                <div class="about-highlights-list">
+                  <div class="about-highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <span><strong>ApexFPS Engine:</strong> ZGC Java 21+ &amp; Aikar G1GC</span>
+                  </div>
+                  <div class="about-highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <span><strong>Zero Restrictions:</strong> Universal Skin &amp; Cape Sync</span>
+                  </div>
+                  <div class="about-highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <span><strong>Mod Hub:</strong> 1-Click Modrinth Packs &amp; Shaders</span>
+                  </div>
+                  <div class="about-highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <span><strong>Hardware Boost:</strong> Dedicated NVIDIA/AMD GPU lock</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Community & Discord Card -->
+              <div class="about-info-card" style="grid-column: span 2; display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+                <div>
+                  <span class="about-card-title">Community Discord (Collab Partner)</span>
+                  <div style="font-size: 13px; color: #cbd5e1; margin-top: 2px;">Connect with James Sonani &amp; players on Discord (Official Viduit server coming soon): <span style="color: #38bdf8; font-family: var(--font-mono);">https://discord.gg/D32M9KZ6xx</span></div>
+                </div>
+                <button id="btn-about-join-dc" class="btn-email-action" style="background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 8px 16px; font-size: 12px;">
+                  Join Discord
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: PLAYER ACCOUNTS (Screenshot 2 Standard Offline UI)
+             ========================================================= -->
+        <section id="view-accounts" class="view-screen">
+          <div class="accounts-screen-layout">
+            
+            <!-- Left Pane matching Screenshot 2 -->
+            <div class="accounts-left-pane">
+              <div>
+                <button id="btn-accounts-back" class="btn-back-to-launcher">
+                  <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                  <span>Back to Launcher</span>
+                </button>
+
+                <div class="accounts-brand-title">
+                  <div class="accounts-brand-row">
+                    <img src="assets/logo.png" class="accounts-brand-icon" alt="VIDUIT Logo" />
+                    <div>
+                      <span class="brand-bold">VIDUIT</span>
+                      <span class="brand-light"> launcher 1.1.0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Active Account Status & Switcher -->
+                <div class="accounts-dropdown-section">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label class="accounts-section-label" style="margin: 0;">Currently Active Player</label>
+                    <span id="current-active-badge" class="badge-tag" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8;">Active</span>
+                  </div>
+                  
+                  <select id="accounts-select-dropdown" class="accounts-select-box" title="Switch Active Account" aria-label="Switch Active Account">
+                    <!-- Populated dynamically -->
+                  </select>
+
+                  <div class="accounts-actions-row">
+                    <button id="btn-account-logout" class="btn-account-logout">Log Out</button>
+                    <button id="btn-account-play-now" class="btn-account-play-small">Play</button>
+                  </div>
+                </div>
+
+                <!-- Saved Accounts List -->
+                <div style="margin-top: 18px;">
+                  <label class="accounts-section-label">All Saved Accounts</label>
+                  <div id="saved-accounts-list" class="saved-accounts-container">
+                    <!-- Rendered by JS: Cards with Head Avatar, Nickname, Switch and Delete -->
+                  </div>
+                </div>
+
+                <!-- Add & Login New Account Section -->
+                <div style="margin-top: 18px;">
+                  <label class="accounts-section-label">Login as New Cracked Player</label>
+                  <div class="accounts-add-form" style="display: block;">
+                    <input id="input-new-offline-user" class="form-input" type="text" placeholder="Enter player nickname..." maxlength="16" />
+                    <button id="btn-confirm-add-account" class="btn-confirm-add-acc" style="margin-top: 8px;">Login &amp; Switch Account</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Bottom Note -->
+              <div style="font-size: 11px; color: #64748b; line-height: 1.4;">
+                Offline / Cracked Mode Active • No Microsoft login required • Universal skin &amp; cape sync enabled
+              </div>
+
+            </div>
+
+            <!-- Right Pane: 3D Skin, Cape & Elytra Studio -->
+            <div class="accounts-right-scenery">
+              <div class="scenery-blur-backdrop"></div>
+              
+              <div class="skin-studio-overlay">
+                <!-- 3D Avatar Card -->
+                <div class="skin-avatar-card">
+                  <div class="skin-canvas-container" title="Click &amp; Drag with mouse to rotate">
+                    <canvas id="skin-viewer-canvas" width="240" height="310"></canvas>
+                  </div>
+
+                  <!-- Equipment Segmented Toggle (Cape vs Elytra) -->
+                  <div class="equipment-toggle-row">
+                    <button id="btn-equip-cape" class="btn-equip-toggle active" type="button" title="View &amp; Equip Cape">
+                      <svg viewBox="0 0 24 24" class="equip-icon"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+                      <span>Cape</span>
+                    </button>
+                    <button id="btn-equip-elytra" class="btn-equip-toggle" type="button" title="View &amp; Equip Elytra Wings">
+                      <svg viewBox="0 0 24 24" class="equip-icon"><path d="M21 3C11.5 3 4.5 10 3 19c2.5-1.5 6-2 9-1 3-3 6.5-6.5 9-15z"/></svg>
+                      <span>Elytra Wings</span>
+                    </button>
+                  </div>
+
+                  <div class="skin-model-actions">
+                    <button id="btn-flip-skin-view" class="btn-skin-tool" type="button" title="Rotate player 180 degrees">
+                      <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+                      <span>Rotate Front / Back</span>
+                    </button>
+                    <button id="btn-toggle-skin-type" class="btn-skin-tool" type="button" title="Switch Steve (Classic 4px) or Alex (Slim 3px)">
+                      <span id="skin-type-label">Model: Classic (4px)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Customization Tabs & Controls -->
+                <div class="skin-options-card">
+                  <div class="skin-tabs-header">
+                    <button id="tab-btn-skin" class="skin-tab-btn active" type="button">Skin Studio</button>
+                    <button id="tab-btn-cape" class="skin-tab-btn" type="button">Cape &amp; Elytra Vault</button>
+                  </div>
+
+                  <!-- Tab 1: Skin -->
+                  <div id="tab-content-skin" class="skin-tab-content active">
+                    <div class="skin-action-group">
+                      <label class="skin-label">Upload Custom Skin (No Restrictions)</label>
+                      <button id="btn-upload-skin-file" class="btn-upload-action" type="button">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                        <span>Select .png from Computer</span>
+                      </button>
+                      <button id="btn-download-equipped-skin" class="btn-skin-action" style="margin-top: 6px; width: 100%; justify-content: center; padding: 9px;" type="button" title="Download currently equipped skin file">
+                        <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                        <span>Download Equipped Skin (.png)</span>
+                      </button>
+                    </div>
+
+                    <div class="skin-action-group" style="margin-top: 14px;">
+                      <label class="skin-label">Fetch Online Skin / Clone Nickname</label>
+                      <div class="skin-input-row">
+                        <input id="input-skin-url" class="form-input" type="text" placeholder="Enter username or skin image URL..." />
+                        <button id="btn-apply-skin-url" class="btn-apply-small" type="button">Apply</button>
+                      </div>
+                    </div>
+
+                    <div class="skin-tip-box" style="flex-direction: column; align-items: stretch; gap: 8px;">
+                      <div style="display: flex; gap: 8px; align-items: flex-start;">
+                        <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: #38bdf8; flex-shrink: 0; margin-top: 2px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <span><strong>Universal Multiplayer Sync:</strong> Make your skin &amp; cape visible to other players on any server!</span>
+                      </div>
+                      <button id="btn-copy-skin-cmd" class="btn-skin-action" type="button" style="width: 100%; justify-content: center; font-size: 11px; padding: 7px 10px; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;" title="Copy multiplayer server skin command to clipboard">
+                        📋 Copy Multiplayer Server Command (/skin url)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Tab 2: Cape & Elytra -->
+                  <div id="tab-content-cape" class="skin-tab-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <label class="skin-label" style="margin: 0;">Legendary Cape Presets</label>
+                      <button id="btn-remove-cape" class="btn-text-danger" type="button">Remove Cape</button>
+                    </div>
+
+                    <div style="margin-bottom: 8px;">
+                      <input type="text" id="cape-vault-search-input" class="content-search-input" placeholder="Search 200+ capes (Minecon, OptiFine, Anime, Mobs...)" style="width: 100%; padding: 7px 12px; font-size: 11px;" />
+                    </div>
+
+                    <div id="cape-presets-grid" class="cape-presets-grid">
+                      <!-- Rendered dynamically: Minecon, Migrator, OptiFine, Cherry, etc. -->
+                    </div>
+
+                    <div class="cape-actions-footer">
+                      <button id="btn-upload-cape-file" class="btn-upload-action" type="button">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                        <span>Upload Custom Cape (.png)</span>
+                      </button>
+                      <button id="btn-download-equipped-cape" class="btn-skin-action" type="button" title="Download currently equipped cape file">
+                        <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                        <span>Download Equipped Cape (.png)</span>
+                      </button>
+                      <button id="btn-copy-cape-cmd" class="btn-skin-action" type="button" style="width: 100%; justify-content: center; font-size: 11px; padding: 7px 10px; background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.35); color: #c084fc;" title="Copy multiplayer server cape command or info">
+                        📋 Copy Multiplayer Cape Command (/skin url)
+                      </button>
+                      <div class="skin-tip-box" style="margin-top: 4px; padding: 6px 10px; font-size: 10px;">
+                        <svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #38bdf8; flex-shrink: 0;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <span>Capes auto-sync to Elytra wings as well!</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: VIDUIT APEX CLIENT (Custom Built-in In-Game FPS Engine)
+             ========================================================= -->
+        <section id="view-client" class="view-screen">
+          <!-- Top Navigation Header with Back to Launcher Button -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px;">
+            <button id="btn-close-client-view" class="btn-back-to-launcher" title="Return to Launcher Home">
+              <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              <span>Back to Launcher</span>
+            </button>
+            <div style="font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Apex Custom Client Engine</div>
+          </div>
+
+          <!-- Client Header & Navigation -->
+          <div class="client-header-bar" style="margin-bottom: 16px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <h2 class="client-title">VIDUIT Apex Client</h2>
+                <span class="client-version-tag">v2.4.0 High-Perf</span>
+                <span id="active-engine-badge" class="badge-tag" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8;">Active: Apex HyperSpeed</span>
+              </div>
+              <p class="client-subtitle">
+                Official built-in custom client. Features 4 Real In-Game FPS Engines to double your FPS (400 -> 600-800+ FPS) and run latest Minecraft smoothly on 2-3GB budget PCs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Main Layout Grid -->
+          <div class="client-main-grid">
+            
+            <!-- Left Column: Real FPS Engines & Quick Tuner -->
+            <div class="client-left-col">
+              
+              <!-- 4 Real FPS Engines Selection -->
+              <div class="client-section-box">
+                <div class="client-section-header">
+                  <span class="client-section-title">
+                    <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: #38bdf8; vertical-align: -2px; margin-right: 6px;"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+                    Select Active In-Game FPS Engine
+                  </span>
+                  <span class="client-section-hint">Changes apply in real-time to JVM &amp; game renderer</span>
+                </div>
+
+                <div class="engine-cards-grid">
+                  <!-- Engine 1: Apex HyperSpeed (Double FPS) -->
+                  <div class="engine-card active" data-engine="apex_hyperspeed" id="card-engine-hyperspeed">
+                    <div class="engine-card-top">
+                      <span class="engine-title">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: #38bdf8; vertical-align: -2px; margin-right: 4px;"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+                        Apex HyperSpeed
+                      </span>
+                      <span class="engine-badge-boost">600+ FPS (Doubled)</span>
+                    </div>
+                    <p class="engine-desc">
+                      Multi-draw indirect vertex pipeline with Generational sub-millisecond ZGC. Unlocks GPU throughput and eliminates CPU render bottlenecks.
+                    </p>
+                    <div class="engine-card-stats">
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>400 avg -&gt; 600-800+ FPS</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>0ms Pause Time</span>
+                    </div>
+                  </div>
+
+                  <!-- Engine 2: Potato 2-3GB Low-Spec Mode -->
+                  <div class="engine-card" data-engine="potato_2gb" id="card-engine-potato">
+                    <div class="engine-card-top">
+                      <span class="engine-title">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: #34d399; vertical-align: -2px; margin-right: 4px;"><path d="M6 3h12v2H6zm0 16h12v2H6zm-3-8h2v2H3zm16 0h2v2h-2zM6 7h12v10H6z"/></svg>
+                        Potato 2-3GB Mode
+                      </span>
+                      <span class="engine-badge-boost" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">60 FPS (2-3GB RAM)</span>
+                    </div>
+                    <p class="engine-desc">
+                      Slashes blockstate RAM by 50-65% using FerriteCore &amp; 0-mipmap footprint. Guarantees 60 FPS on budget laptops and old PCs without crashing!
+                    </p>
+                    <div class="engine-card-stats">
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Runs modern 1.21 on 2GB RAM</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Zero OOM Freezes</span>
+                    </div>
+                  </div>
+
+                  <!-- Engine 3: Competitive PvP Zero-Latency -->
+                  <div class="engine-card" data-engine="pvp_competitive" id="card-engine-pvp">
+                    <div class="engine-card-top">
+                      <span class="engine-title">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: #f59e0b; vertical-align: -2px; margin-right: 4px;"><path d="M6.92 5h10.16L12 13.5 6.92 5zM3 3l9 15 9-15H3z"/></svg>
+                        Competitive PvP
+                      </span>
+                      <span class="engine-badge-boost" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Zero Latency</span>
+                    </div>
+                    <p class="engine-desc">
+                      50ms GC pause ceiling and instantaneous raw input polling for Hypixel, Bedwars, and competitive PvP servers.
+                    </p>
+                    <div class="engine-card-stats">
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Lowest Input Delay</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Smooth Frame Pacing</span>
+                    </div>
+                  </div>
+
+                  <!-- Engine 4: Cinematic Shaders Engine -->
+                  <div class="engine-card" data-engine="cinematic_shaders" id="card-engine-shaders">
+                    <div class="engine-card-top">
+                      <span class="engine-title">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: #c084fc; vertical-align: -2px; margin-right: 4px;"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.36 19.59 10.63 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                        Cinematic Shaders
+                      </span>
+                      <span class="engine-badge-boost" style="background: rgba(168, 85, 247, 0.2); color: #c084fc;">Ultra Iris</span>
+                    </div>
+                    <p class="engine-desc">
+                      Optimized for Iris &amp; Oculus shaders. Dynamic entity shadow culling and smooth chunk loading for stunning ray-traced visuals.
+                    </p>
+                    <div class="engine-card-stats">
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>High Shader Framerates</span>
+                      <span><svg viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: #34d399; vertical-align: -1px; margin-right: 4px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Shadow Culling</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Native In-Game Client HUD & ClickGUI Integration -->
+              <div class="client-section-box">
+                <span class="client-section-title">
+                  <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: #38bdf8; vertical-align: -2px; margin-right: 6px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  Native In-Game Client &amp; HUD Engine (Meteor Client Style)
+                </span>
+                
+                <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: #cbd5e1; line-height: 1.5;">
+                  <strong style="color: #38bdf8;">Runs 100% Inside Minecraft:</strong> The client HUD and interactive ClickGUI render directly within Minecraft's native OpenGL pipeline. No external desktop windows that get hidden when maximizing or minimizing!
+                </div>
+
+                <div class="hotkeys-display-row">
+                  <div class="hotkey-item">
+                    <span class="hotkey-key">Right Shift</span>
+                    <span class="hotkey-label">Open In-Game ClickGUI (Meteor Client)</span>
+                  </div>
+                  <div class="hotkey-item">
+                    <span class="hotkey-key">ESC &gt; Mods</span>
+                    <span class="hotkey-label">Configure Armor HUD &amp; ModMenu</span>
+                  </div>
+                  <div class="hotkey-item">
+                    <span class="hotkey-key">F8</span>
+                    <span class="hotkey-label">Instant System RAM Flush</span>
+                  </div>
+                </div>
+
+                <div class="ram-cleaner-action-box">
+                  <div class="ram-info-col">
+                    <div class="ram-clean-title">Instant In-Game RAM Cleaner</div>
+                    <div id="ram-cleaner-status" class="ram-clean-desc">Frees up 200MB - 600MB of unused memory instantly with 0 freeze.</div>
+                  </div>
+                  <button id="btn-flush-ram-now" class="btn-ram-flush" title="Trim working set memory now">
+                    <svg viewBox="0 0 24 24"><path d="M19.36 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    <span>Clean RAM Now</span>
+                  </button>
+                </div>
+
+                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                  <button id="btn-open-mods-folder" class="btn-inst-action" style="flex: 1; justify-content: center; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 600; padding: 10px;" title="Open .minecraft/mods folder">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; vertical-align: -2px; margin-right: 6px;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                    <span>Open Mods Folder (.minecraft/mods)</span>
+                  </button>
+                  <button id="btn-open-config-folder" class="btn-inst-action" style="padding: 10px 14px; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15);" title="Open .minecraft/config folder">
+                    <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor; vertical-align: -2px;"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+
+              <!-- Quick 1-Click Suite Installer Button -->
+              <div style="display: flex; gap: 10px;">
+                <button id="btn-install-client-suite" class="btn-apex-action" style="flex: 1; padding: 12px 18px; justify-content: center;">
+                  <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>1-Click Install Apex Suite (Sodium + FerriteCore)</span>
+                </button>
+                <button id="btn-save-client-settings" class="btn-inst-action" style="padding: 12px 20px;">
+                  <span>Save Config</span>
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Client Modules & HUD Toggles -->
+            <div class="client-right-col">
+              
+              <!-- Client Modules Toggles Grid -->
+              <div class="client-section-box">
+                <span class="client-section-title">
+                  <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: #38bdf8; vertical-align: -2px; margin-right: 6px;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Client Modules &amp; HUD Toggles
+                </span>
+                <div class="modules-toggle-grid">
+                  
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-fps" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">FPS Counter (Apex Neon)</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-ram" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">RAM Gauge &amp; Auto Alert</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-cps" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">CPS Monitor (Left &amp; Right)</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-ping" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Server Ping / MS Monitor</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-keystrokes" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Keystrokes Display (WASD)</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-armor" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Armor &amp; Durability HUD</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-coords" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Coordinates &amp; Biome XYZ</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-fullbright" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Fullbright / Night Vision</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-lowfire" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Low Fire &amp; Clear Water</span>
+                  </label>
+
+                  <label class="module-toggle-item">
+                    <input type="checkbox" id="mod-toggle-fastmath" class="mc-checkbox" checked />
+                    <span class="module-toggle-label">Fast Math Engine</span>
+                  </label>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       DISCORD OPTIONS MODAL (Real Link: https://discord.gg/D32M9KZ6xx)
+       ========================================================= -->
+  <div id="modal-discord" class="modal-overlay">
+    <div class="discord-modal">
+      <div class="modal-header">
+        <button id="btn-close-discord-modal" class="btn-back-to-launcher" title="Back to Launcher" aria-label="Back to Launcher">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Back</span>
+        </button>
+        <span class="modal-title">Join Discord Community</span>
+        <svg class="discord-header-icon" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+      </div>
+      <div class="discord-server-card">
+        <div class="discord-server-header">
+          <img src="assets/logo.png" class="discord-server-avatar-img" alt="VIDUIT Community" />
+          <div class="discord-server-info">
+            <div class="discord-server-title">VIDUIT Community (Collab Partner)</div>
+            <div class="discord-server-link">https://discord.gg/D32M9KZ6xx</div>
+          </div>
+        </div>
+        <p class="discord-desc">
+          Collab partner server for VIDUIT Launcher (Official Viduit Labs Discord coming soon). Connect with players, get FPS optimization configs, custom capes, and player support.
+        </p>
+        <div class="discord-actions-row">
+          <button id="btn-join-discord-primary" class="btn-discord-join">
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            <span>Join Discord Server</span>
+          </button>
+          <button id="btn-copy-discord-link" class="btn-discord-secondary">
+            <span>Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       EDIT INSTALLATION MODAL (Screenshot 4)
+       ========================================================= -->
+  <div id="modal-edit-installation" class="modal-overlay">
+    <div class="edit-inst-modal">
+      <div class="modal-header">
+        <button id="btn-close-edit-modal" class="btn-back-to-launcher" title="Back to Launcher" aria-label="Back to Launcher">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Back</span>
+        </button>
+        <span class="modal-title">Edit installation</span>
+        <img class="modal-cube-icon" src="assets/cube.svg" alt="Cube"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Installation Name</label>
+        <input id="modal-inst-name" class="form-input" type="text" value="Release 1.21.4" placeholder="Installation Name" title="Installation Name" aria-label="Installation Name" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Version</label>
+        <!-- Loader Pills matching Screenshot 4 -->
+        <div class="loader-pills">
+          <button class="loader-pill" data-loader="vanilla">Vanilla</button>
+          <button class="loader-pill" data-loader="forge">Forge</button>
+          <button class="loader-pill active" data-loader="fabric">Fabric</button>
+          <button class="loader-pill" data-loader="quilt">Quilt</button>
+          <button class="loader-pill" data-loader="neoforge">NeoForge</button>
+        </div>
+
+        <div class="version-inputs-row">
+          <select id="modal-inst-mcver-select" class="form-input" style="flex: 1.2;" title="Minecraft Version" aria-label="Minecraft Version">
+            <option value="26.3" selected>26.3 (Latest Release)</option>
+            <option value="26.4-snapshot-5">26.4-snapshot-5 (Latest Snapshot)</option>
+            <option value="26.2">26.2</option>
+            <option value="26.1.2">26.1.2</option>
+            <option value="26.1.1">26.1.1</option>
+            <option value="26.1">26.1</option>
+            <option value="1.21.11">1.21.11</option>
+            <option value="1.21.10">1.21.10</option>
+            <option value="1.21.9">1.21.9</option>
+            <option value="1.21.8">1.21.8</option>
+            <option value="1.21.7">1.21.7</option>
+            <option value="1.21.6">1.21.6</option>
+            <option value="1.21.5">1.21.5</option>
+            <option value="1.21.4">1.21.4 (Recommended 1.21)</option>
+            <option value="1.21.3">1.21.3</option>
+            <option value="1.21.2">1.21.2</option>
+            <option value="1.21.1">1.21.1</option>
+            <option value="1.21">1.21</option>
+            <option value="1.20.6">1.20.6</option>
+            <option value="1.20.5">1.20.5</option>
+            <option value="1.20.4">1.20.4</option>
+            <option value="1.20.3">1.20.3</option>
+            <option value="1.20.2">1.20.2</option>
+            <option value="1.20.1">1.20.1 (Popular Modpacks)</option>
+            <option value="1.20">1.20</option>
+            <option value="1.19.4">1.19.4</option>
+            <option value="1.18.2">1.18.2</option>
+            <option value="1.16.5">1.16.5 (Classic Modding)</option>
+            <option value="1.12.2">1.12.2 (Classic Forge)</option>
+            <option value="1.8.9">1.8.9 (Competitive PvP)</option>
+          </select>
+          <select id="modal-inst-loaderver" class="form-input" style="flex: 1;" title="Loader Version" aria-label="Loader Version">
+            <option value="0.20.1">0.20.1 (Latest)</option>
+            <option value="0.16.10">0.16.10</option>
+            <option value="0.16.9" selected>0.16.9</option>
+            <option value="0.16.7">0.16.7</option>
+            <option value="0.16.5">0.16.5</option>
+            <option value="0.15.11">0.15.11</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Game Directory</label>
+        <label class="settings-checkbox-item" style="margin-bottom: 6px;">
+          <input type="checkbox" id="modal-separate-dir" class="mc-checkbox" />
+          <span class="checkbox-label-text">Use separate instance folder</span>
+        </label>
+        <div class="dir-browse-row">
+          <input id="modal-game-dir" class="form-input" style="flex: 1;" type="text" value="Use default minecraft folder" placeholder="Instance path..." readonly />
+          <button id="btn-modal-browse-dir" class="btn-icon-input" title="Browse Instance Folder">
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible More Options -->
+      <details style="margin-top: 8px; color: #94a3b8; font-size: 13px;">
+        <summary style="cursor: pointer; font-weight: 600; color: #cbd5e1;">&gt; More Options (ApexFPS & RAM)</summary>
+        <div style="padding-top: 10px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label">RAM Allocation (MB)</label>
+            <input id="modal-inst-ram" class="form-input" type="number" value="4096" step="512" min="1024" max="16384" title="RAM Allocation" aria-label="RAM Allocation" placeholder="4096" />
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label">ApexFPS JVM Optimization Engine</label>
+            <select id="modal-inst-jvm-profile" class="settings-select" style="width: 100%;" title="ApexFPS JVM Optimization Engine" aria-label="ApexFPS JVM Optimization Engine">
+              <option value="zgc_generational">Generational ZGC (Java 21+ Zero Stutter)</option>
+              <option value="aikar_g1gc">Apex G1GC Ultra (Aikar Tuned)</option>
+              <option value="pvp_competitive">Competitive PvP Zero-Lag</option>
+              <option value="potato_pc">Potato PC / Low RAM</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div class="modal-footer">
+        <button id="btn-delete-installation" class="btn-delete-inst" type="button" title="Delete Installation" style="display: none;">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Delete Installation
+        </button>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-cancel-edit-modal" class="btn-modal-cancel" type="button" title="Cancel">Cancel</button>
+          <button id="btn-save-installation" class="btn-save-modal" type="button" title="Save Installation">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DOWNLOAD COMPATIBILITY SETUP MODAL (Auto vs Manual Choice)
+       ========================================================= -->
+  <div id="modal-download-compat" class="modal-overlay" style="display: none;" onclick="if(event.target===this){if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{this.classList.remove('active');this.style.display='none';}}">
+    <div class="modal-card" style="max-width: 540px; background: #0f131a; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 16px 40px rgba(0,0,0,0.85);">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 20px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img id="modal-dl-thumb" src="assets/cube.svg" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #1e293b;" alt="Mod icon" />
+          <div>
+            <h3 id="modal-dl-title" class="modal-title" style="font-size: 16px; margin: 0; color: #f8fafc;">Install Mod</h3>
+            <span id="modal-dl-author" style="font-size: 11px; color: #94a3b8;">by Author</span>
+          </div>
+        </div>
+        <button id="btn-close-dl-modal" class="btn-back-to-launcher" title="Back" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <div class="modal-body" style="padding: 20px;">
+        <!-- Auto-Select Tick Checkbox -->
+        <div style="background: rgba(15, 23, 42, 0.7); padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35);">
+          <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none;">
+            <input type="checkbox" id="chk-dl-auto-detect" checked style="width: 20px; height: 20px; accent-color: #38bdf8; cursor: pointer; margin-top: 2px;" />
+            <div style="flex: 1;">
+              <div style="font-size: 14px; font-weight: 700; color: #f8fafc;">Auto-Detect from Active Profile (Recommended)</div>
+              <div id="dl-auto-profile-desc" style="font-size: 12px; color: #38bdf8; margin-top: 3px; font-weight: 500;">
+                Targeting: Active Profile • Minecraft 1.21.1 • Fabric
+              </div>
+              <div style="font-size: 11px; color: #94a3b8; margin-top: 4px;">
+                Untick to manually select software loader (Fabric, Forge, etc.) and versions.
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Downward Expandable Manual Setup (Hidden when auto-detect is checked, expands when unchecked) -->
+        <div id="dl-manual-section" style="display: none; margin-top: 16px; background: rgba(0, 0, 0, 0.3); padding: 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08);">
+          <div style="font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+            Manual Compatibility Selection
+          </div>
+
+          <!-- Software Loader -->
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Software Loader</label>
+            <select id="select-dl-loader" class="settings-select" style="width: 100%;">
+              <option value="fabric">Fabric (Recommended)</option>
+              <option value="quilt">Quilt</option>
+              <option value="forge">Forge</option>
+              <option value="neoforge">NeoForge</option>
+              <option value="vanilla">Vanilla</option>
+            </select>
+          </div>
+
+          <!-- Minecraft Game Version -->
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Minecraft Game Version</label>
+            <select id="select-dl-game-version" class="settings-select" style="width: 100%;">
+              <option value="1.21.11" selected>Minecraft 1.21.11 (Official 1.21.11 Release)</option>
+              <option value="1.21.10">Minecraft 1.21.10</option>
+              <option value="1.21.9">Minecraft 1.21.9</option>
+              <option value="1.21.8">Minecraft 1.21.8</option>
+              <option value="1.21.7">Minecraft 1.21.7</option>
+              <option value="1.21.6">Minecraft 1.21.6</option>
+              <option value="1.21.5">Minecraft 1.21.5</option>
+              <option value="1.21.4">Minecraft 1.21.4 (Recommended 1.21)</option>
+              <option value="1.21.3">Minecraft 1.21.3</option>
+              <option value="1.21.2">Minecraft 1.21.2</option>
+              <option value="1.21.1">Minecraft 1.21.1</option>
+              <option value="1.21">Minecraft 1.21</option>
+              <option value="1.20.6">Minecraft 1.20.6</option>
+              <option value="1.20.4">Minecraft 1.20.4</option>
+              <option value="1.20.1">Minecraft 1.20.1 (Popular Modpacks)</option>
+              <option value="1.19.4">Minecraft 1.19.4</option>
+              <option value="1.18.2">Minecraft 1.18.2</option>
+              <option value="1.16.5">Minecraft 1.16.5 (Classic Modding)</option>
+              <option value="1.12.2">Minecraft 1.12.2 (Classic Forge)</option>
+              <option value="1.8.9">Minecraft 1.8.9 (Competitive PvP)</option>
+              <option value="1.7.10">Minecraft 1.7.10</option>
+              <option value="26.3">Minecraft 26.3</option>
+            </select>
+          </div>
+
+          <!-- Loader Version -->
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Loader Version (e.g. Fabric Version)</label>
+            <select id="select-dl-loader-version" class="settings-select" style="width: 100%;">
+              <option value="latest">Latest Recommended</option>
+            </select>
+          </div>
+
+          <!-- Target Installation Destination -->
+          <div class="form-group" style="margin-bottom: 4px;">
+            <label class="form-label">Install Into Profile</label>
+            <select id="select-dl-destination" class="settings-select" style="width: 100%;"></select>
+          </div>
+        </div>
+
+        <!-- Compatibility verification status -->
+        <div id="dl-compat-status-box" style="margin-top: 14px; padding: 10px 12px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #34d399;">
+          <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor; flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          <span id="dl-compat-status-text">Ready to install matching file for Minecraft 1.21.1 (Fabric)</span>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="padding: 16px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <button id="btn-cancel-dl-modal" class="btn-inst-action" style="padding: 8px 16px; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15);" onclick="if(window.closeDownloadCompatModal)window.closeDownloadCompatModal();else{var m=document.getElementById('modal-download-compat');if(m){m.classList.remove('active');m.style.display='none';}}">
+          <span>Cancel</span>
+        </button>
+        <button id="btn-confirm-dl-modal" class="btn-inst-action" style="padding: 8px 22px; background: #38bdf8; color: #020617; font-weight: 700;">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <span>Confirm &amp; Install</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CRASH & ERROR LOGS DIAGNOSTIC MODAL
+       ========================================================= -->
+  <div id="modal-crash-logs" class="modal-overlay">
+    <div class="logs-modal-card">
+      <div class="modal-header">
+        <div class="logs-modal-title-row">
+          <svg class="logs-title-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.5h.01" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div>
+            <span class="modal-title">Game Diagnostics &amp; Error Logs</span>
+            <div style="font-size: 11px; color: #94a3b8;">Real-time output from Minecraft &amp; ApexFPS launcher engine</div>
+          </div>
+        </div>
+        <button id="btn-close-logs-modal" class="btn-back-to-launcher" title="Back">
+          <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <!-- Auto Diagnosis Banner -->
+      <div id="crash-diagnosis-banner" class="crash-diagnosis-banner">
+        <div class="diagnosis-header">
+          <svg viewBox="0 0 24 24" class="diagnosis-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          <span id="crash-diagnosis-title" class="diagnosis-title">Launch Diagnosis</span>
+        </div>
+        <div id="crash-diagnosis-tip" class="diagnosis-tip">Checking system diagnostics...</div>
+      </div>
+
+      <!-- Log Terminal Console -->
+      <div class="logs-console-wrap">
+        <div class="logs-console-toolbar">
+          <span class="console-tab-label">TERMINAL / STDERR</span>
+          <div class="console-actions">
+            <button id="btn-clear-crash-logs" class="btn-console-tool" type="button" title="Clear View">Clear</button>
+            <button id="btn-copy-crash-logs" class="btn-console-tool" type="button" title="Copy to Clipboard">
+              <svg viewBox="0 0 24 24" style="width: 13px; height: 13px; fill: currentColor;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              Copy Logs
+            </button>
+          </div>
+        </div>
+        <pre id="crash-logs-console" class="logs-console-pre">No error logs recorded. Launch a Minecraft instance to stream live output.</pre>
+      </div>
+
+      <div class="logs-modal-footer">
+        <div class="logs-footer-tip">Tip: Press Copy Logs if you need assistance on Discord.</div>
+        <button id="btn-dismiss-logs-modal" class="btn-save-modal" type="button" style="width: auto; padding: 8px 24px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Three.js 3D Engine & Skin Viewer -->
+  <script src="js/lib/three.min.js"></script>
+  <script src="js/lib/skinview3d.bundle.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

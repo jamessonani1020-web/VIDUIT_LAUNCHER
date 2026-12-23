@@ -489,8 +489,18 @@ function registerIpcHandlers() {
     const rawName = acc ? (acc.name || acc.username || 'player') : 'player';
     const cleanName = rawName.toLowerCase();
 
-    // If skin is a remote HTTP/HTTPS URL (e.g. from store), download and cache locally immediately
-    if (skinUrl && (skinUrl.startsWith('http://') || skinUrl.startsWith('https://'))) {
+    // If skin is a data URL (e.g. drag-and-drop PNG), write to disk and cache locally
+    if (skinUrl && skinUrl.startsWith('data:image/')) {
+      try {
+        const dest = path.join(dataDir, 'skins', `${cleanName}_skin.png`);
+        if (!fs.existsSync(path.dirname(dest))) fs.mkdirSync(path.dirname(dest), { recursive: true });
+        const b64 = skinUrl.replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
+        fs.writeFileSync(dest, Buffer.from(b64, 'base64'));
+        finalSkinUrl = `file:///${dest.replace(/\\/g, '/')}?t=${Date.now()}`;
+      } catch (err) {
+        console.warn('Could not save dropped skin data URL:', err.message);
+      }
+    } else if (skinUrl && (skinUrl.startsWith('http://') || skinUrl.startsWith('https://'))) {
       try {
         const axios = require('axios');
         const dest = path.join(dataDir, 'skins', `${cleanName}_skin.png`);
@@ -516,7 +526,17 @@ function registerIpcHandlers() {
     const rawName = acc ? (acc.name || acc.username || 'player') : 'player';
     const cleanName = rawName.toLowerCase();
 
-    if (capeUrl && (capeUrl.startsWith('http://') || capeUrl.startsWith('https://'))) {
+    if (capeUrl && capeUrl.startsWith('data:image/')) {
+      try {
+        const dest = path.join(dataDir, 'capes', `${cleanName}_cape.png`);
+        if (!fs.existsSync(path.dirname(dest))) fs.mkdirSync(path.dirname(dest), { recursive: true });
+        const b64 = capeUrl.replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
+        fs.writeFileSync(dest, Buffer.from(b64, 'base64'));
+        finalCapeUrl = `file:///${dest.replace(/\\/g, '/')}?t=${Date.now()}`;
+      } catch (err) {
+        console.warn('Could not save dropped cape data URL:', err.message);
+      }
+    } else if (capeUrl && (capeUrl.startsWith('http://') || capeUrl.startsWith('https://'))) {
       try {
         const axios = require('axios');
         const dest = path.join(dataDir, 'capes', `${cleanName}_cape.png`);
@@ -608,14 +628,6 @@ function registerIpcHandlers() {
 
   ipcMain.handle('remove-saved-cape', async (e, id) => {
     return accountsManager.removeSavedCape(id);
-  });
-
-  ipcMain.handle('start-microsoft-login', async () => {
-    return await accountsManager.startMicrosoftLogin();
-  });
-
-  ipcMain.handle('poll-microsoft-login', async () => {
-    return await accountsManager.pollMicrosoftLogin();
   });
 
   // Versions
@@ -838,7 +850,7 @@ function registerIpcHandlers() {
     const activeAccount = accountsManager.getActiveAccount();
 
     if (!activeAccount) {
-      throw new Error('No Minecraft account found. Please create a cracked or Microsoft account first.');
+      throw new Error('No Minecraft account found. Please create a cracked/offline account first.');
     }
 
     const authPayload = accountsManager.getLaunchAuth(activeAccount);

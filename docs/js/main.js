@@ -825,3 +825,106 @@ function initDownloadToasts() {
     }
   });
 }
+
+
+/* ==========================================================================
+   Synced Theme, Material & Biome Wallpaper Switcher (matches Launcher v1.1.0)
+   ========================================================================== */
+(function initWebThemeStudio() {
+  const KEY = 'viduit_web_theme_prefs';
+  const THEMES = [
+    { id: 'cyberpunk', label: 'Cyberpunk', biome: 'cyber_end' },
+    { id: 'ironman', label: 'Iron Man', biome: 'nether' },
+    { id: 'overworld', label: 'Overworld', biome: 'overworld' },
+    { id: 'dark', label: 'Deep Dark', biome: 'deep_dark' },
+    { id: 'slate', label: 'Ice Slate', biome: 'ice_peaks' },
+    { id: 'sand', label: 'Mesa Sand', biome: 'badlands' }
+  ];
+  const BIOMES = [
+    { id: 'auto', label: 'Auto Theme' },
+    { id: 'nether', label: 'Nether' },
+    { id: 'cyber_end', label: 'Cyber End' },
+    { id: 'overworld', label: 'Overworld' },
+    { id: 'deep_dark', label: 'Deep Dark' },
+    { id: 'ice_peaks', label: 'Ice Peaks' },
+    { id: 'badlands', label: 'Badlands' },
+    { id: 'cherry_grove', label: 'Cherry' }
+  ];
+  const SURFACES = [
+    { id: 'glass', label: 'Glass' },
+    { id: 'neumo', label: 'Neumo' },
+    { id: 'solid', label: 'Solid' },
+    { id: 'bold', label: 'Bold' }
+  ];
+
+  let prefs = { theme: 'overworld', surface: 'glass', biome: 'auto' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (saved && saved.theme) prefs = { ...prefs, ...saved };
+  } catch {}
+
+  function apply() {
+    document.body.setAttribute('data-web-theme', prefs.theme);
+    document.body.setAttribute('data-web-surface', prefs.surface);
+    const tObj = THEMES.find((t) => t.id === prefs.theme) || THEMES[2];
+    const bId = prefs.biome === 'auto' ? tObj.biome : prefs.biome;
+    const isLight = prefs.theme === 'overworld' || prefs.theme === 'slate' || prefs.theme === 'sand';
+    const veil = isLight ? 'rgba(235, 245, 250, 0.24)' : 'rgba(6, 9, 16, 0.34)';
+    document.body.style.backgroundImage = `linear-gradient(${veil}, ${veil}), url('/assets/wallpapers/${bId}.jpg')`;
+    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {}
+  }
+
+  function mount() {
+    if (document.querySelector('.viduit-theme-fab')) return;
+    apply();
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'viduit-theme-fab';
+    fab.setAttribute('aria-label', 'Switch theme, material and biome wallpaper');
+    fab.textContent = 'Theme & Biome';
+
+    const pop = document.createElement('div');
+    pop.className = 'viduit-theme-popover';
+
+    const render = () => {
+      pop.innerHTML = `
+        <h4>Theme</h4>
+        <div class="viduit-tp-grid">
+          ${THEMES.map((t) => `<button type="button" class="viduit-tp-btn ${prefs.theme === t.id ? 'active' : ''}" data-wt="${t.id}">${t.label}</button>`).join('')}
+        </div>
+        <h4>Material</h4>
+        <div class="viduit-tp-grid-2">
+          ${SURFACES.map((s) => `<button type="button" class="viduit-tp-btn ${prefs.surface === s.id ? 'active' : ''}" data-ws="${s.id}">${s.label}</button>`).join('')}
+        </div>
+        <h4>Biome Wallpaper</h4>
+        <div class="viduit-tp-grid-2">
+          ${BIOMES.map((b) => `<button type="button" class="viduit-tp-btn ${prefs.biome === b.id ? 'active' : ''}" data-wb="${b.id}">${b.label}</button>`).join('')}
+        </div>
+      `;
+      pop.querySelectorAll('[data-wt]').forEach((b) => {
+        b.onclick = () => { prefs.theme = b.dataset.wt; prefs.biome = 'auto'; apply(); render(); };
+      });
+      pop.querySelectorAll('[data-ws]').forEach((b) => {
+        b.onclick = () => { prefs.surface = b.dataset.ws; apply(); render(); };
+      });
+      pop.querySelectorAll('[data-wb]').forEach((b) => {
+        b.onclick = () => { prefs.biome = b.dataset.wb; apply(); render(); };
+      });
+    };
+
+    fab.addEventListener('click', () => {
+      render();
+      pop.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!pop.contains(e.target) && e.target !== fab) pop.classList.remove('open');
+    });
+    document.body.append(fab, pop);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();

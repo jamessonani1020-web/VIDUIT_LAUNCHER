@@ -285,15 +285,6 @@ class UniversalSkinSync {
             elytra: "LocalSkin/elytras/{USERNAME}.png"
           },
           {
-            name: "LocalSkinUUID",
-            type: "Legacy",
-            checkPNG: false,
-            skin: "LocalSkin/skins/{UUID}.png",
-            model: account.skinType === 'slim' ? 'slim' : 'auto',
-            cape: "LocalSkin/capes/{UUID}.png",
-            elytra: "LocalSkin/elytras/{UUID}.png"
-          },
-          {
             name: "GameProfile",
             type: "GameProfile"
           },
@@ -312,6 +303,11 @@ class UniversalSkinSync {
             elytra: "https://skin.ely.by/cloaks/{USERNAME}.png"
           },
           {
+            name: "LittleSkin",
+            type: "CustomSkinAPI",
+            root: "https://littleskin.cn/csl/"
+          },
+          {
             name: "MinecraftCapes",
             type: "MinecraftCapesAPI"
           },
@@ -325,9 +321,11 @@ class UniversalSkinSync {
         ],
         enable: true,
         enableCape: true,
+        enableDynamicSkull: true,
+        enableTransparentSkin: true,
         forceLoadAllTextures: false,
-        forceDisableCache: true,
-        enableLocalProfileCache: false,
+        forceDisableCache: false,
+        enableLocalProfileCache: true,
         enableCacheAutoClean: true
       };
       fs.writeFileSync(path.join(cslDir, 'CustomSkinLoader.json'), JSON.stringify(cslConfig, null, 2), 'utf8');
