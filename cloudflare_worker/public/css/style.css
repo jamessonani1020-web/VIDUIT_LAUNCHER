@@ -2541,8 +2541,6 @@ body[data-web-theme] .chart-vertical-container {
 body[data-web-theme] .metric-card-box,
 body[data-web-theme] .glass-subcard,
 body[data-web-theme] .stage-mode-tabs,
-body[data-web-theme] .fps-estimator-bar,
-body[data-web-theme] .feature-filter-bar,
 body[data-web-theme] .floating-chip,
 body[data-web-theme] .hero-announcement-ruby,
 body[data-web-theme] .hero-pill-badge,
@@ -2560,9 +2558,14 @@ body[data-web-theme] .viewer-box {
   color: var(--w-ink) !important;
   box-shadow: none !important;
 }
+body[data-web-theme] .fps-estimator-bar,
+body[data-web-theme] .feature-filter-bar,
 body[data-web-theme] .stage-top-bar,
 body[data-web-theme] .stage-metrics-row {
   background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 /* Unselected mini pills & buttons */
@@ -2594,10 +2597,7 @@ body[data-web-theme] .cape-pill-thumb.active,
 body[data-web-theme] .stage-tab-btn.active,
 body[data-web-theme] .stage-mini-btn.active,
 body[data-web-theme] .fps-tier-btn.active,
-body[data-web-theme] .filter-pill-btn.active,
-body[data-web-theme] .chart-badge-tag,
-body[data-web-theme] .filled-lime,
-body[data-web-theme] .filled-dark {
+body[data-web-theme] .filter-pill-btn.active {
   background: var(--w-accent) !important;
   color: var(--w-accent-ink) !important;
   border-color: var(--w-accent) !important;
@@ -2605,15 +2605,38 @@ body[data-web-theme] .filled-dark {
 body[data-web-theme] .chart-capsule-bar {
   background: var(--w-soft) !important;
   border: 1px solid var(--w-border) !important;
+  box-shadow: none !important;
+}
+body[data-web-theme] .chart-capsule-bar.highlight {
+  background: var(--w-soft) !important;
+  border: 1.5px solid var(--w-accent) !important;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.18) !important;
+}
+body[data-web-theme] .chart-capsule-bar.highlight::after,
+body[data-web-theme] .filled-lime {
+  background: linear-gradient(180deg, #a3e635 0%, #65a30d 100%) !important;
+}
+body[data-web-theme] .chart-badge-tag,
+body[data-web-theme] #bar-viduit-tag {
+  background: var(--w-accent) !important;
+  color: var(--w-accent-ink) !important;
+  -webkit-text-fill-color: var(--w-accent-ink) !important;
+  border: 1px solid var(--w-accent) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
 }
 body[data-web-theme] .chart-label {
   color: var(--w-ink) !important;
   font-weight: 700 !important;
 }
+body[data-web-theme] .chart-bar-group:nth-child(3) .chart-label {
+  color: var(--w-accent) !important;
+  font-weight: 800 !important;
+}
 body[data-web-theme] .metric-box-title,
 body[data-web-theme] .metric-box-header,
 body[data-web-theme] .benchmark-panel small,
-body[data-web-theme] .benchmark-panel span,
 body[data-web-theme] .card-body-text,
 body[data-web-theme] .section-desc,
 body[data-web-theme] .hero-subtitle,
@@ -2622,8 +2645,15 @@ body[data-web-theme] .footer-by-text,
 body[data-web-theme] .footer-list a,
 body[data-web-theme] .footer-links a,
 body[data-web-theme] .text-secondary,
+body[data-web-theme] .glass-subcard > div:first-child,
 body[data-web-theme] p {
   color: var(--w-muted) !important;
+}
+body[data-web-theme] #est-ram-value {
+  color: var(--w-ink) !important;
+}
+body[data-web-theme] #est-fps-value {
+  color: var(--w-accent) !important;
 }
 body[data-web-theme] h1,
 body[data-web-theme] h2,
@@ -2644,7 +2674,7 @@ body[data-web-theme] .benchmark-panel strong {
   color: var(--w-ink) !important;
 }
 body[data-web-theme] .benchmark-panel span[style*="color: #0284c7"],
-body[data-web-theme] .highlight,
+body[data-web-theme] .highlight:not(.chart-capsule-bar),
 body[data-web-theme] .brand-title-sub,
 body[data-web-theme] .accent-lime {
   color: var(--w-accent) !important;
