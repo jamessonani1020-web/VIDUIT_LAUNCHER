@@ -2488,55 +2488,177 @@ body[data-web-surface="bold"] * {
 }
 body[data-web-surface="glass"] .navbar-inner,
 body[data-web-surface="glass"] .hero-content-card,
+body[data-web-surface="glass"] .hero-stage-card,
 body[data-web-surface="glass"] .hero-visual-card,
+body[data-web-surface="glass"] .benchmark-panel,
+body[data-web-surface="glass"] .metric-card-box,
+body[data-web-surface="glass"] .chart-vertical-container,
 body[data-web-surface="glass"] .glass-card,
+body[data-web-surface="glass"] .glass-subcard,
+body[data-web-surface="glass"] .modern-card,
 body[data-web-surface="glass"] .feature-card,
 body[data-web-surface="glass"] .download-card,
+body[data-web-surface="glass"] .download-option-card,
+body[data-web-surface="glass"] .upcoming-card,
+body[data-web-surface="glass"] .cta-glass-card,
 body[data-web-surface="glass"] .faq-item,
 body[data-web-surface="glass"] .developer-card,
+body[data-web-surface="glass"] .site-footer,
+body[data-web-surface="glass"] .stage-mode-tabs,
+body[data-web-surface="glass"] .fps-estimator-bar,
+body[data-web-surface="glass"] .feature-filter-bar,
+body[data-web-surface="glass"] .floating-chip,
 body[data-web-surface="glass"] .viduit-theme-popover {
-  backdrop-filter: blur(18px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04) !important;
+  border-top-color: rgba(255, 255, 255, 0.44) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
 }
 
 body[data-web-theme] .navbar-inner,
 body[data-web-theme] .hero-content-card,
+body[data-web-theme] .hero-stage-card,
 body[data-web-theme] .hero-visual-card,
+body[data-web-theme] .benchmark-panel,
 body[data-web-theme] .glass-card,
+body[data-web-theme] .modern-card,
 body[data-web-theme] .feature-card,
 body[data-web-theme] .download-card,
+body[data-web-theme] .download-option-card,
+body[data-web-theme] .upcoming-card,
+body[data-web-theme] .cta-glass-card,
 body[data-web-theme] .faq-item,
 body[data-web-theme] .developer-card,
-body[data-web-theme] .metric-pill {
+body[data-web-theme] .site-footer,
+body[data-web-theme] .chart-vertical-container {
   background: var(--w-card) !important;
   border: var(--w-bw) solid var(--w-border-strong) !important;
   box-shadow: var(--w-shadow) !important;
   color: var(--w-ink) !important;
 }
-body[data-web-theme] h1, body[data-web-theme] h2, body[data-web-theme] h3, body[data-web-theme] h4,
-body[data-web-theme] .nav-link, body[data-web-theme] .brand-title, body[data-web-theme] .hero-title,
-body[data-web-theme] .feature-title, body[data-web-theme] .card-title, body[data-web-theme] .btn-outline {
+
+/* Sub-cards, Metric Boxes, Chips, Tabs & Pills */
+body[data-web-theme] .metric-card-box,
+body[data-web-theme] .glass-subcard,
+body[data-web-theme] .stage-mode-tabs,
+body[data-web-theme] .fps-estimator-bar,
+body[data-web-theme] .feature-filter-bar,
+body[data-web-theme] .floating-chip,
+body[data-web-theme] .hero-announcement-ruby,
+body[data-web-theme] .hero-pill-badge,
+body[data-web-theme] .section-pill-tag,
+body[data-web-theme] .card-icon-pill,
+body[data-web-theme] .card-footer-pill,
+body[data-web-theme] .capsule-pill,
+body[data-web-theme] .brand-badge,
+body[data-web-theme] .footer-company-badge,
+body[data-web-theme] .metric-pill,
+body[data-web-theme] .stage-canvas-box,
+body[data-web-theme] .viewer-box {
+  background: var(--w-soft) !important;
+  border: 1px solid var(--w-border-strong) !important;
   color: var(--w-ink) !important;
+  box-shadow: none !important;
 }
-body[data-web-theme] .hero-subtitle, body[data-web-theme] p, body[data-web-theme] .feature-desc,
-body[data-web-theme] .footer-links a, body[data-web-theme] .text-secondary {
-  color: var(--w-muted) !important;
+body[data-web-theme] .stage-top-bar,
+body[data-web-theme] .stage-metrics-row {
+  background: transparent !important;
 }
-body[data-web-theme] .btn-navy, body[data-web-theme] .nav-indicator, body[data-web-theme] .btn-primary,
-body[data-web-theme] .cape-pill.active, body[data-web-theme] .stage-tab.active {
+
+/* Unselected mini pills & buttons */
+body[data-web-theme] .cape-pill-thumb:not(.active),
+body[data-web-theme] .stage-tab-btn:not(.active),
+body[data-web-theme] .stage-mini-btn:not(.active),
+body[data-web-theme] .fps-tier-btn:not(.active),
+body[data-web-theme] .filter-pill-btn:not(.active),
+body[data-web-theme] .btn-outline,
+body[data-web-theme] .copy-email-btn {
+  background: var(--w-soft) !important;
+  color: var(--w-ink) !important;
+  border: 1px solid var(--w-border-strong) !important;
+}
+body[data-web-theme] .btn-outline:hover,
+body[data-web-theme] .cape-pill-thumb:not(.active):hover,
+body[data-web-theme] .stage-tab-btn:not(.active):hover,
+body[data-web-theme] .fps-tier-btn:not(.active):hover,
+body[data-web-theme] .filter-pill-btn:not(.active):hover {
+  background: var(--w-card) !important;
+  border-color: var(--w-accent) !important;
+}
+
+/* Active states & Accent highlights */
+body[data-web-theme] .btn-navy,
+body[data-web-theme] .btn-primary,
+body[data-web-theme] .nav-indicator,
+body[data-web-theme] .cape-pill-thumb.active,
+body[data-web-theme] .stage-tab-btn.active,
+body[data-web-theme] .stage-mini-btn.active,
+body[data-web-theme] .fps-tier-btn.active,
+body[data-web-theme] .filter-pill-btn.active,
+body[data-web-theme] .chart-badge-tag,
+body[data-web-theme] .filled-lime,
+body[data-web-theme] .filled-dark {
   background: var(--w-accent) !important;
   color: var(--w-accent-ink) !important;
   border-color: var(--w-accent) !important;
 }
-body[data-web-theme] .nav-link.active { color: var(--w-accent-ink) !important; }
-body[data-web-theme] .text-gradient, body[data-web-theme] .brand-title {
-  -webkit-text-fill-color: var(--w-ink) !important;
+body[data-web-theme] .chart-capsule-bar {
+  background: var(--w-soft) !important;
+  border: 1px solid var(--w-border) !important;
+}
+body[data-web-theme] .chart-label {
+  color: var(--w-ink) !important;
+  font-weight: 700 !important;
+}
+body[data-web-theme] .metric-box-title,
+body[data-web-theme] .metric-box-header,
+body[data-web-theme] .benchmark-panel small,
+body[data-web-theme] .benchmark-panel span,
+body[data-web-theme] .card-body-text,
+body[data-web-theme] .section-desc,
+body[data-web-theme] .hero-subtitle,
+body[data-web-theme] .footer-description,
+body[data-web-theme] .footer-by-text,
+body[data-web-theme] .footer-list a,
+body[data-web-theme] .footer-links a,
+body[data-web-theme] .text-secondary,
+body[data-web-theme] p {
+  color: var(--w-muted) !important;
+}
+body[data-web-theme] h1,
+body[data-web-theme] h2,
+body[data-web-theme] h3,
+body[data-web-theme] h4,
+body[data-web-theme] .nav-link,
+body[data-web-theme] .brand-title,
+body[data-web-theme] .brand-title-main,
+body[data-web-theme] .hero-title,
+body[data-web-theme] .section-title,
+body[data-web-theme] .feature-title,
+body[data-web-theme] .card-title,
+body[data-web-theme] .download-title,
+body[data-web-theme] .upcoming-title,
+body[data-web-theme] .footer-col-title,
+body[data-web-theme] .metric-box-val,
+body[data-web-theme] .benchmark-panel strong {
   color: var(--w-ink) !important;
 }
-body[data-web-theme] .hero-pill-badge, body[data-web-theme] .brand-badge {
-  background: var(--w-soft) !important;
-  color: var(--w-ink) !important;
-  border: 1px solid var(--w-border-strong) !important;
+body[data-web-theme] .benchmark-panel span[style*="color: #0284c7"],
+body[data-web-theme] .highlight,
+body[data-web-theme] .brand-title-sub,
+body[data-web-theme] .accent-lime {
+  color: var(--w-accent) !important;
+  -webkit-text-fill-color: var(--w-accent) !important;
+}
+body[data-web-theme] .metric-box-val {
+  color: var(--w-accent) !important;
+}
+body[data-web-theme] .nav-link.active {
+  color: var(--w-accent-ink) !important;
+}
+body[data-web-theme] .text-gradient {
+  -webkit-text-fill-color: var(--w-accent) !important;
+  color: var(--w-accent) !important;
 }
 
 /* Floating Biome & Theme Switcher Widget */
